@@ -12,10 +12,10 @@
 
 using namespace luabind;
 
-Fvector CALifeMonsterPatrolPathManager__target_position	(CALifeMonsterPatrolPathManager *self)
+Fvector CALifeMonsterPatrolPathManager__target_position	(CALifeMonsterPatrolPathManager *_self)
 {
-	THROW	(self);
-	return	(self->target_position());
+	THROW	(_self);
+	return	(_self->target_position());
 }
 
 #pragma optimize("s",on)

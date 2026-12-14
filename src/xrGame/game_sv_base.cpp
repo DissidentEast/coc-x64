@@ -211,6 +211,7 @@ float					game_sv_GameState::get_option_f				(LPCSTR lst, LPCSTR name, float def
 	{	
 		float		val;
 		int cnt		= sscanf(found+xr_strlen(op),"%f",&val);
+		(void)cnt;
 		VERIFY		(cnt==1);
 		return		val;
 //.		return atoi	(strstr(lst,op)+xr_strlen(op));
@@ -812,7 +813,7 @@ void game_sv_GameState::OnEvent (NET_Packet &tNetPacket, u16 type, u32 time, Cli
 	default:
 		{
 			string16 tmp;
-			R_ASSERT3	(0,"Game Event not implemented!!!", itoa(type, tmp, 10));
+			R_ASSERT3	(0,"Game Event not implemented!!!", _itoa(type, tmp, 10));
 		};
 	};
 }

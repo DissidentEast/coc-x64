@@ -244,11 +244,11 @@ static SBError WaitForTriggerUpdate(ServerBrowser sb, SBBool viaMaster)
 {
 	SBError err = sbe_noerror;
 	//wait until info is received for the triggerIP
-	while (sb->triggerIP != 0 && err == sbe_noerror)
+	while (sb->triggerIP != 0 && (int)err == (int)sbe_noerror)
 	{
 		msleep(10);
 		err = ServerBrowserThink(sb);
-		if (viaMaster && sb->list.state == sb_disconnected) //we were supposed to get from master, and it's disconnected
+		if (viaMaster && (int)sb->list.state == (int)sb_disconnected) //we were supposed to get from master, and it's disconnected
 			break;		
 	}
 	return err;

@@ -186,6 +186,7 @@ int CDbgLuaHelper::hookLuaBind (lua_State *l)
 	if(!m_pThis) return 0;
 	L =l;
 	int top1 = lua_gettop(L);
+	(void)top1;
 	
 	Msg	("hookLuaBind start");
 	print_stack(L);
@@ -206,6 +207,7 @@ int CDbgLuaHelper::hookLuaBind (lua_State *l)
 		Msg("Tope string %s",lua_tostring(L,-1));
 
 	int top2 = lua_gettop(L);
+	(void)top2;
 	VERIFY(top2==top1);
 	return 0;
 }
@@ -215,6 +217,7 @@ void CDbgLuaHelper::hookLua (lua_State *l, lua_Debug *ar)
 	if(!m_pThis) return;
 	L = l;
 	int top1 = lua_gettop(L);
+	(void)top1;
 	
 //	Msg	("hookLua start");
 //	print_stack(L);
@@ -235,6 +238,7 @@ void CDbgLuaHelper::hookLua (lua_State *l, lua_Debug *ar)
 //	print_stack(L);
 	
 	int top2 = lua_gettop(L);
+	(void)top2;
 	VERIFY(top2==top1);
 }
 
@@ -274,7 +278,7 @@ void CDbgLuaHelper::DrawStackTrace()
 
 			char szTmp[6];
 
-			xr_strcat(szDesc, itoa(ar.currentline,szTmp,10));
+			xr_strcat(szDesc, _itoa(ar.currentline,szTmp,10));
 			xr_strcat(szDesc, " ");
 
 			if ( ar.short_src )

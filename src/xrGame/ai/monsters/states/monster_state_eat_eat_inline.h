@@ -80,9 +80,9 @@ bool CStateMonsterEatingAbstract::check_completion()
 }
 
 TEMPLATE_SPECIALIZATION
-void CStateMonsterEatingAbstract::remove_links	(CObject* object)
+void CStateMonsterEatingAbstract::remove_links	(CObject* _object)
 {
-	if (corpse == object)
+	if (corpse == _object)
 		corpse				= 0;
 }
 

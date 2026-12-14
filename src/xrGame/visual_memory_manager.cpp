@@ -265,8 +265,8 @@ float CVisualMemoryManager::object_visible_distance(const CGameObject *game_obje
 	} 
 	else {
 		Fvector							dummy;
-		float							_0,_1;
-		m_client->camera				(eye_position,eye_direction,dummy,object_fov,_0,_1,object_range);
+		float							_0,_arg1;
+		m_client->camera				(eye_position,eye_direction,dummy,object_fov,_0,_arg1,object_range);
 	}
 
 	Fvector								object_direction;
@@ -463,7 +463,7 @@ void CVisualMemoryManager::add_visible_object	(const CObject *object, float time
 
 	xr_vector<CVisibleObject>::iterator	J;
 	const CGameObject *game_object;
-	const CGameObject *self;
+	const CGameObject *_self;
 
 //	START_PROFILE("Memory Manager/visuals/update/add_visibles/visible")
 	game_object					= smart_cast<const CGameObject*>(object);
@@ -472,7 +472,7 @@ void CVisualMemoryManager::add_visible_object	(const CObject *object, float time
 //	STOP_PROFILE
 
 //	START_PROFILE("Memory Manager/visuals/update/add_visibles/find_object_by_id")
-	self						= m_object;
+	_self						= m_object;
 	J							= std::find(m_objects->begin(),m_objects->end(),object_id(game_object));
 //	STOP_PROFILE
 
@@ -480,7 +480,7 @@ void CVisualMemoryManager::add_visible_object	(const CObject *object, float time
 	if (m_objects->end() == J) {
 		CVisibleObject			visible_object;
 
-		visible_object.fill		(game_object,self,mask(),mask());
+		visible_object.fill		(game_object,_self,mask(),mask());
 #ifdef USE_FIRST_GAME_TIME
 		visible_object.m_first_game_time	= Level().GetGameTime();
 #endif
@@ -498,7 +498,7 @@ void CVisualMemoryManager::add_visible_object	(const CObject *object, float time
 	}
 	else {
 		if (!fictitious)
-			(*J).fill			(game_object,self,(*J).m_squad_mask.get() | mask(),(*J).m_visible.get() | mask());
+			(*J).fill			(game_object,_self,(*J).m_squad_mask.get() | mask(),(*J).m_visible.get() | mask());
 		else {
 			(*J).m_visible.assign	((*J).m_visible.get() | mask());
 			(*J).m_squad_mask.assign((*J).m_squad_mask.get() | mask());
@@ -748,7 +748,7 @@ void CVisualMemoryManager::update				(float time_delta)
 	STOP_PROFILE
 }
 
-static inline bool is_object_valuable_to_save ( CCustomMonster const* const self, MemorySpace::CVisibleObject const& object )
+static inline bool is_object_valuable_to_save ( CCustomMonster const* const _self, MemorySpace::CVisibleObject const& object )
 {
 	CEntityAlive const* const entity_alive = smart_cast<CEntityAlive const*>(object.m_object);
 	if ( !entity_alive )
@@ -757,7 +757,7 @@ static inline bool is_object_valuable_to_save ( CCustomMonster const* const self
 	if ( !entity_alive->g_Alive() )
 		return					true;
 
-	return						self->is_relation_enemy(entity_alive);
+	return						_self->is_relation_enemy(entity_alive);
 }
 
 void CVisualMemoryManager::save	(NET_Packet &packet) const
@@ -796,7 +796,7 @@ void CVisualMemoryManager::save	(NET_Packet &packet) const
 		packet.w_float			((*I).m_object_params.m_orientation.pitch);
 		packet.w_float			((*I).m_object_params.m_orientation.roll);
 #endif // USE_ORIENTATION
-		// self params
+		// _self params
 		packet.w_u32			((*I).m_self_params.m_level_vertex_id);
 		packet.w_vec3			((*I).m_self_params.m_position);
 #ifdef USE_ORIENTATION
@@ -846,7 +846,7 @@ void CVisualMemoryManager::load	(IReader &packet)
 		packet.r_float				(object.m_object_params.m_orientation.pitch);
 		packet.r_float				(object.m_object_params.m_orientation.roll);
 #endif
-		// self params
+		// _self params
 		object.m_self_params.m_level_vertex_id	= packet.r_u32();
 		packet.r_fvector3			(object.m_self_params.m_position);
 #ifdef USE_ORIENTATION

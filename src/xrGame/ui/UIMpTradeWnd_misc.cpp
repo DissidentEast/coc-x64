@@ -224,6 +224,7 @@ bool CUIMpTradeWnd::OnItemDrop(CUICellItem* itm)
 	{
 		SBuyItemInfo*	tmp_iinfo = NULL;
 		bool res		= TryToSellItem			(iinfo, true, tmp_iinfo);
+		(void)res;
 		VERIFY			(res);
 		return			true;
 	}

@@ -17,7 +17,7 @@ public:
 	virtual 			~CState					(); 
 
 	virtual	void		reinit					();
-	virtual void		remove_links			(CObject* object) = 0;
+	virtual void		remove_links			(CObject* _object) = 0;
 
 	virtual void		initialize				();
 	virtual void 		execute					();

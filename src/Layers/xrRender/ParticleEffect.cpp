@@ -268,8 +268,8 @@ IC void FillSprite_fpu	(FVF::LIT*& pv, const Fvector& T, const Fvector& R, const
 
 __forceinline void fsincos( const float angle , float &sine , float &cosine )
 {
-	sine = std::sinf(angle);
-	cosine = std::cosf(angle);
+	sine = _sin(angle);
+	cosine = _cos(angle);
 }
 
 
@@ -442,8 +442,8 @@ void ParticleRenderStream( LPVOID lpvParams )
 
 				if ( angle != *((DWORD*)&m.rot.x) ) {
 					angle = *((DWORD*)&m.rot.x);
-					sina = std::sinf(*(float*)&angle);
-					cosa = std::cosf(*(float*)&angle);
+					sina = _sin(*(float*)&angle);
+					cosa = _cos(*(float*)&angle);
 				}
 
 				 _mm_prefetch( 64 + (char*) &particles[i + 1] , _MM_HINT_NTA );

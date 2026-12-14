@@ -281,7 +281,7 @@ void CCharacterPhysicsSupport::SpawnInitPhysics( CSE_Abstract* e )
 	if( m_EntityAlife.g_Alive( ) )
 	{
 #ifdef DEBUG
-		if( ph_dbg_draw_mask1.test(ph_m1_DbgTrackObject)&&stricmp( PH_DBG_ObjectTrackName( ), *m_EntityAlife.cName( ) )==0 )
+		if( ph_dbg_draw_mask1.test(ph_m1_DbgTrackObject)&&_stricmp( PH_DBG_ObjectTrackName( ), *m_EntityAlife.cName( ) )==0 )
 		{
 			Msg("CCharacterPhysicsSupport::SpawnInitPhysics obj %s before collision correction %f,%f,%f", PH_DBG_ObjectTrackName(), m_EntityAlife.Position().x, m_EntityAlife.Position().y, m_EntityAlife.Position( ).z );
 		}
@@ -296,7 +296,7 @@ void CCharacterPhysicsSupport::SpawnInitPhysics( CSE_Abstract* e )
 		SpawnCharacterCreate( );
 
 #ifdef DEBUG  
-		if( ph_dbg_draw_mask1.test( ph_m1_DbgTrackObject ) && stricmp( PH_DBG_ObjectTrackName( ), *m_EntityAlife.cName()) == 0 )
+		if( ph_dbg_draw_mask1.test( ph_m1_DbgTrackObject ) && _stricmp( PH_DBG_ObjectTrackName( ), *m_EntityAlife.cName()) == 0 )
 		{
 			Msg( "CCharacterPhysicsSupport::SpawnInitPhysics obj %s after collision correction %f,%f,%f", PH_DBG_ObjectTrackName(),m_EntityAlife.Position( ).x, m_EntityAlife.Position().y, m_EntityAlife.Position().z );
 		}
@@ -1030,6 +1030,7 @@ void	CCharacterPhysicsSupport::	AddActiveWeaponCollision		()
 	if(br2!=bl && br2 != br && br2!=-1 )
 	{
 		CPhysicsElement* p = m_pPhysicsShell->get_PhysicsParrentElement( (u16) br2 );
+		(void)p;
 		VERIFY( p );
 		bone_chain_disable( (u16)br2, weapon_attach_bone->m_SelfID, *m_pPhysicsShell->PKinematics() );
 	}

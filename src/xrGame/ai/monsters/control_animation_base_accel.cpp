@@ -113,7 +113,9 @@ bool CControlAnimationBase::accel_chain_test()
 			anim_to = m_anim_storage[*IT];
 
 			float from	=	anim_from->velocity.velocity.linear * anim_from->velocity.max_factor;
+			(void)from;
 			float to	=	anim_to->velocity.velocity.linear * anim_to->velocity.min_factor;
+			(void)to;
 
 			xr_sprintf(error_msg,"Incompatible speed ranges. Monster[%s] From animation  [%s] To animation [%s]",*m_object->cName(),*anim_from->target_name, *anim_to->target_name);
  			VERIFY2(to < from, error_msg);

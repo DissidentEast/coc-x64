@@ -182,7 +182,7 @@ static void oc_pack_adv(oc_pack_buf *_b,int _bits){
 static size_t oc_huff_node_size(int _nbits){
   size_t size;
   size=_ogg_offsetof(oc_huff_node,nodes);
-  if(_nbits>0)size+=sizeof(oc_huff_node *)*(1<<_nbits);
+  if(_nbits>0)size+=sizeof(oc_huff_node *)*((size_t)1<<_nbits);
   return size;
 }
 
@@ -386,7 +386,7 @@ static void oc_huff_node_fill(oc_huff_node **_nodes,
   else{
     _level--;
     oc_huff_node_fill(_nodes,_binode->nodes[0],_level,_depth,_storage);
-    _nodes+=1<<_level;
+    _nodes+=(size_t)1<<_level;
     oc_huff_node_fill(_nodes,_binode->nodes[1],_level,_depth,_storage);
   }
 }

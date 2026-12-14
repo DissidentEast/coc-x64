@@ -574,8 +574,8 @@ bool CScriptStorage::load_buffer(lua_State *L, LPCSTR caBuffer, size_t tSize, LP
             return		(false);
 
         xr_sprintf(insert, header, caNameSpaceName, a, b);
-        u32				str_len = xr_strlen(insert);
-        u32 const total_size = str_len + tSize;
+        u32				str_len = (u32)xr_strlen(insert);
+        u32 const total_size = (u32)(str_len + tSize);
         LPSTR			script = 0;
         bool dynamic_allocation = false;
 
@@ -711,6 +711,7 @@ bool CScriptStorage::load_file_into_namespace(LPCSTR caScriptName, LPCSTR caName
 bool CScriptStorage::namespace_loaded(LPCSTR N, bool remove_from_stack)
 {
     int						start = lua_gettop(lua());
+    (void)start;
     lua_pushstring(lua(), "_G");
     lua_rawget(lua(), LUA_GLOBALSINDEX);
     string256				S2;
@@ -770,6 +771,7 @@ bool CScriptStorage::namespace_loaded(LPCSTR N, bool remove_from_stack)
 bool CScriptStorage::object(LPCSTR identifier, int type)
 {
     int						start = lua_gettop(lua());
+    (void)start;
     lua_pushnil(lua());
     while (lua_next(lua(), -2))
     {
@@ -791,6 +793,7 @@ bool CScriptStorage::object(LPCSTR identifier, int type)
 bool CScriptStorage::object(LPCSTR namespace_name, LPCSTR identifier, int type)
 {
     int						start = lua_gettop(lua());
+    (void)start;
     if (xr_strlen(namespace_name) && !namespace_loaded(namespace_name, false))
     {
         VERIFY(lua_gettop(lua()) == start);

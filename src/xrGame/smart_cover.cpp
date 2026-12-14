@@ -77,6 +77,7 @@ cover::cover					(
 		Fvector					position = this->fov_position(**J);
 		position.y				+= 2.0f;
 		u32						level_vertex_id = graph.vertex_id(position);
+		(void)level_vertex_id;
 		VERIFY2					(
 			graph.valid_vertex_id(level_vertex_id),
 			make_string(

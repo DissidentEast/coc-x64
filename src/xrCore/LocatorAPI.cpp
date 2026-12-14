@@ -325,7 +325,7 @@ void CLocatorAPI::LoadArchive(archive& A, LPCSTR entrypoint)
     {
 
         shared_str read_path = A.header->r_string("header", "entry_point");
-        if (0 == stricmp(read_path.c_str(), "gamedata"))
+        if (0 == _stricmp(read_path.c_str(), "gamedata"))
         {
             read_path = "$fs_root$";
             PathPairIt P = pathes.find(read_path.c_str());

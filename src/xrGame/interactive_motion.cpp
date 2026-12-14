@@ -84,6 +84,7 @@ void	interactive_motion::shell_setup				( )
 
 	VERIFY( shell );
 	IKinematics	*K = shell->PKinematics();
+	(void)K;
 	VERIFY( K );
 	
 }
@@ -126,6 +127,7 @@ void interactive_motion::update( )
 {
 	VERIFY( shell );
 	IKinematics *K  = shell->PKinematics( );
+	(void)K;
 	VERIFY(K);
 	
 

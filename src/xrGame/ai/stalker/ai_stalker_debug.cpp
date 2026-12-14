@@ -183,11 +183,11 @@ void draw_planner						(const planner_type &brain, LPCSTR start_indent, LPCSTR i
 	}
 }
 
-LPCSTR animation_name(CAI_Stalker *self, const MotionID &animation)
+LPCSTR animation_name(CAI_Stalker *_self, const MotionID &animation)
 {
 	if (!animation)
 		return			("");
-	IKinematicsAnimated	*skeleton_animated = smart_cast<IKinematicsAnimated*>(self->Visual());
+	IKinematicsAnimated	*skeleton_animated = smart_cast<IKinematicsAnimated*>(_self->Visual());
 	VERIFY				(skeleton_animated);
 	LPCSTR				name = skeleton_animated->LL_MotionDefName_dbg(animation).first;
 	return				(name);
@@ -1016,29 +1016,29 @@ BOOL _ray_query_callback	(collide::rq_result& result, LPVOID params)
 	return								(false);
 }
 
-void fill_points			(CCustomMonster *self, const Fvector &position, const Fvector &direction, float distance, collide::rq_results& rq_storage, COLLIDE_POINTS &points, float &pick_distance)
+void fill_points			(CCustomMonster *_self, const Fvector &position, const Fvector &direction, float distance, collide::rq_results& rq_storage, COLLIDE_POINTS &points, float &pick_distance)
 {
 	VERIFY							(!fis_zero(direction.square_magnitude()));
 
 	collide::ray_defs				ray_defs(position,direction,distance,CDB::OPT_CULL,collide::rqtBoth);
 	VERIFY							(!fis_zero(ray_defs.dir.square_magnitude()));
 	
-	ray_query_param					params(self,self->memory().visual().transparency_threshold(),distance,position,direction,points);
+	ray_query_param					params(_self,_self->memory().visual().transparency_threshold(),distance,position,direction,points);
 
-	Level().ObjectSpace.RayQuery	(rq_storage,ray_defs,_ray_query_callback,&params,NULL,self);
+	Level().ObjectSpace.RayQuery	(rq_storage,ray_defs,_ray_query_callback,&params,NULL,_self);
 
 	pick_distance					= params.m_pick_distance;
 }
 
-void draw_visiblity_rays	(CCustomMonster *self, const CObject *object, collide::rq_results& rq_storage)
+void draw_visiblity_rays	(CCustomMonster *_self, const CObject *object, collide::rq_results& rq_storage)
 {
 	typedef Feel::Vision::feel_visible_Item		feel_visible_Item;
 	typedef xr_vector<feel_visible_Item>		VISIBLE_ITEMS;
 
 	feel_visible_Item		*item = 0;
 	{
-		VISIBLE_ITEMS::iterator	I = self->feel_visible.begin();
-		VISIBLE_ITEMS::iterator	E = self->feel_visible.end();
+		VISIBLE_ITEMS::iterator	I = _self->feel_visible.begin();
+		VISIBLE_ITEMS::iterator	E = _self->feel_visible.end();
 		for ( ; I!=E; ++I) {
 			if ((*I).O == object) {
 				item		= &*I;
@@ -1050,7 +1050,7 @@ void draw_visiblity_rays	(CCustomMonster *self, const CObject *object, collide::
 	if (!item)
 		return;
 
-	Fvector					start_position = self->eye_matrix.c;
+	Fvector					start_position = _self->eye_matrix.c;
 	Fvector					dest_position = item->cp_LAST;
 	Fvector					direction = Fvector().sub(dest_position,start_position);
 	float					distance = direction.magnitude();
@@ -1060,7 +1060,7 @@ void draw_visiblity_rays	(CCustomMonster *self, const CObject *object, collide::
 	COLLIDE_POINTS			points;
 	points.push_back		(start_position);
 	fill_points				(
-		self,
+		_self,
 		start_position,
 		direction,
 		distance,
@@ -1240,7 +1240,7 @@ static Fmatrix aim_on_actor		(
 	return								(transform);
 }
 
-static void fill_bones				(CAI_Stalker& self, Fmatrix const& transform, IKinematicsAnimated* kinematics_animated, LPCSTR animation_id, bool const local)
+static void fill_bones				(CAI_Stalker& _self, Fmatrix const& transform, IKinematicsAnimated* kinematics_animated, LPCSTR animation_id, bool const local)
 {
 	IKinematics*						kinematics = smart_cast<IKinematics*>(kinematics_animated);
 	u16									bone_count = kinematics->LL_BoneCount();
@@ -1270,10 +1270,10 @@ static void fill_bones				(CAI_Stalker& self, Fmatrix const& transform, IKinemat
 #endif // #if 0
 	}
 
-	animation_movement_controller const*controller = self.animation_movement();
+	animation_movement_controller const*controller = _self.animation_movement();
 	Fmatrix								start_transform;
 	if (!controller)
-		start_transform					= self.XFORM();
+		start_transform					= _self.XFORM();
 	else
 		start_transform					= controller->start_transform();
 
@@ -1357,28 +1357,28 @@ static void draw_bones				(
 }
 #endif // #ifdef DEBUG_RENDER
 
-static void draw_animation_bones	(CAI_Stalker& self, Fmatrix const& transform, IKinematicsAnimated* kinematics_animated, LPCSTR animation_id)
+static void draw_animation_bones	(CAI_Stalker& _self, Fmatrix const& transform, IKinematicsAnimated* kinematics_animated, LPCSTR animation_id)
 {
 	IKinematics* kinematics				= smart_cast<IKinematics*>(kinematics_animated);
 
 	u16									spine_bone_id = 
 		(u16)kinematics->LL_BoneID(
-			pSettings->r_string(self.cNameSect().c_str(),"bone_spin")
+			pSettings->r_string(_self.cNameSect().c_str(),"bone_spin")
 		);
 	u16									shoulder_bone_id = 
 		(u16)kinematics->LL_BoneID(
-			pSettings->r_string(self.cNameSect().c_str(),"bone_shoulder")
+			pSettings->r_string(_self.cNameSect().c_str(),"bone_shoulder")
 		);
 	u16									weapon_bone_id0 = 
 		(u16)kinematics->LL_BoneID(
-			pSettings->r_string(self.cNameSect().c_str(),"weapon_bone0")
+			pSettings->r_string(_self.cNameSect().c_str(),"weapon_bone0")
 		);
 	u16									weapon_bone_id1 = 
 		(u16)kinematics->LL_BoneID(
-			pSettings->r_string(self.cNameSect().c_str(),"weapon_bone2")
+			pSettings->r_string(_self.cNameSect().c_str(),"weapon_bone2")
 		);
 
-	fill_bones						(self, transform, kinematics_animated, animation_id, true);
+	fill_bones						(_self, transform, kinematics_animated, animation_id, true);
 
 	Fmatrix mL						= g_stalker_skeleton[weapon_bone_id1];
 	Fmatrix mR						= g_stalker_skeleton[weapon_bone_id0];
@@ -1387,10 +1387,10 @@ static void draw_animation_bones	(CAI_Stalker& self, Fmatrix const& transform, I
 	D.sub							(mL.c,mR.c);	
 	D.normalize						();
 
-	bool forward_blend_callbacks	= self.animation().forward_blend_callbacks();
-	bool backward_blend_callbacks	= self.animation().backward_blend_callbacks();
+	bool forward_blend_callbacks	= _self.animation().forward_blend_callbacks();
+	bool backward_blend_callbacks	= _self.animation().backward_blend_callbacks();
 
-	self.animation().remove_bone_callbacks	();
+	_self.animation().remove_bone_callbacks	();
 
 #if 0
 	Fmatrix								player_head;
@@ -1399,16 +1399,16 @@ static void draw_animation_bones	(CAI_Stalker& self, Fmatrix const& transform, I
 	player_head.mulA_43					(Actor()->XFORM());
 	Fvector								target = player_head.c;
 #else // #if 0
-	Fvector								target = self.sight().aiming_position();
+	Fvector								target = _self.sight().aiming_position();
 #endif // #if 0
 
 	Fmatrix								spine_offset;
 	Fmatrix								shoulder_offset;
 
-	fill_bones							(self, transform, kinematics_animated, animation_id, true);
+	fill_bones							(_self, transform, kinematics_animated, animation_id, true);
 
 #ifdef DEBUG_RENDER
-//	self.setVisible						(FALSE);
+//	_self.setVisible						(FALSE);
 
 	draw_bones							(
 		*kinematics,
@@ -1424,7 +1424,7 @@ static void draw_animation_bones	(CAI_Stalker& self, Fmatrix const& transform, I
 	Fmatrix							spine_bone;
 	spine_bone.mul_43				(transform, g_stalker_skeleton[spine_bone_id]);
 
-	CWeapon* weapon					= smart_cast<CWeapon*>(self.best_weapon());
+	CWeapon* weapon					= smart_cast<CWeapon*>(_self.best_weapon());
 	VERIFY							(weapon);
 	
 	Fvector							pos,ypr;
@@ -1482,7 +1482,7 @@ static void draw_animation_bones	(CAI_Stalker& self, Fmatrix const& transform, I
 	param.bone_id					= spine_bone_id;
 	kinematics->LL_GetBoneInstance	( spine_bone_id ).set_callback ( bctCustom, &test_callback, &param );
 
-	fill_bones						(self, transform, kinematics_animated, animation_id, true);
+	fill_bones						(_self, transform, kinematics_animated, animation_id, true);
 
 	Fmatrix							shoulder_bone;
 	shoulder_bone.mul_43			(transform, g_stalker_skeleton[shoulder_bone_id]);
@@ -1520,15 +1520,15 @@ static void draw_animation_bones	(CAI_Stalker& self, Fmatrix const& transform, I
 	param2.bone_id					= shoulder_bone_id;
 	kinematics->LL_GetBoneInstance	( shoulder_bone_id ).set_callback ( bctCustom, &test_callback, &param2 );
 
-	fill_bones						(self, transform, kinematics_animated, animation_id, false);
+	fill_bones						(_self, transform, kinematics_animated, animation_id, false);
 
 	mL								= g_stalker_skeleton[weapon_bone_id1];
 	mR								= g_stalker_skeleton[weapon_bone_id0];
 
 	Fmatrix							m_start_transform;
-	animation_movement_controller const*	controller = self.animation_movement();
+	animation_movement_controller const*	controller = _self.animation_movement();
 	if (!controller)
-		m_start_transform			= self.XFORM();
+		m_start_transform			= _self.XFORM();
 	else
 		m_start_transform			= controller->start_transform();
 
@@ -1558,12 +1558,12 @@ static void draw_animation_bones	(CAI_Stalker& self, Fmatrix const& transform, I
 	kinematics->LL_GetBoneInstance	( shoulder_bone_id ).reset_callback ( );
 
 	if (forward_blend_callbacks)
-		self.animation().assign_bone_blend_callbacks(true);
+		_self.animation().assign_bone_blend_callbacks(true);
 	else {
 		if (backward_blend_callbacks)
-			self.animation().assign_bone_blend_callbacks(false);
+			_self.animation().assign_bone_blend_callbacks(false);
 		else
-			self.animation().assign_bone_callbacks();
+			_self.animation().assign_bone_callbacks();
 	}
 
 	kinematics->CalculateBones		(TRUE);
@@ -1573,8 +1573,8 @@ static void draw_animation_bones	(CAI_Stalker& self, Fmatrix const& transform, I
 #ifdef DEBUG_RENDER
 	CDebugRenderer&					renderer = Level().debug_renderer();
 
-	if (self.inventory().ActiveItem()) {
-		CWeapon*					weapon = smart_cast<CWeapon*>(self.inventory().ActiveItem());
+	if (_self.inventory().ActiveItem()) {
+		CWeapon*					weapon = smart_cast<CWeapon*>(_self.inventory().ActiveItem());
 		if (weapon) {
 			Fvector position		= weapon->get_LastFP();
 			Fvector direction		= weapon->get_LastFD();

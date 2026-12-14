@@ -14,14 +14,14 @@
 
 using namespace luabind;
 
-CALifeMonsterDetailPathManager *get_detail(const CALifeMonsterMovementManager *self)
+CALifeMonsterDetailPathManager *get_detail(const CALifeMonsterMovementManager *_self)
 {
-	return	(&self->detail());
+	return	(&_self->detail());
 }
 
-CALifeMonsterPatrolPathManager *get_patrol(const CALifeMonsterMovementManager *self)
+CALifeMonsterPatrolPathManager *get_patrol(const CALifeMonsterMovementManager *_self)
 {
-	return	(&self->patrol());
+	return	(&_self->patrol());
 }
 
 #pragma optimize("s",on)

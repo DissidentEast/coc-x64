@@ -227,6 +227,7 @@ void CControllerPsyHit::death_glide_start()
 
 	// Start effector
 	CEffectorCam* ce = Actor()->Cameras().GetCamEffector(eCEControllerPsyHit);
+	(void)ce;
 	VERIFY(!ce);
 	
 	Fvector src_pos		= Actor()->cam_Active()->vPosition;

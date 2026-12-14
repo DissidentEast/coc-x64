@@ -501,6 +501,7 @@ static float trajectory_select_pick_parabolic	(
 	float const max_test_distance	= bullet.max_dist - bullet.fly_dist;
 	Fvector const start		= trajectory_position(bullet.start_position, bullet.start_velocity, gravity, air_resistance, start_low);
 	float const start_high	= high;
+	(void)start_high;
 	float					low = start_low;
 	float					check_time = high;
 	while ( !fsimilar(low, high) ) {
@@ -529,6 +530,7 @@ static bool trajectory_select_pick_ranges(
 	)
 {
 	float const max_test_distance	= bullet.max_dist - bullet.fly_dist;
+	(void)max_test_distance;
 	VERIFY					(max_test_distance > 0.f);
 
 	if ( air_resistance*(low + air_resistance_epsilon) >= 1.f ) {

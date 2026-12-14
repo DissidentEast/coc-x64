@@ -29,7 +29,7 @@
 
 class engine_impl;
 
-#pragma pack(push,4)
+#pragma pack(push,8)
 
 class IRenderDevice
 {

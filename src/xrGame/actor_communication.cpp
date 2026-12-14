@@ -145,6 +145,7 @@ void CActor::StartTalk (CInventoryOwner* talk_partner)
 
 
 	CGameObject* GO = smart_cast<CGameObject*>(talk_partner); VERIFY(GO);
+	(void)GO;
 	CInventoryOwner::StartTalk(talk_partner);
 }
 

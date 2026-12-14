@@ -41,36 +41,36 @@ struct priority {
 		);
 	}
 
-	IC	static bool predicate					(const moving_object *_0, const moving_object *_1)
+	IC	static bool predicate					(const moving_object *_0, const moving_object *_arg1)
 	{
 		if (standing(_0)) {
-			if (standing(_1))
-				return			(_0 < _1);
+			if (standing(_arg1))
+				return			(_0 < _arg1);
 
 			return				(false);
 		}
 
-		if (standing(_1))
+		if (standing(_arg1))
 			return				(true);
 
-		return					(_0 < _1);
+		return					(_0 < _arg1);
 	}
 
-	IC	static bool predicate2					(const moving_objects::COLLISION_TIME &_0, const moving_objects::COLLISION_TIME &_1)
+	IC	static bool predicate2					(const moving_objects::COLLISION_TIME &_0, const moving_objects::COLLISION_TIME &_arg1)
 	{
-		if (_0.first < _1.first)
+		if (_0.first < _arg1.first)
 			return				(true);
 
-		if (_1.first < _0.first)
+		if (_arg1.first < _0.first)
 			return				(false);
 
-		if (predicate(_0.second.second.first,_1.second.second.first))
+		if (predicate(_0.second.second.first,_arg1.second.second.first))
 			return				(true);
 
-		if (predicate(_1.second.second.first,_0.second.second.first))
+		if (predicate(_arg1.second.second.first,_0.second.second.first))
 			return				(false);
 
-		return					(predicate(_0.second.second.second,_1.second.second.second));
+		return					(predicate(_0.second.second.second,_arg1.second.second.second));
 	}
 };
 
@@ -258,7 +258,7 @@ bool moving_objects::exchange_all				(moving_object *previous, moving_object *ne
 	return						(result);
 }
 
-bool moving_objects::fill_collisions			(moving_object *object, const Fvector &object_position, const float &time_to_check)
+bool moving_objects::fill_collisions			(moving_object *object, const Fvector &object_position, const float &_time_to_check)
 {
 	possible_actions			action;
 	int							i = 0;
@@ -270,7 +270,7 @@ bool moving_objects::fill_collisions			(moving_object *object, const Fvector &ob
 
 		bool					priority = ::priority::predicate(object,*I);
 		if (priority) {
-			if (!collided_dynamic(object, object_position, (*I), (*I)->predict_position(time_to_check), action))
+			if (!collided_dynamic(object, object_position, (*I), (*I)->predict_position(_time_to_check), action))
 				continue;
 
 			if (action == possible_action_1_can_wait_2)
@@ -279,7 +279,7 @@ bool moving_objects::fill_collisions			(moving_object *object, const Fvector &ob
 				VERIFY			(action == possible_action_2_can_wait_1);
 		}
 		else {
-			if (!collided_dynamic((*I), (*I)->predict_position(time_to_check), object, object_position, action))
+			if (!collided_dynamic((*I), (*I)->predict_position(_time_to_check), object, object_position, action))
 				continue;
 
 			if (action == possible_action_2_can_wait_1)
@@ -290,7 +290,7 @@ bool moving_objects::fill_collisions			(moving_object *object, const Fvector &ob
 
 		m_collisions.push_back	(
 			std::make_pair(
-				time_to_check,
+				_time_to_check,
 				std::make_pair(
 					action,
 					std::make_pair(
@@ -332,7 +332,7 @@ bool moving_objects::fill_collisions			(moving_object *object, const Fvector &ob
 
 			m_collisions.push_back	(
 				std::make_pair(
-					time_to_check,
+					_time_to_check,
 					std::make_pair(
 						priority ? possible_action_2_can_wait_1 : possible_action_1_can_wait_2,
 						std::make_pair(

@@ -238,6 +238,7 @@ u32 CMemoryManager::memory_time(const CObject *object) const
 		return			(0);
 
 	const CGameObject	*game_object = smart_cast<const CGameObject*>(object);
+	(void)game_object;
 	VERIFY				(game_object);
 
 	{
@@ -269,6 +270,7 @@ Fvector CMemoryManager::memory_position	(const CObject *object) const
 		return			(result);
 
 	const CGameObject	*game_object = smart_cast<const CGameObject*>(object);
+	(void)game_object;
 	VERIFY				(game_object);
 
 	{

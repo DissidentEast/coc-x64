@@ -12,19 +12,19 @@
 
 using namespace luabind;
 
-void SPPInfo_assign(SPPInfo *self, SPPInfo *obj)
+void SPPInfo_assign(SPPInfo *_self, SPPInfo *obj)
 {
-	*self	= *obj;
+	*_self	= *obj;
 }
 
-void add_effector(CScriptEffector *self)
+void add_effector(CScriptEffector *_self)
 {
-	self->Add		();
+	_self->Add		();
 }
 
-void remove_effector(CScriptEffector *self)
+void remove_effector(CScriptEffector *_self)
 {
-	self->Remove	();
+	_self->Remove	();
 }
 
 #pragma optimize("s",on)

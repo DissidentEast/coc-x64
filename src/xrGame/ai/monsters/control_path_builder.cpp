@@ -226,6 +226,7 @@ void CControlPathBuilder::fix_position(const Fvector &pos, u32 node, Fvector &re
 
 	if (!accessible(res_pos)) {
 		u32	level_vertex_id = restrictions().accessible_nearest(Fvector().set(res_pos),res_pos);
+		(void)level_vertex_id;
 		
 #ifdef DEBUG		
 		if (level_vertex_id != node) {

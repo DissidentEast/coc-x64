@@ -166,10 +166,12 @@ void xrServer::Process_event	(NET_Packet& P, ClientID sender)
 		{
 			// Parse message
 			u16					id_dest		=	destination, id_src;
+			(void)id_dest;
 			P.r_u16				(id_src);
 
 
 			xrClientData *l_pC	= ID_to_client(sender);
+			(void)l_pC;
 			VERIFY				(game && l_pC);
 #ifndef MASTER_GOLD
 			if ((game->Type() != eGameIDSingle) && l_pC && l_pC->owner)

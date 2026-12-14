@@ -303,7 +303,7 @@ BOOL CGameObject::net_Spawn		(CSE_Abstract*	DC)
 	XFORM().setXYZ					(E->o_Angle);
 	Position().set					(E->o_Position);
 #ifdef DEBUG
-	if(ph_dbg_draw_mask1.test(ph_m1_DbgTrackObject)&&stricmp(PH_DBG_ObjectTrackName(),*cName())==0)
+	if(ph_dbg_draw_mask1.test(ph_m1_DbgTrackObject)&&_stricmp(PH_DBG_ObjectTrackName(),*cName())==0)
 	{
 		Msg("CGameObject::net_Spawn obj %s Position set from CSE_Abstract %f,%f,%f",PH_DBG_ObjectTrackName(),Position().x,Position().y,Position().z);
 	}
@@ -359,7 +359,7 @@ BOOL CGameObject::net_Spawn		(CSE_Abstract*	DC)
 	if(!g_dedicated_server)
 		CScriptBinder::reinit	();
 #ifdef DEBUG
-	if(ph_dbg_draw_mask1.test(ph_m1_DbgTrackObject)&&stricmp(PH_DBG_ObjectTrackName(),*cName())==0)
+	if(ph_dbg_draw_mask1.test(ph_m1_DbgTrackObject)&&_stricmp(PH_DBG_ObjectTrackName(),*cName())==0)
 	{
 		Msg("CGameObject::net_Spawn obj %s After Script Binder reinit %f,%f,%f",PH_DBG_ObjectTrackName(),Position().x,Position().y,Position().z);
 	}
@@ -417,7 +417,7 @@ BOOL CGameObject::net_Spawn		(CSE_Abstract*	DC)
 
 	spawn_supplies				();
 #ifdef DEBUG
-	if(ph_dbg_draw_mask1.test(ph_m1_DbgTrackObject)&&stricmp(PH_DBG_ObjectTrackName(),*cName())==0)
+	if(ph_dbg_draw_mask1.test(ph_m1_DbgTrackObject)&&_stricmp(PH_DBG_ObjectTrackName(),*cName())==0)
 	{
 		Msg("CGameObject::net_Spawn obj %s Before CScriptBinder::net_Spawn %f,%f,%f",PH_DBG_ObjectTrackName(),Position().x,Position().y,Position().z);
 	}
@@ -427,7 +427,7 @@ BOOL CGameObject::net_Spawn		(CSE_Abstract*	DC)
 #endif
 
 #ifdef DEBUG
-	if(ph_dbg_draw_mask1.test(ph_m1_DbgTrackObject)&&stricmp(PH_DBG_ObjectTrackName(),*cName())==0)
+	if(ph_dbg_draw_mask1.test(ph_m1_DbgTrackObject)&&_stricmp(PH_DBG_ObjectTrackName(),*cName())==0)
 	{
 		Msg("CGameObject::net_Spawn obj %s Before CScriptBinder::net_Spawn %f,%f,%f",PH_DBG_ObjectTrackName(),Position().x,Position().y,Position().z);
 	}
@@ -488,7 +488,7 @@ void CGameObject::net_Load		(IReader &ireader)
 #endif
 	// ----------------------------------------------------------
 #ifdef DEBUG
-	if(ph_dbg_draw_mask1.test(ph_m1_DbgTrackObject)&&stricmp(PH_DBG_ObjectTrackName(),*cName())==0)
+	if(ph_dbg_draw_mask1.test(ph_m1_DbgTrackObject)&&_stricmp(PH_DBG_ObjectTrackName(),*cName())==0)
 	{
 		Msg("CGameObject::net_Load obj %s (loaded) %f,%f,%f",PH_DBG_ObjectTrackName(),Position().x,Position().y,Position().z);
 	}
@@ -767,6 +767,7 @@ void CGameObject::add_visual_callback		(visual_callback *callback)
 {
 	VERIFY						(smart_cast<IKinematics*>(Visual()));
 	CALLBACK_VECTOR_IT			I = std::find(visual_callbacks().begin(),visual_callbacks().end(),callback);
+	(void)I;
 	VERIFY						(I == visual_callbacks().end());
 
 	if (m_visual_callback.empty())	SetKinematicsCallback(true);
@@ -1011,18 +1012,18 @@ void CGameObject::destroy_anim_mov_ctrl	()
 	xr_delete			( m_anim_mov_ctrl );
 }
 
-IC	bool similar						(const Fmatrix &_0, const Fmatrix &_1, const float &epsilon = EPS)
+IC	bool similar						(const Fmatrix &_0, const Fmatrix &_arg1, const float &epsilon = EPS)
 {
-	if (!_0.i.similar(_1.i,epsilon))
+	if (!_0.i.similar(_arg1.i,epsilon))
 		return						(false);
 
-	if (!_0.j.similar(_1.j,epsilon))
+	if (!_0.j.similar(_arg1.j,epsilon))
 		return						(false);
 
-	if (!_0.k.similar(_1.k,epsilon))
+	if (!_0.k.similar(_arg1.k,epsilon))
 		return						(false);
 
-	if (!_0.c.similar(_1.c,epsilon))
+	if (!_0.c.similar(_arg1.c,epsilon))
 		return						(false);
 
 	// note: we do not compare projection here

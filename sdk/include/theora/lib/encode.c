@@ -574,7 +574,7 @@ static void oc_enc_coded_flags_pack(oc_enc_ctx *_enc){
             for(bi=0;bi<4;bi++){
               fragi=sb_maps[sbi][quadi][bi];
               if(fragi>=0){
-                if(frags[fragi].coded!=flag){
+                if((int)frags[fragi].coded!=flag){
                   oc_block_run_pack(&_enc->opb,run_count);
                   flag=!flag;
                   run_count=1;

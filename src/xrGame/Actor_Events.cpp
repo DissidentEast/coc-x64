@@ -305,7 +305,9 @@ void CActor::OnEvent(NET_Packet& P, u16 type)
 		{
 			if			(!m_holder)	break;
 			u16 id			= P.r_u16();
+			(void)id;
 			CGameObject*	GO	= smart_cast<CGameObject*>(m_holder);
+			(void)GO;
 			VERIFY			(id==GO->ID());
 			use_Holder		(NULL);
 		}break;

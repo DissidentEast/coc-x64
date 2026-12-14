@@ -92,12 +92,12 @@ bool SortStringsByAlphabetPred (const shared_str& s1, const shared_str& s2)
 };
 
 struct story_name_predicate {
-	IC	bool	operator()	(const xr_rtoken &_1, const xr_rtoken &_2) const
+	IC	bool	operator()	(const xr_rtoken &_arg1, const xr_rtoken &_arg2) const
 	{
-		VERIFY	(_1.name.size());
-		VERIFY	(_2.name.size());
+		VERIFY	(_arg1.name.size());
+		VERIFY	(_arg2.name.size());
 
-		return	(xr_strcmp(_1.name,_2.name) < 0);
+		return	(xr_strcmp(_arg1.name,_arg2.name) < 0);
 	}
 };
 
@@ -131,7 +131,7 @@ void	SFillPropData::load			()
 	for (int i=0; i<GameGraph::LOCATION_TYPE_COUNT; ++i){
         VERIFY				(locations[i].empty());
         string256			caSection, T;
-        strconcat			(sizeof(caSection),caSection,SECTION_HEADER,itoa(i,T,10));
+        strconcat			(sizeof(caSection),caSection,SECTION_HEADER,_itoa(i,T,10));
         R_ASSERT			(Ini->section_exist(caSection));
         for (k = 0; Ini->r_line(caSection,k,&N,&V); ++k)
             locations[i].push_back	(xr_rtoken(V,atoi(N)));

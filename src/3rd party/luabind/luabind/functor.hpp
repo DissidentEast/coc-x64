@@ -391,9 +391,9 @@ namespace luabind
 			if (!ref_.is_valid() || !rhs.ref_.is_valid()) return false;
 			pushvalue();
 			rhs.pushvalue();
-			bool result = lua_equal(L_, -1, -2) != 0;
+			bool _result = lua_equal(L_, -1, -2) != 0;
 			lua_pop(L_, 2);
-			return result;
+			return _result;
 		}
 
 		bool operator!=(const functor<Ret>& rhs) const
@@ -401,9 +401,9 @@ namespace luabind
 			if (!ref_.is_valid() || !rhs.ref_.is_valid()) return true;
 			pushvalue();
 			rhs.pushvalue();
-			bool result = lua_equal(L_, -1, -2) == 0;
+			bool _result = lua_equal(L_, -1, -2) == 0;
 			lua_pop(L_, 2);
-			return result;
+			return _result;
 		}
 
 		inline bool is_valid() const { return ref_.is_valid(); }

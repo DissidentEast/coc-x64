@@ -267,6 +267,7 @@ bool CUIInventoryUpgradeWnd::install_item( CInventoryItem& inv_item, bool can_up
 			if(prop_name.size())
 			{
 				Property_type* prop_p = get_manager().get_property( prop_name );
+				(void)prop_p;
 				VERIFY( prop_p );
 			}
 		}

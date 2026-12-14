@@ -57,7 +57,7 @@ void EnumChannelsCallbackEach(CHAT chat, CHATBool success, int index, const char
 		str = channel;
 		str += " (";
 		char buffer[16];
-		itoa(numUsers, buffer, 10);
+		_itoa(numUsers, buffer, 10);
 		str += buffer;
 		str += "): ";
 		str += topic;
@@ -65,7 +65,7 @@ void EnumChannelsCallbackEach(CHAT chat, CHATBool success, int index, const char
 		list->AddString(str);
 
 		char buf[16];
-		itoa(index + 1, buf, 10);
+		_itoa(index + 1, buf, 10);
 		dlg->m_num.SetWindowText(buf);
 	}
 
@@ -86,7 +86,7 @@ void EnumJoinedChannelsCallback(CHAT chat,
 	str += channel;
 	str += " (";
 	char buffer[16];
-	itoa(index, buffer, 10);
+	_itoa(index, buffer, 10);
 	str += buffer;
 	str += "): ";
 	list->AddString(str);
@@ -130,7 +130,7 @@ void ListUsers(CHAT chat, CHATBool success, const char * channel, int numUsers, 
 		}
 
 		char buf[16];
-		itoa(numUsers, buf, 10);
+		_itoa(numUsers, buf, 10);
 		dlg->m_num.SetWindowText(buf);
 	}
 

@@ -68,7 +68,7 @@ ENGINE_API BOOL	g_bootComplete;
 extern CUISequencer* g_tutorial;
 extern CUISequencer* g_tutorial2;
 
-float g_cl_lvInterp = 0.1;
+float g_cl_lvInterp = 0.1f;
 u32 lvInterpSteps = 0;
 
 //AVO: get object ID from spawn data (used by SPAWN_ANTIFREEZE by alpet)

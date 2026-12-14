@@ -116,6 +116,11 @@ IC void* xr_realloc (void* P, size_t size) { return Memory.mem_realloc(P,size); 
 
 XRCORE_API char* xr_strdup(const char* string);
 
+#pragma warning(push)
+// C4595: the engine replaces global operator new/delete in every module by
+// design (inline definitions route each module's allocations through
+// Memory.mem_alloc/xr_free); a single out-of-line copy would break that.
+#pragma warning(disable : 4595)
 #ifdef DEBUG_MEMORY_NAME
 // Global new/delete override
 # if !(defined(__BORLANDC__) || defined(NO_XRNEW))
@@ -132,6 +137,8 @@ IC void* operator new[] (size_t size) { return Memory.mem_alloc(size?size:1); }
 IC void operator delete[] (void* p) { xr_free(p); }
 # endif
 #endif // DEBUG_MEMORY_MANAGER
+#pragma warning(pop)
+
 
 
 // POOL-ing

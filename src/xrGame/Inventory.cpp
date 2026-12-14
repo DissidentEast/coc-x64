@@ -142,35 +142,35 @@ void CInventory::Take(CGameObject *pObj, bool bNotActivate, bool strict_placemen
 	if(!strict_placement)
 		pIItem->m_ItemCurrPlace.type	= eItemPlaceUndefined;
 
-	bool result							= false;
+	bool _result							= false;
 	switch(pIItem->m_ItemCurrPlace.type)
 	{
 	case eItemPlaceBelt:
-		result							= Belt(pIItem, strict_placement); 
-		if(!result)
+		_result							= Belt(pIItem, strict_placement); 
+		if(!_result)
 			pIItem->m_ItemCurrPlace.type	= eItemPlaceUndefined;
 #ifdef DEBUG
-		if(!result) 
+		if(!_result) 
 			Msg("cant put in belt item %s", *pIItem->object().cName());
 #endif
 
 		break;
 	case eItemPlaceRuck:
-		result							 = Ruck(pIItem, strict_placement);
-		if(!result)
+		_result							 = Ruck(pIItem, strict_placement);
+		if(!_result)
 			pIItem->m_ItemCurrPlace.type = eItemPlaceUndefined;
 #ifdef DEBUG
-		if(!result) 
+		if(!_result) 
 			Msg("cant put in ruck item %s", *pIItem->object().cName());
 #endif
 
 		break;
 	case eItemPlaceSlot:
-		result							= Slot(pIItem->m_ItemCurrPlace.slot_id, pIItem, bNotActivate, strict_placement); 
-		if(!result)
+		_result							= Slot(pIItem->m_ItemCurrPlace.slot_id, pIItem, bNotActivate, strict_placement); 
+		if(!_result)
 			pIItem->m_ItemCurrPlace.type = eItemPlaceUndefined;
 #ifdef DEBUG
-		if(!result) 
+		if(!_result) 
 			Msg("cant slot in slot item %s", *pIItem->object().cName());
 #endif
 		break;
@@ -182,18 +182,18 @@ void CInventory::Take(CGameObject *pObj, bool bNotActivate, bool strict_placemen
 		{
 			if( CanPutInSlot(pIItem, pIItem->BaseSlot()) )
 			{
-				result						= Slot(pIItem->BaseSlot(), pIItem, bNotActivate,strict_placement); VERIFY(result);
+				_result						= Slot(pIItem->BaseSlot(), pIItem, bNotActivate,strict_placement); VERIFY(_result);
 			}else
 				if (CanPutInBelt(pIItem))
 				{
-					result					= Belt(pIItem,strict_placement); VERIFY(result);
+					_result					= Belt(pIItem,strict_placement); VERIFY(_result);
 				}else
 				{
-					result					= Ruck(pIItem,strict_placement); VERIFY(result);
+					_result					= Ruck(pIItem,strict_placement); VERIFY(_result);
 				}
 		}else
 		{
-			result						= Ruck(pIItem,strict_placement); VERIFY(result);
+			_result						= Ruck(pIItem,strict_placement); VERIFY(_result);
 		}
 	}
 	

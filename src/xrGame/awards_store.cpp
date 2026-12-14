@@ -131,7 +131,9 @@ void awards_store::process_award(SAKEField* award_params)
 	VERIFY(awid != at_awards_count);
 
 	int rdate_statid_real		= get_award_reward_date_stat(awid);
+	(void)rdate_statid_real;
 	int rdate_statid_from_table = ATLAS_GET_STAT(award_params[ap_award_rdate].mName);
+	(void)rdate_statid_from_table;
 	VERIFY(rdate_statid_real == rdate_statid_from_table);
 
 	u16	awards_count			= award_params[ap_award_id].mValue.mShort;

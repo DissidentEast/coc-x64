@@ -29,7 +29,7 @@ private:
 	float					calculate_min_run_distance		() const;
 
 	typedef CState<Object>	inherited;
-	virtual void			remove_links	(CObject* object) { inherited::remove_links(object); }
+	virtual void			remove_links	(CObject* _object) { inherited::remove_links(_object); }
 
 	CControl_Com*			m_capturer;
 

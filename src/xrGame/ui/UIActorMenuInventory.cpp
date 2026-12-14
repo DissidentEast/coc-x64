@@ -575,8 +575,9 @@ bool CUIActorMenu::ToSlot(CUICellItem* itm, bool force_place, u16 slot_id)
 			}
 		}
 
-		bool result							= (!b_own_item) || m_pActorInvOwner->inventory().Slot(slot_id, iitem);
-		VERIFY								(result);
+		bool _result							= (!b_own_item) || m_pActorInvOwner->inventory().Slot(slot_id, iitem);
+		(void)_result;
+		VERIFY								(_result);
 
 		CUICellItem* i						= old_owner->RemoveItem(itm, (old_owner==new_owner));
 
@@ -656,14 +657,14 @@ bool CUIActorMenu::ToSlot(CUICellItem* itm, bool force_place, u16 slot_id)
 			return ToSlot(itm, false, slot_id);
 		}
 
-		bool result	= ToSlot(itm, false, slot_id);
-		if(b_own_item && result && slot_id==DETECTOR_SLOT)
+		bool _result	= ToSlot(itm, false, slot_id);
+		if(b_own_item && _result && slot_id==DETECTOR_SLOT)
 		{
 			CCustomDetector* det			= smart_cast<CCustomDetector*>(iitem);
 			det->ToggleDetector				(g_player_hud->attached_item(0)!=NULL);
 		}
 
-		return result;
+		return _result;
 	}
 }
 
@@ -686,8 +687,9 @@ bool CUIActorMenu::ToBag(CUICellItem* itm, bool b_use_cursor_pos)
 
 	if(m_pActorInvOwner->inventory().CanPutInRuck(iitem) || (b_already && (new_owner!=old_owner)) )
 	{
-		bool result							= b_already || (!b_own_item || m_pActorInvOwner->inventory().Ruck(iitem) );
-		VERIFY								(result);
+		bool _result							= b_already || (!b_own_item || m_pActorInvOwner->inventory().Ruck(iitem) );
+		(void)_result;
+		VERIFY								(_result);
 		CUICellItem* i						= old_owner->RemoveItem(itm, (old_owner==new_owner) );
 		if(!i)
 			return false;
@@ -748,8 +750,9 @@ bool CUIActorMenu::ToBelt(CUICellItem* itm, bool b_use_cursor_pos)
 		}else
 				new_owner					= m_pInventoryBeltList;
 
-		bool result							= (!b_own_item) || m_pActorInvOwner->inventory().Belt(iitem);
-		VERIFY								(result);
+		bool _result							= (!b_own_item) || m_pActorInvOwner->inventory().Belt(iitem);
+		(void)_result;
+		VERIFY								(_result);
 		CUICellItem* i						= old_owner->RemoveItem(itm, (old_owner==new_owner) );
 
 		if(b_use_cursor_pos)
@@ -783,11 +786,11 @@ bool CUIActorMenu::ToBelt(CUICellItem* itm, bool b_use_cursor_pos)
 		CUICellItem* slot_cell				= belt_list->GetCellAt(belt_cell_pos).m_item;
 //		VERIFY								(slot_cell && ((PIItem)slot_cell->m_pData)==_iitem);
 
-		bool result							= ToBag(slot_cell, false);
-		VERIFY								(result);
+		bool _result							= ToBag(slot_cell, false);
+		VERIFY								(_result);
 
-		result								= ToBelt(itm, b_use_cursor_pos);
-		return result;
+		_result								= ToBelt(itm, b_use_cursor_pos);
+		return _result;
 	}
 }
 CUIDragDropListEx* CUIActorMenu::GetSlotList(u16 slot_idx)
@@ -800,23 +803,18 @@ CUIDragDropListEx* CUIActorMenu::GetSlotList(u16 slot_idx)
 	{
 		case INV_SLOT_2:
 			return m_pInventoryPistolList;
-			break;
 
 		case INV_SLOT_3:
 			return m_pInventoryAutomaticList;
-			break;
 
 		case OUTFIT_SLOT:
 			return m_pInventoryOutfitList;
-			break;
 
 		case HELMET_SLOT:
 			return m_pInventoryHelmetList;
-			break;
 
 		case DETECTOR_SLOT:
 			return m_pInventoryDetectorList;
-			break;
 
 		default:
 			if ( m_currMenuMode == mmTrade )
@@ -824,9 +822,7 @@ CUIDragDropListEx* CUIActorMenu::GetSlotList(u16 slot_idx)
 				return m_pTradeActorBagList;
 			}
 			return m_pInventoryBagList;
-			break;
 	};
-	return NULL;
 }
 
 bool CUIActorMenu::TryUseItem( CUICellItem* cell_itm )
@@ -1419,8 +1415,8 @@ void CUIActorMenu::ProcessPropertiesBoxClicked( CUIWindow* w, void* d )
 	}
 	case INVENTORY_DROP_ACTION:
 		{
-			void* d = m_UIPropertiesBox->GetClickedItem()->GetData();
-			if ( d == (void*)33 )
+			void* _d = m_UIPropertiesBox->GetClickedItem()->GetData();
+			if ( _d == (void*)33 )
 			{
 				DropAllCurrentItem();
 			}

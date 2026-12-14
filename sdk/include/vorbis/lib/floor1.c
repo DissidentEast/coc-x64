@@ -504,10 +504,10 @@ static int fit_line(lsfit_acc *a,int fits,int *y0,int *y1){
       double fy=y;
       double fxy=xy;
 
-      double a=(fy*fx2-fxy*fx)/denom;
+      double _a=(fy*fx2-fxy*fx)/denom;
       double b=(an*fxy-fx*fy)/denom;
-      *y0=rint(a+b*x0);
-      *y1=rint(a+b*x1);
+      *y0=rint(_a+b*x0);
+      *y1=rint(_a+b*x1);
 
       /* limit to our range! */
       if(*y0>1023)*y0=1023;

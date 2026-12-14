@@ -11,6 +11,6 @@ public:
 	virtual void	execute						();
 	virtual void	update						();
 			void	drag_object					();
-	virtual void	remove_links				(CObject* object) { inherited::remove_links(object);}
+	virtual void	remove_links				(CObject* _object) { inherited::remove_links(_object);}
 			bool	check_vampire				();
 };

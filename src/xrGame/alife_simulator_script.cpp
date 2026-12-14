@@ -34,29 +34,29 @@ CALifeSimulator *alife				()
 	return			(const_cast<CALifeSimulator*>(ai().get_alife()));
 }
 
-CSE_ALifeDynamicObject *alife_object		(const CALifeSimulator *self, ALife::_OBJECT_ID object_id)
+CSE_ALifeDynamicObject *alife_object		(const CALifeSimulator *_self, ALife::_OBJECT_ID object_id)
 {
-	VERIFY			(self);
+	VERIFY			(_self);
 	if (object_id == 0xffff)
 	{
 		Msg("alife():object(id) ! invalid id specified");
 		return (0);
 	}
-	return			(self->objects().object(object_id,true));
+	return			(_self->objects().object(object_id,true));
 }
 
-bool valid_object_id						(const CALifeSimulator *self, ALife::_OBJECT_ID object_id)
+bool valid_object_id						(const CALifeSimulator *_self, ALife::_OBJECT_ID object_id)
 {
-	VERIFY			(self);
+	VERIFY			(_self);
 	return			(object_id != 0xffff);
 }
 
 #ifdef DEBUG
-CSE_ALifeDynamicObject *alife_object		(const CALifeSimulator *self, LPCSTR name)
+CSE_ALifeDynamicObject *alife_object		(const CALifeSimulator *_self, LPCSTR name)
 {
-	VERIFY			(self);
+	VERIFY			(_self);
 	
-	for (CALifeObjectRegistry::OBJECT_REGISTRY::const_iterator it = self->objects().objects().begin(); it != self->objects().objects().end(); it++) {
+	for (CALifeObjectRegistry::OBJECT_REGISTRY::const_iterator it = _self->objects().objects().begin(); it != _self->objects().objects().end(); it++) {
 		CSE_ALifeDynamicObject	*obj = it->second;
 		if (xr_strcmp(obj->name_replace(),name) == 0)
 			return	(it->second);
@@ -66,15 +66,15 @@ CSE_ALifeDynamicObject *alife_object		(const CALifeSimulator *self, LPCSTR name)
 }
 #endif // #ifdef DEBUG
 
-CSE_ALifeDynamicObject *alife_object		(const CALifeSimulator *self, ALife::_OBJECT_ID id, bool no_assert)
+CSE_ALifeDynamicObject *alife_object		(const CALifeSimulator *_self, ALife::_OBJECT_ID id, bool no_assert)
 {
-	VERIFY			(self);
-	return			(self->objects().object(id,no_assert));
+	VERIFY			(_self);
+	return			(_self->objects().object(id,no_assert));
 }
 
-CSE_ALifeDynamicObject *alife_story_object	(const CALifeSimulator *self, ALife::_STORY_ID id)
+CSE_ALifeDynamicObject *alife_story_object	(const CALifeSimulator *_self, ALife::_STORY_ID id)
 {
-	return			(self->story_objects().object(id,true));
+	return			(_self->story_objects().object(id,true));
 }
 
 template <typename _id_type>
@@ -145,12 +145,12 @@ void remove_out_restriction	(CALifeSimulator *alife, CSE_ALifeMonsterAbstract *m
 	alife->remove_restriction	(monster->ID,id,RestrictionSpace::eRestrictorTypeOut);
 }
 
-u32 get_level_id(CALifeSimulator *self)
+u32 get_level_id(CALifeSimulator *_self)
 {
-	return						(self->graph().level().level_id());
+	return						(_self->graph().level().level_id());
 }
 
-CSE_ALifeDynamicObject *CALifeSimulator__create	(CALifeSimulator *self, ALife::_SPAWN_ID spawn_id)
+CSE_ALifeDynamicObject *CALifeSimulator__create	(CALifeSimulator *_self, ALife::_SPAWN_ID spawn_id)
 {
 	const CALifeSpawnRegistry::SPAWN_GRAPH::CVertex	*vertex = ai().alife().spawns().spawns().vertex(spawn_id);
 	THROW2								(vertex,"Invalid spawn id!");
@@ -159,21 +159,21 @@ CSE_ALifeDynamicObject *CALifeSimulator__create	(CALifeSimulator *self, ALife::_
 	THROW								(spawn);
 
 	CSE_ALifeDynamicObject				*object;
-	self->create						(object,spawn,spawn_id);
+	_self->create						(object,spawn,spawn_id);
 
 	return								(object);
 }
 
-CSE_Abstract *CALifeSimulator__spawn_item		(CALifeSimulator *self, LPCSTR section, const Fvector &position, u32 level_vertex_id, GameGraph::_GRAPH_ID game_vertex_id)
+CSE_Abstract *CALifeSimulator__spawn_item		(CALifeSimulator *_self, LPCSTR section, const Fvector &position, u32 level_vertex_id, GameGraph::_GRAPH_ID game_vertex_id)
 {
-	THROW								(self);
-	return								(self->spawn_item(section,position,level_vertex_id,game_vertex_id,ALife::_OBJECT_ID(-1)));
+	THROW								(_self);
+	return								(_self->spawn_item(section,position,level_vertex_id,game_vertex_id,ALife::_OBJECT_ID(-1)));
 }
 
-CSE_Abstract *CALifeSimulator__spawn_item2		(CALifeSimulator *self, LPCSTR section, const Fvector &position, u32 level_vertex_id, GameGraph::_GRAPH_ID game_vertex_id, ALife::_OBJECT_ID id_parent)
+CSE_Abstract *CALifeSimulator__spawn_item2		(CALifeSimulator *_self, LPCSTR section, const Fvector &position, u32 level_vertex_id, GameGraph::_GRAPH_ID game_vertex_id, ALife::_OBJECT_ID id_parent)
 {
 	if (id_parent == ALife::_OBJECT_ID(-1))
-		return							(self->spawn_item(section,position,level_vertex_id,game_vertex_id,id_parent));
+		return							(_self->spawn_item(section,position,level_vertex_id,game_vertex_id,id_parent));
 
 	CSE_ALifeDynamicObject				*object = ai().alife().objects().object(id_parent,true);
 	if (!object) {
@@ -182,15 +182,15 @@ CSE_Abstract *CALifeSimulator__spawn_item2		(CALifeSimulator *self, LPCSTR secti
 	}
 
 	if (!object->m_bOnline)
-		return							(self->spawn_item(section,position,level_vertex_id,game_vertex_id,id_parent));
+		return							(_self->spawn_item(section,position,level_vertex_id,game_vertex_id,id_parent));
 
 	NET_Packet							packet;
 	packet.w_begin						(M_SPAWN);
 	packet.w_stringZ					(section);
 	
-	CSE_Abstract						*item = self->spawn_item(section,position,level_vertex_id,game_vertex_id,id_parent,false);
+	CSE_Abstract						*item = _self->spawn_item(section,position,level_vertex_id,game_vertex_id,id_parent,false);
 	item->Spawn_Write					(packet,FALSE);
-	self->server().FreeID				(item->ID,0);
+	_self->server().FreeID				(item->ID,0);
 	F_entity_Destroy					(item);
 
 	ClientID							clientID;
@@ -199,17 +199,17 @@ CSE_Abstract *CALifeSimulator__spawn_item2		(CALifeSimulator *self, LPCSTR secti
 	u16									dummy;
 	packet.r_begin						(dummy);
 	VERIFY								(dummy == M_SPAWN);
-	return								(self->server().Process_spawn(packet,clientID));
+	return								(_self->server().Process_spawn(packet,clientID));
 }
 
 //Alundaio: Allows to call alife():register(se_obj) manually afterward so that packet editing can be done safely when spawning object with a parent
-CSE_Abstract *CALifeSimulator__spawn_item3(CALifeSimulator *self, LPCSTR section, const Fvector &position, u32 level_vertex_id, GameGraph::_GRAPH_ID game_vertex_id, ALife::_OBJECT_ID id_parent, bool reg = true)
+CSE_Abstract *CALifeSimulator__spawn_item3(CALifeSimulator *_self, LPCSTR section, const Fvector &position, u32 level_vertex_id, GameGraph::_GRAPH_ID game_vertex_id, ALife::_OBJECT_ID id_parent, bool reg = true)
 {
 	if (reg == true)
-		return CALifeSimulator__spawn_item2(self, section, position, level_vertex_id, game_vertex_id, id_parent);
+		return CALifeSimulator__spawn_item2(_self, section, position, level_vertex_id, game_vertex_id, id_parent);
 		
 	if (id_parent == ALife::_OBJECT_ID(-1))
-		return							(self->spawn_item(section, position, level_vertex_id, game_vertex_id, id_parent));
+		return							(_self->spawn_item(section, position, level_vertex_id, game_vertex_id, id_parent));
 
 	CSE_ALifeDynamicObject				*object = ai().alife().objects().object(id_parent, true);
 	if (!object) {
@@ -218,17 +218,17 @@ CSE_Abstract *CALifeSimulator__spawn_item3(CALifeSimulator *self, LPCSTR section
 	}
 
 	if (!object->m_bOnline)
-		return							(self->spawn_item(section, position, level_vertex_id, game_vertex_id, id_parent));
+		return							(_self->spawn_item(section, position, level_vertex_id, game_vertex_id, id_parent));
 
-	CSE_Abstract						*item = self->spawn_item(section, position, level_vertex_id, game_vertex_id, id_parent, false);
+	CSE_Abstract						*item = _self->spawn_item(section, position, level_vertex_id, game_vertex_id, id_parent, false);
 
 	return								(item);
 }
 
-CSE_Abstract *CALifeSimulator__spawn_ammo		(CALifeSimulator *self, LPCSTR section, const Fvector &position, u32 level_vertex_id, GameGraph::_GRAPH_ID game_vertex_id, ALife::_OBJECT_ID id_parent, int ammo_to_spawn)
+CSE_Abstract *CALifeSimulator__spawn_ammo		(CALifeSimulator *_self, LPCSTR section, const Fvector &position, u32 level_vertex_id, GameGraph::_GRAPH_ID game_vertex_id, ALife::_OBJECT_ID id_parent, int ammo_to_spawn)
 {
 //	if (id_parent == ALife::_OBJECT_ID(-1))
-//		return							(self->spawn_item(section,position,level_vertex_id,game_vertex_id,id_parent));
+//		return							(_self->spawn_item(section,position,level_vertex_id,game_vertex_id,id_parent));
 	CSE_ALifeDynamicObject				*object = 0;
 	if (id_parent != ALife::_OBJECT_ID(-1)) {
 		object							= ai().alife().objects().object(id_parent,true);
@@ -239,7 +239,7 @@ CSE_Abstract *CALifeSimulator__spawn_ammo		(CALifeSimulator *self, LPCSTR sectio
 	}
 
 	if (!object || !object->m_bOnline) {
-		CSE_Abstract					*item = self->spawn_item(section,position,level_vertex_id,game_vertex_id,id_parent);
+		CSE_Abstract					*item = _self->spawn_item(section,position,level_vertex_id,game_vertex_id,id_parent);
 
 		CSE_ALifeItemAmmo				*ammo = smart_cast<CSE_ALifeItemAmmo*>(item);
 		THROW							(ammo);
@@ -253,7 +253,7 @@ CSE_Abstract *CALifeSimulator__spawn_ammo		(CALifeSimulator *self, LPCSTR sectio
 	packet.w_begin						(M_SPAWN);
 	packet.w_stringZ					(section);
 	
-	CSE_Abstract						*item = self->spawn_item(section,position,level_vertex_id,game_vertex_id,id_parent,false);
+	CSE_Abstract						*item = _self->spawn_item(section,position,level_vertex_id,game_vertex_id,id_parent,false);
 
 	CSE_ALifeItemAmmo					*ammo = smart_cast<CSE_ALifeItemAmmo*>(item);
 	THROW								(ammo);
@@ -261,7 +261,7 @@ CSE_Abstract *CALifeSimulator__spawn_ammo		(CALifeSimulator *self, LPCSTR sectio
 	ammo->a_elapsed						= (u16)ammo_to_spawn;
 
 	item->Spawn_Write					(packet,FALSE);
-	self->server().FreeID				(item->ID,0);
+	_self->server().FreeID				(item->ID,0);
 	F_entity_Destroy					(item);
 
 	ClientID							clientID;
@@ -270,18 +270,18 @@ CSE_Abstract *CALifeSimulator__spawn_ammo		(CALifeSimulator *self, LPCSTR sectio
 	u16									dummy;
 	packet.r_begin						(dummy);
 	VERIFY								(dummy == M_SPAWN);
-	return								(self->server().Process_spawn(packet,clientID));
+	return								(_self->server().Process_spawn(packet,clientID));
 }
 
-ALife::_SPAWN_ID CALifeSimulator__spawn_id		(CALifeSimulator *self, ALife::_SPAWN_STORY_ID spawn_story_id)
+ALife::_SPAWN_ID CALifeSimulator__spawn_id		(CALifeSimulator *_self, ALife::_SPAWN_STORY_ID spawn_story_id)
 {
-	return								(((const CALifeSimulator *)self)->spawns().spawn_id(spawn_story_id));
+	return								(((const CALifeSimulator *)_self)->spawns().spawn_id(spawn_story_id));
 }
 
-void CALifeSimulator__release					(CALifeSimulator *self, CSE_Abstract *object, bool)
+void CALifeSimulator__release					(CALifeSimulator *_self, CSE_Abstract *object, bool)
 {
-	VERIFY								(self);
-//	self->release						(object,true);
+	VERIFY								(_self);
+//	_self->release						(object,true);
 
 	THROW								(object);
     if (!object) return;
@@ -289,7 +289,7 @@ void CALifeSimulator__release					(CALifeSimulator *self, CSE_Abstract *object, 
 	THROW								(alife_object);
     if (!alife_object) return;
 	if (!alife_object->m_bOnline) {
-		self->release					(object,true);
+		_self->release					(object,true);
 		return;
 	}
 
@@ -302,27 +302,27 @@ void CALifeSimulator__release					(CALifeSimulator *self, CSE_Abstract *object, 
 	Level().Send						(packet,net_flags(TRUE,TRUE));
 }
 
-LPCSTR get_level_name							(const CALifeSimulator *self, int level_id)
+LPCSTR get_level_name							(const CALifeSimulator *_self, int level_id)
 {
-	LPCSTR								result = *ai().game_graph().header().level((GameGraph::_LEVEL_ID)level_id).name();
-	return								(result);
+	LPCSTR								_result = *ai().game_graph().header().level((GameGraph::_LEVEL_ID)level_id).name();
+	return								(_result);
 }
 
-CSE_ALifeCreatureActor *get_actor				(const CALifeSimulator *self)
+CSE_ALifeCreatureActor *get_actor				(const CALifeSimulator *_self)
 {
-	THROW								(self);
-	return								(self->graph().actor());
+	THROW								(_self);
+	return								(_self->graph().actor());
 }
 
-KNOWN_INFO_VECTOR *registry						(const CALifeSimulator *self, const ALife::_OBJECT_ID &id)
+KNOWN_INFO_VECTOR *registry						(const CALifeSimulator *_self, const ALife::_OBJECT_ID &id)
 {
-	THROW								(self);
-	return								(self->registry(info_portions).object(id, true));
+	THROW								(_self);
+	return								(_self->registry(info_portions).object(id, true));
 }
 
-bool has_info									(const CALifeSimulator *self, const ALife::_OBJECT_ID &id, LPCSTR info_id)
+bool has_info									(const CALifeSimulator *_self, const ALife::_OBJECT_ID &id, LPCSTR info_id)
 {
-	const KNOWN_INFO_VECTOR				*known_info = registry(self,id);
+	const KNOWN_INFO_VECTOR				*known_info = registry(_self,id);
 	if (!known_info)
 		return							(false);
 
@@ -332,11 +332,11 @@ bool has_info									(const CALifeSimulator *self, const ALife::_OBJECT_ID &id,
 	return								(true);
 }
 
-bool dont_has_info								(const CALifeSimulator *self, const ALife::_OBJECT_ID &id, LPCSTR info_id)
+bool dont_has_info								(const CALifeSimulator *_self, const ALife::_OBJECT_ID &id, LPCSTR info_id)
 {
-	THROW								(self);
+	THROW								(_self);
 	// absurdly, but only because of scriptwriters needs
-	return								(!has_info(self,id,info_id));
+	return								(!has_info(_self,id,info_id));
 }
 
 //Alundaio: teleport object
@@ -357,14 +357,14 @@ void IterateInfo(const CALifeSimulator *alife, const ALife::_OBJECT_ID &id, luab
 		functor(id, (LPCSTR)(*I).c_str());
 }
 
-CSE_Abstract* reprocess_spawn(CALifeSimulator *self, CSE_Abstract *object)
+CSE_Abstract* reprocess_spawn(CALifeSimulator *_self, CSE_Abstract *object)
 {
 	NET_Packet	packet;
 	packet.w_begin(M_SPAWN);
 	packet.w_stringZ(object->s_name);
 
 	object->Spawn_Write(packet, FALSE);
-	self->server().FreeID(object->ID, 0);
+	_self->server().FreeID(object->ID, 0);
 	F_entity_Destroy(object);
 
 	ClientID							clientID;
@@ -373,15 +373,15 @@ CSE_Abstract* reprocess_spawn(CALifeSimulator *self, CSE_Abstract *object)
 	u16									dummy;
 	packet.r_begin(dummy);
 
-	return	(self->server().Process_spawn(packet, clientID));
+	return	(_self->server().Process_spawn(packet, clientID));
 }
 
-CSE_Abstract* try_to_clone_object(CALifeSimulator *self, CSE_Abstract *object, LPCSTR section, const Fvector &position, u32 level_vertex_id, GameGraph::_GRAPH_ID game_vertex_id, ALife::_OBJECT_ID id_parent, bool bRegister = true)
+CSE_Abstract* try_to_clone_object(CALifeSimulator *_self, CSE_Abstract *object, LPCSTR section, const Fvector &position, u32 level_vertex_id, GameGraph::_GRAPH_ID game_vertex_id, ALife::_OBJECT_ID id_parent, bool bRegister = true)
 {
 	CSE_ALifeItemWeaponMagazined* wpnmag = smart_cast<CSE_ALifeItemWeaponMagazined*>(object);
 	if (wpnmag)
 	{
-		CSE_Abstract *absClone = self->spawn_item(section, position, level_vertex_id, game_vertex_id, id_parent, false);
+		CSE_Abstract *absClone = _self->spawn_item(section, position, level_vertex_id, game_vertex_id, id_parent, false);
 		if (!absClone)
 			return (0);
 
@@ -396,20 +396,20 @@ CSE_Abstract* try_to_clone_object(CALifeSimulator *self, CSE_Abstract *object, L
 		clone->m_upgrades = wpnmag->m_upgrades;
 		clone->set_ammo_elapsed(wpnmag->get_ammo_elapsed());
 
-		return	bRegister ? reprocess_spawn(self, absClone) : absClone;// (self->server().Process_spawn(packet, clientID));
+		return	bRegister ? reprocess_spawn(_self, absClone) : absClone;// (_self->server().Process_spawn(packet, clientID));
 	}
 
 	return (0);
 }
 
-void set_objects_per_update(CALifeSimulator *self,u32 count)
+void set_objects_per_update(CALifeSimulator *_self,u32 count)
 {
-	self->objects_per_update(count);
+	_self->objects_per_update(count);
 }
 
-void set_process_time(CALifeSimulator *self, int micro)
+void set_process_time(CALifeSimulator *_self, int micro)
 {
-	self->set_process_time(micro);
+	_self->set_process_time(micro);
 }
 //-Alundaio
 

@@ -11,7 +11,7 @@ public:
 	virtual	void		execute					();
 	virtual bool 		check_completion		();
 	virtual bool 		check_start_conditions	();
-	virtual void		remove_links			(CObject* object) { inherited::remove_links(object);}
+	virtual void		remove_links			(CObject* _object) { inherited::remove_links(_object);}
 };
 
 #include "monster_state_attack_camp_stealout_inline.h"

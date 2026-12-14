@@ -109,7 +109,7 @@ CCustomMonster::~CCustomMonster	()
 	xr_delete					(m_movement_manager);
 	xr_delete					(m_sound_player);
 
-	// Lain: added (asking GameLevel to forget about self)
+	// Lain: added (asking GameLevel to forget about _self)
 	if ( g_pGameLevel )
 	{
 		g_pGameLevel->SoundEvent_OnDestDestroy(this);
@@ -702,12 +702,12 @@ BOOL CCustomMonster::net_Spawn	(CSE_Abstract* DC)
 	if (!movement().net_Spawn(DC) || !inherited::net_Spawn(DC) || !CScriptEntity::net_Spawn(DC))
 		return					(FALSE);
 
-	ISpatial					*self = smart_cast<ISpatial*> (this);
-	if (self) {
-		self->spatial.type		|= STYPE_VISIBLEFORAI;
+	ISpatial					*_self = smart_cast<ISpatial*> (this);
+	if (_self) {
+		_self->spatial.type		|= STYPE_VISIBLEFORAI;
 		// enable react to sound only if alive
 		if (g_Alive())
-			self->spatial.type	|= STYPE_REACTTOSOUND;
+			_self->spatial.type	|= STYPE_REACTTOSOUND;
 	}
 
 	CSE_Abstract				*e	= (CSE_Abstract*)(DC);
@@ -1102,7 +1102,7 @@ bool CCustomMonster::update_critical_wounded	(const u16 &bone_id, const float &p
 #ifdef DEBUG
 
 extern void dbg_draw_frustum (float FOV, float _FAR, float A, Fvector &P, Fvector &D, Fvector &U);
-void draw_visiblity_rays	(CCustomMonster *self, const CObject *object, collide::rq_results& rq_storage);
+void draw_visiblity_rays	(CCustomMonster *_self, const CObject *object, collide::rq_results& rq_storage);
 
 void CCustomMonster::OnRender()
 {

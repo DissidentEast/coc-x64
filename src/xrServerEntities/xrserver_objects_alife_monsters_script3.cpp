@@ -61,9 +61,9 @@ void CSE_ALifeCreaturePhantom::script_register(lua_State *L)
 	];
 }
 
-static SRotation* CSE_ALifeCreatureAbstract__o_torso	(CSE_ALifeCreatureAbstract* self)
+static SRotation* CSE_ALifeCreatureAbstract__o_torso	(CSE_ALifeCreatureAbstract* _self)
 {
-	return	(&self->o_torso);
+	return	(&_self->o_torso);
 }
 
 void CSE_ALifeCreatureAbstract::script_register(lua_State *L)

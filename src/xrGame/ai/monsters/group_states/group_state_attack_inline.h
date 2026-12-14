@@ -512,9 +512,9 @@ bool CStateGroupAttackAbstract::check_behinder()
 }
 
 TEMPLATE_SPECIALIZATION
-void CStateGroupAttackAbstract::remove_links(CObject* object)
+void CStateGroupAttackAbstract::remove_links(CObject* _object)
 {
-	if ( m_enemy == object )
+	if ( m_enemy == _object )
 	{
 		m_enemy	= 0;
 	}

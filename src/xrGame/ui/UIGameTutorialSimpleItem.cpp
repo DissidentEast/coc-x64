@@ -84,13 +84,13 @@ void CUISequenceSimpleItem::Load(CUIXml* xml, int idx)
 	
 	int actions_count				= xml->GetNodesNum	(0,0,"action");
 	m_actions.resize				(actions_count);
-	for(int idx=0; idx<actions_count; ++idx)
+	for(int _idx=0; _idx<actions_count; ++_idx)
 	{
-		SActionItem& itm			= m_actions[idx];
-		LPCSTR str					= xml->ReadAttrib("action", idx, "id");
+		SActionItem& itm			= m_actions[_idx];
+		LPCSTR str					= xml->ReadAttrib("action", _idx, "id");
 		itm.m_action				= action_name_to_id(str);
-		itm.m_bfinalize				= !!xml->ReadAttribInt("action", idx, "finalize", FALSE);
-		itm.m_functor				= xml->Read(xml->GetLocalRoot(), "action", idx, "");
+		itm.m_bfinalize				= !!xml->ReadAttribInt("action", _idx, "finalize", FALSE);
+		itm.m_functor				= xml->Read(xml->GetLocalRoot(), "action", _idx, "");
 	}
 
 	//ui-components
@@ -248,10 +248,10 @@ void CUISequenceSimpleItem::Start()
 		bool bShowPda			= false;
 		CUIGameSP* ui_game_sp	= smart_cast<CUIGameSP*>(CurrentGameUI());
 
-		if (     !stricmp( m_pda_section, "pda_tasks"       ) ) {ui_game_sp->GetPdaMenu().SetActiveSubdialog("eptTasks");		bShowPda = true;	}
-		else if( !stricmp( m_pda_section, "pda_ranking"     ) ) {ui_game_sp->GetPdaMenu().SetActiveSubdialog("eptRanking");	bShowPda = true;	}
-		else if( !stricmp( m_pda_section, "pda_logs"        ) ) {ui_game_sp->GetPdaMenu().SetActiveSubdialog("eptLogs");		bShowPda = true;	}
-		else if( !stricmp( m_pda_section, "pda_show_second_task_wnd" ) )
+		if (     !_stricmp( m_pda_section, "pda_tasks"       ) ) {ui_game_sp->GetPdaMenu().SetActiveSubdialog("eptTasks");		bShowPda = true;	}
+		else if( !_stricmp( m_pda_section, "pda_ranking"     ) ) {ui_game_sp->GetPdaMenu().SetActiveSubdialog("eptRanking");	bShowPda = true;	}
+		else if( !_stricmp( m_pda_section, "pda_logs"        ) ) {ui_game_sp->GetPdaMenu().SetActiveSubdialog("eptLogs");		bShowPda = true;	}
+		else if( !_stricmp( m_pda_section, "pda_show_second_task_wnd" ) )
 		{
 			ui_game_sp->GetPdaMenu().Show_SecondTaskWnd(true);	bShowPda = true;
 		}
@@ -317,6 +317,7 @@ void CUISequenceSimpleItem::OnKeyboardPress	(int dik)
 		{
 			luabind::functor<void>	functor_to_call;
 			bool functor_exists		= ai().script_engine().functor(itm.m_functor.c_str() ,functor_to_call);
+			(void)functor_exists;
 			THROW3					(functor_exists, "Cannot find script function described in tutorial item ", itm.m_functor.c_str());
 			functor_to_call			();
 

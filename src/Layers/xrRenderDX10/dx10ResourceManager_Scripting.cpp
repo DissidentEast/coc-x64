@@ -168,6 +168,7 @@ static void *lua_alloc	(void *ud, void *ptr, size_t osize, size_t nsize) {
 	doug_lea_allocator	g_render_lua_allocator( 0, 0, "render:lua" );
 #endif // #ifdef USE_ARENA_ALLOCATOR
 
+#ifdef USE_GSC_MEM_ALLOC
 static void *lua_alloc		(void *ud, void *ptr, size_t osize, size_t nsize) {
 #ifndef USE_MEMORY_MONITOR
 	(void)ud;
@@ -201,6 +202,7 @@ static void *lua_alloc		(void *ud, void *ptr, size_t osize, size_t nsize) {
 	return							result;
 #endif // #ifndef USE_MEMORY_MONITOR
 }
+#endif // USE_GSC_MEM_ALLOC
 #endif // USE_DL_ALLOCATOR
 
 // export

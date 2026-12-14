@@ -4,6 +4,7 @@
 
 //---------------------------------------------------------------------------
 
+#pragma pack(push,8)
 class ListItem{
 	friend class		CListHelper;
     friend class		TItemList;
@@ -43,6 +44,8 @@ public:
 	IC LPCSTR			Key				(){return *key;}
     IC void				SetIcon			(int index){icon_index=index;}
 };
+
+#pragma pack(pop)
 
 DEFINE_VECTOR			(ListItem*,ListItemsVec,ListItemsIt);
 //---------------------------------------------------------------------------

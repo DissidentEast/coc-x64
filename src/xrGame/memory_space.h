@@ -128,7 +128,7 @@ namespace MemorySpace {
 
 		IC			CMemoryObject	();
 		IC	bool	operator==		(u16 id) const;
-		IC	void	fill			(const T *game_object, const T *self, const squad_mask_type &mask);
+		IC	void	fill			(const T *game_object, const T *_self, const squad_mask_type &mask);
 	};
 
 	struct CVisibleObject : CMemoryObject<CGameObject> {
@@ -151,9 +151,9 @@ namespace MemorySpace {
 			m_visible.set			(mask,value ? TRUE : FALSE);
 		}
 
-		IC	void	fill							(const CGameObject *game_object, const CGameObject *self, const squad_mask_type &mask, const squad_mask_type &visibility_mask)
+		IC	void	fill							(const CGameObject *game_object, const CGameObject *_self, const squad_mask_type &mask, const squad_mask_type &visibility_mask)
 		{
-			inherited::fill			(game_object,self,mask);
+			inherited::fill			(game_object,_self,mask);
 			m_visible.set			(visibility_mask,TRUE);
 		}
 	};
@@ -168,9 +168,9 @@ namespace MemorySpace {
 		ESoundTypes					m_sound_type;
 		float						m_power;
 
-		IC	void	fill							(const CGameObject *game_object, const CGameObject *self, const ESoundTypes sound_type, const float sound_power, const squad_mask_type &mask)
+		IC	void	fill							(const CGameObject *game_object, const CGameObject *_self, const ESoundTypes sound_type, const float sound_power, const squad_mask_type &mask)
 		{
-			CMemoryObject<CGameObject>::fill	(game_object,self,mask);
+			CMemoryObject<CGameObject>::fill	(game_object,_self,mask);
 			m_sound_type			= sound_type;
 			m_power					= sound_power;
 		}

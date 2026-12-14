@@ -342,9 +342,9 @@ bool CStateGroupEatAbstract::hungry()
 }
 
 TEMPLATE_SPECIALIZATION
-void CStateGroupEatAbstract::remove_links	(CObject* object)
+void CStateGroupEatAbstract::remove_links	(CObject* _object)
 {
-	if (corpse == object)
+	if (corpse == _object)
 		corpse	= 0;
 }
 

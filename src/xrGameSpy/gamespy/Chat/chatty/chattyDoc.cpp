@@ -63,7 +63,7 @@ char __i__[32];
 #define ADD_INT(i)	*str += " | ";\
 					*str += #i;\
 					*str += "--";\
-					itoa(i, __i__, 10);\
+					_itoa(i, __i__, 10);\
 					*str += __i__;
 void ChannelMessage(CHAT chat, const char * channel, const char * user, const char * message, int type, void * param)
 {

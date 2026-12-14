@@ -77,7 +77,7 @@
 	#endif
 	
 	#if (_MSC_VER > 1300)
-		#define itoa(v, s, r) _itoa(v, s, r)
+		#define _itoa(v, s, r) _itoa(v, s, r)
 	#endif
 // PS2
 #elif defined(_PS2)

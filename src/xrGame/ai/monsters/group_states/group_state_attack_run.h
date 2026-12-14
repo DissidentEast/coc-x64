@@ -30,7 +30,7 @@ public:
 
 	virtual bool 		check_completion		();
 	virtual bool 		check_start_conditions	();
-	virtual void		remove_links			(CObject* object) { inherited::remove_links(object);}
+	virtual void		remove_links			(CObject* _object) { inherited::remove_links(_object);}
 };
 
 #include "group_state_attack_run_inline.h"

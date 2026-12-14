@@ -276,7 +276,7 @@ public:
 	virtual void		Execute			(LPCSTR arguments)
 	{
 		string64 cdkey;
-		if ( 0 == stricmp(arguments,"clear") )
+		if ( 0 == _stricmp(arguments,"clear") )
 		{
 			cdkey[0] = 0;
 		}
@@ -607,8 +607,8 @@ protected:
 		param_name[0]	= 0;
 
 		sscanf_s(args_string, "%16s %32s",
-			action_name, sizeof(action_name),
-			param_name, sizeof(param_name));
+			action_name, (unsigned)sizeof(action_name),
+			param_name, (unsigned)sizeof(param_name));
 		m_action_param = param_name;
 
 		if (!xr_strcmp(action_name, "roundstart"))
@@ -899,7 +899,7 @@ public:
 		if (!strncmp(args_, LAST_PRINTED_PLAYER_STR, sizeof(LAST_PRINTED_PLAYER_STR) - 1))
 		{
 			client_id = last_printed_player;
-			if (sscanf_s(args_ + sizeof(LAST_PRINTED_PLAYER_STR), "%d", &ban_time) != 1)
+			if (sscanf_s(args_ + (unsigned)sizeof(LAST_PRINTED_PLAYER_STR), "%d", &ban_time) != 1)
 			{
 				Msg("! ERROR: bad command parameters.");
 				Msg("Ban player. Format: \"sv_banplayer <player session id | \'%s\'> <ban_time_in_sec>\". To receive list of players ids see sv_listplayers",
@@ -961,7 +961,7 @@ public:
 
 		char hex_digest[64];
 		s32 ban_time = 0;
-		if (sscanf_s(args_, "%s %i", &hex_digest, sizeof(hex_digest), &ban_time) != 2)
+		if (sscanf_s(args_, "%s %i", &hex_digest, (unsigned)sizeof(hex_digest), &ban_time) != 2)
 		{
 			Msg("! ERROR: bad command parameters.");
 			Msg("Ban player. Format: \"sv_banplayer_by_digest <hex digest> <ban_time_in_sec>\". To get player hex digest you can enter: sv_listplayers_banned");
@@ -999,7 +999,7 @@ public:
 			tmp_sv_game->UnBanPlayer(last_printed_player_banned);
 		} else
 		{
-			size_t player_index = 0;
+			unsigned int player_index = 0;
 			if (sscanf_s(args_, "%u", &player_index) != 1)
 			{
 				Msg("! ERROR: bad command parameters.");
@@ -1212,7 +1212,7 @@ public:
 			exclude_raid_from_args(args, tmp_dest, sizeof(tmp_dest));
 			if (xr_strlen(tmp_dest))
 			{
-				sscanf_s(tmp_dest, "%s", filter_string);
+				sscanf_s(tmp_dest, "%s", filter_string, (unsigned)sizeof(filter_string));
 				tmp_functor.filter_string = filter_string;
 			}
 		}
@@ -1295,7 +1295,7 @@ public:
 		exclude_raid_from_args(args, tmp_dest, sizeof(tmp_dest));
 		if (xr_strlen(tmp_dest))
 		{
-			sscanf_s(tmp_dest, "%s", filter_dest);
+			sscanf_s(tmp_dest, "%s", filter_dest, (unsigned)sizeof(filter_dest));
 		}
 		tmp_sv_game->PrintBanList(filter_dest);
 		Level().Server->Print_Banned_Addreses();
@@ -1324,9 +1324,9 @@ public:
 		GameType[0]		=0;
 		
 		sscanf_s		(args,"%255s %255s %255s",
-			LevelName, sizeof(LevelName),
-			LevelVersion, sizeof(LevelVersion),
-			GameType, sizeof(GameType)
+			LevelName, (unsigned)sizeof(LevelName),
+			LevelVersion, (unsigned)sizeof(LevelVersion),
+			GameType, (unsigned)sizeof(GameType)
 		);
 
 		EGameIDs GameTypeID = ParseStringToGameType(GameType);
@@ -1424,8 +1424,8 @@ public:
 		LevelName[0]	=	0;
 		LevelVersion[0] =	0;
 		sscanf_s		(args,"%255s %255s",
-			LevelName, sizeof(LevelName),
-			LevelVersion, sizeof(LevelVersion)
+			LevelName, (unsigned)sizeof(LevelName),
+			LevelVersion, (unsigned)sizeof(LevelVersion)
 		);
 
 		string1024		argsNew;

@@ -27,10 +27,10 @@ CScriptIniFile *reload_system_ini()
 	return	((CScriptIniFile*)pSettings);
 }
 
-void section_for_each(CScriptIniFile* self, luabind::functor<bool> functor)
+void section_for_each(CScriptIniFile* _self, luabind::functor<bool> functor)
 {
     typedef CInifile::Root sections_type;
-    sections_type& sections = self->sections();
+    sections_type& sections = _self->sections();
 
     sections_type::const_iterator i = sections.begin();
     sections_type::const_iterator e = sections.end();
@@ -50,17 +50,17 @@ CScriptIniFile *get_game_ini()
 }
 #endif // XRGAME_EXPORTS
 
-bool r_line(CScriptIniFile *self, LPCSTR S, int L,	luabind::internal_string &N, luabind::internal_string &V)
+bool r_line(CScriptIniFile *_self, LPCSTR S, int L,	luabind::internal_string &N, luabind::internal_string &V)
 {
-	THROW3			(self->section_exist(S),"Cannot find section",S);
-	THROW2			((int)self->line_count(S) > L,"Invalid line number");
+	THROW3			(_self->section_exist(S),"Cannot find section",S);
+	THROW2			((int)_self->line_count(S) > L,"Invalid line number");
 	
 	N				= "";
 	V				= "";
 	
 	LPCSTR			n,v;
-	bool			result = !!self->r_line(S,L,&n,&v);
-	if (!result)
+	bool			_result = !!_self->r_line(S,L,&n,&v);
+	if (!_result)
 		return		(false);
 
 	N				= n;

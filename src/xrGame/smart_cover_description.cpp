@@ -118,6 +118,7 @@ void description::load_loopholes	(shared_str const &table_id)
 			loopholes,
 			LUA_TTABLE
 		);
+	(void)result;
 	VERIFY2						(result, make_string("bad or missing loopholes table in smart_cover [%s]", table_id.c_str()));
 
 	luabind::object::iterator	I = loopholes.begin();
@@ -201,6 +202,7 @@ void description::load_transitions	(shared_str const &table_id)
 			transitions,
 			LUA_TTABLE
 		);
+	(void)result;
 	VERIFY						(result);
 	
 	luabind::object::iterator	I = transitions.begin();

@@ -410,8 +410,8 @@ bool CScriptEntity::bfAssignParticles(CScriptEntityAction *tpEntityAction)
 		if (true/** !l_tParticleAction.m_tpParticleSystem/**/)
 			if (!l_tParticleAction.m_bStartedToPlay) {
 				const Fmatrix	&l_tMatrix = GetUpdatedMatrix(*l_tParticleAction.m_caBoneName,l_tParticleAction.m_tParticlePosition,l_tParticleAction.m_tParticleAngles);
-				Fvector zero_vel={0.f,0.f,0.f};
-				l_tParticleAction.m_tpParticleSystem->UpdateParent(l_tMatrix,zero_vel);
+				Fvector _zero_vel={0.f,0.f,0.f};
+				l_tParticleAction.m_tpParticleSystem->UpdateParent(l_tMatrix,_zero_vel);
 				l_tParticleAction.m_tpParticleSystem->play_at_pos(l_tMatrix.c);
 				l_tParticleAction.m_bStartedToPlay = true;
 			}
@@ -609,6 +609,7 @@ bool CScriptEntity::bfScriptAnimation()
 					continue;
 				result			= blend;
 				CMotionDef	*MD = skeleton_animated->LL_GetMotionDef( animation );
+				(void)MD;
 				VERIFY( MD );
 				if ( m_use_animation_movement_controller )
 					m_object->create_anim_mov_ctrl	( blend, 0, true );

@@ -1821,6 +1821,7 @@ BOOL game_sv_CaptureTheArtefact::OnActivate(u16 eid_who, u16 eid_target)
 	
 	CSE_ActorMP *e_who = smart_cast<CSE_ActorMP*>(m_server->ID_to_entity(eid_who));
 	CSE_Abstract *e_item = m_server->ID_to_entity(eid_target);
+	(void)e_item;
 	
 	VERIFY2(e_who,
 		make_string("failed to get actor entity (id = %d)",eid_who).c_str());
@@ -1946,10 +1947,10 @@ void game_sv_CaptureTheArtefact::OnDetachItem(CSE_ActorMP *actor, CSE_Abstract *
 		
 		if (EventPack.B.count > 2)	
 			u_EventSend(EventPack);
-        for (auto item : to_destroy)
-            DestroyGameItem(item);
-        for (auto item : to_reject)
-            RejectGameItem(item);
+        for (auto _item : to_destroy)
+            DestroyGameItem(_item);
+        for (auto _item : to_reject)
+            RejectGameItem(_item);
 	};
 }
 

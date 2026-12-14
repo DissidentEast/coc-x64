@@ -160,9 +160,9 @@ void CStateBloodsuckerVampireAbstract::setup_substates()
 }
 
 TEMPLATE_SPECIALIZATION
-void CStateBloodsuckerVampireAbstract::remove_links	(CObject* object)
+void CStateBloodsuckerVampireAbstract::remove_links	(CObject* _object)
 {
-	if (enemy == object)
+	if (enemy == _object)
 		enemy					= 0;
 }
 

@@ -247,6 +247,7 @@ CUIStatic* CUIInventoryCellItem::InitLayer(CUIStatic* s, LPCSTR section, Fvector
 void CUIInventoryCellItem::Update()
 {
 	bool b = Heading();
+	(void)b;
 	inherited::Update();
 
 	inherited::UpdateConditionProgressBar(); //Alundaio

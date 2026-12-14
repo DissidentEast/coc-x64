@@ -11,38 +11,38 @@
 
 using namespace luabind;
 
-bool r_eof(NET_Packet *self)
+bool r_eof(NET_Packet *_self)
 {
-	return			(!!self->r_eof());
+	return			(!!_self->r_eof());
 }
 
-LPCSTR r_stringZ(NET_Packet *self)
+LPCSTR r_stringZ(NET_Packet *_self)
 {
 	shared_str			temp;
-	self->r_stringZ	(temp);
+	_self->r_stringZ	(temp);
 	return			(*temp);
 }
 
-void w_bool(NET_Packet *self, bool value)
+void w_bool(NET_Packet *_self, bool value)
 {
-	self->w_u8		(value ? 1 : 0);
+	_self->w_u8		(value ? 1 : 0);
 }
 
-bool r_bool(NET_Packet *self)
+bool r_bool(NET_Packet *_self)
 {
-	return			(!!self->r_u8());
+	return			(!!_self->r_u8());
 }
 
 //Alundaio: Fix issue with using r_begin
-u32 r_begin(NET_Packet *self,u16 type)
+u32 r_begin(NET_Packet *_self,u16 type)
 {
-	return (self->r_begin(type));
+	return (_self->r_begin(type));
 }
 
-ClientID r_clientID(NET_Packet *self)
+ClientID r_clientID(NET_Packet *_self)
 {
 	ClientID		clientID;
-	self->r_clientID(clientID);
+	_self->r_clientID(clientID);
 	return clientID;
 }
 

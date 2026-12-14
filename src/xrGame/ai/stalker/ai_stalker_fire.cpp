@@ -303,6 +303,7 @@ void CAI_Stalker::Hit(SHit* pHDS)
 
 				//IKinematicsAnimated		*tpKinematics = smart_cast<IKinematicsAnimated*>(Visual());
 				IKinematics *tpKinematics = smart_cast<IKinematics*>(Visual());
+				(void)tpKinematics;
 	#ifdef DEBUG
 				tpKinematics->LL_GetBoneInstance	(HDS.bone());
 				if (HDS.bone() >= tpKinematics->LL_BoneCount()) {
@@ -593,31 +594,31 @@ public:
 	}
 };
 
-IC BOOL ray_query_callback	(collide::rq_result& result, LPVOID params)
+IC BOOL ray_query_callback	(collide::rq_result& _result, LPVOID params)
 {
 	ray_query_param						*param = (ray_query_param*)params;
-	float								power = param->m_holder->feel_vision_mtl_transp(result.O,result.element);
+	float								power = param->m_holder->feel_vision_mtl_transp(_result.O,_result.element);
 	param->m_power						*= power;
 
 //	if (power >= .05f) {
-//		param->m_pick_distance			= result.range;
+//		param->m_pick_distance			= _result.range;
 //		return							(true);
 //	}
 
-	if (!result.O) {
+	if (!_result.O) {
 		if (param->m_power > param->m_power_threshold)
 			return						(true);
 
-		param->m_pick_distance			= result.range;
+		param->m_pick_distance			= _result.range;
 		return							(false);
 	}
 
-	CEntityAlive						*entity_alive = smart_cast<CEntityAlive*>(result.O);
+	CEntityAlive						*entity_alive = smart_cast<CEntityAlive*>(_result.O);
 	if (!entity_alive) {
 		if (param->m_power > param->m_power_threshold)
 			return						(true);
 
-		param->m_pick_distance			= result.range;
+		param->m_pick_distance			= _result.range;
 		return							(false);
 	}
 
@@ -626,7 +627,7 @@ IC BOOL ray_query_callback	(collide::rq_result& result, LPVOID params)
 	else
 		param->m_can_kill_member		= true;
 
-	param->m_pick_distance				= result.range;
+	param->m_pick_distance				= _result.range;
 	return								(false);
 }
 
@@ -682,13 +683,13 @@ void CAI_Stalker::can_kill_entity_from	(const Fvector &position, Fvector directi
 
 IC	float CAI_Stalker::start_pick_distance	() const
 {
-	float					result = 50.f;
+	float					_result = 50.f;
 	if (!memory().enemy().selected())
-		return				(result);
+		return				(_result);
 
 	return					(
 		_max(
-			result,
+			_result,
 			memory().enemy().selected()->Position().distance_to(Position()) + 1.f
 		)
 	);

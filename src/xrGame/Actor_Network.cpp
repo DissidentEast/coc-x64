@@ -654,7 +654,7 @@ BOOL CActor::net_Spawn		(CSE_Abstract* DC)
 
 
 	//-------------------------------------
-	m_States.empty();
+	m_States.clear();
 	//-------------------------------------
 	if (!g_Alive())
 	{
@@ -1806,6 +1806,7 @@ void				CActor::OnCriticalHitHealthLoss			()
 	if (GameID() == eGameIDSingle || !OnServer()) return;
 
 	CObject* pLastHitter = Level().Objects.net_Find(m_iLastHitterID);
+	(void)pLastHitter;
 	CObject* pLastHittingWeapon = Level().Objects.net_Find(m_iLastHittingWeaponID);
 
 #ifdef DEBUG

@@ -116,10 +116,10 @@ namespace luabind { namespace detail {
             typedef typename unwrap_parameter_type<T, A>::type arg0;
             typedef typename unwrap_parameter_type<T, B>::type arg1;
 
-            static void execute(lua_State* L, arg0 _0, arg1 _1)
+            static void execute(lua_State* L, arg0 _0, arg1 _arg1)
             {
                 Derived::template apply<arg0, arg1, Policies>::execute(
-                    L, _0, _1);
+                    L, _0, _arg1);
             }
         };
 
@@ -185,9 +185,9 @@ namespace luabind {
             template<class T0, class T1, class Policies> \
             struct apply \
             { \
-                static void execute(lua_State* L, T0 _0, T1 _1) \
+                static void execute(lua_State* L, T0 _0, T1 _arg1) \
                 { \
-                    detail::operator_result(L, _0 op _1, (Policies*)0); \
+                    detail::operator_result(L, _0 op _arg1, (Policies*)0); \
                 } \
             }; \
 \

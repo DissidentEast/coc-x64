@@ -350,7 +350,7 @@ void CheckResponse(GPConnection * connection, void * arg_, void * param)
 	if(arg->result == GP_NO_ERROR)
 	{
 		strMessage += "pid = ";
-		itoa(arg->profile, buf, 10);
+		_itoa(arg->profile, buf, 10);
 		strMessage += buf;
 	}
 	else
@@ -381,7 +381,7 @@ void NewUserResponse(GPConnection * connection, void * arg_, void * param)
 		strMessage = "Success\n";
 
 		strMessage += "pid = ";
-		itoa(arg->profile, buf, 10);
+		_itoa(arg->profile, buf, 10);
 		strMessage += buf;
 	}
 	else
@@ -395,7 +395,7 @@ void NewUserResponse(GPConnection * connection, void * arg_, void * param)
 		else if(errorCode == GP_NEWUSER_BAD_NICK)
 		{
 			strMessage += "Profile already exists: ";
-			itoa(arg->profile, buf, 10);
+			_itoa(arg->profile, buf, 10);
 			strMessage += buf;
 		}
 		else if(errorCode == GP_NEWUSER_UNIQUENICK_INUSE)
@@ -509,8 +509,8 @@ void GetInfoResponse(GPConnection * connection, void * arg_, void * param)
 		{
 			dlg->m_iaddress = inet_ntoa(addr);
 			dlg->m_iaddress += ":";
-			//itoa(statusInfo.buddyPort, intValue, 10);
-			itoa(status.port, intValue, 10);
+			//_itoa(statusInfo.buddyPort, intValue, 10);
+			_itoa(status.port, intValue, 10);
 			dlg->m_iaddress += intValue;
 			dlg->m_status = status.status;
 			dlg->m_statusString = status.statusString;

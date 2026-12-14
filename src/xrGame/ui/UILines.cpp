@@ -144,6 +144,7 @@ void CUILines::ParseText(bool force)
 				const u32 tcolor = line->m_subLines[i].m_color;
 				char szTempLine[ MAX_MB_CHARS ] , *pszSearch = NULL;
 				size_t llen = xr_strlen( line->m_subLines[i].m_text.c_str() );
+				(void)llen;
 				VERIFY( llen < MAX_MB_CHARS );
 				xr_strcpy( szTempLine , line->m_subLines[i].m_text.c_str() );
 				pszSearch = szTempLine;

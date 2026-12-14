@@ -226,7 +226,7 @@ void CChattyView::OnTimer(UINT nIDEvent)
 			}
 
 			char buf[16];
-			itoa(m_users.GetCount(), buf, 10);
+			_itoa(m_users.GetCount(), buf, 10);
 			m_numUsers.SetWindowText(buf);
 		}
 

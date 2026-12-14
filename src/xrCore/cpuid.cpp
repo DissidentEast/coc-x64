@@ -176,9 +176,9 @@ int _cpuid ( _processor_info *pinfo )
 	if (logicalProcessorCount != processorCoreCount) pinfo->feature |= static_cast<u32>(_CPU_FEATURE_HTT);
 
 	// All logical processors
-	pinfo->n_threads = logicalProcessorCount;
+	pinfo->n_threads = (unsigned int)logicalProcessorCount;
 	pinfo->affinity_mask = pa_mask_save;
-	pinfo->n_cores = processorCoreCount;
+	pinfo->n_cores = (unsigned int)processorCoreCount;
 
 	return pinfo->feature;
 }

@@ -14,7 +14,7 @@ public:
 
 	virtual void		initialize					();
 	virtual	void		execute						();
-	virtual void		remove_links				(CObject* object) { inherited::remove_links(object);}
+	virtual void		remove_links				(CObject* _object) { inherited::remove_links(_object);}
 
 	virtual bool		check_completion			();
 
@@ -35,7 +35,7 @@ public:
 	virtual void		initialize					();
 	virtual	void		execute						();
 	virtual bool		check_completion			();
-	virtual void		remove_links				(CObject* object) { inherited::remove_links(object);}
+	virtual void		remove_links				(CObject* _object) { inherited::remove_links(_object);}
 };
 
 #include "state_move_to_point_inline.h"

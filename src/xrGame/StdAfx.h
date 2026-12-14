@@ -5,6 +5,13 @@
 #include "../xrEngine/stdafx.h"
 #include "DPlay/dplay8.h"
 #pragma warning(pop)
+// Release builds disable C++ exceptions by design (see xrCore.h); the
+// try/catch wrappers in script code are compiled out there, so C4530
+// ("specify /EHsc") must not fire for them. xrCore.h disables it, but its
+// push/pop ends that state before the TU body - restore it here.
+#if !XRAY_EXCEPTIONS
+#pragma warning(disable:4530)
+#endif
 //#pragma warning(default:4995)
 #pragma warning( 4 : 4018 )
 #pragma warning( 4 : 4244 )

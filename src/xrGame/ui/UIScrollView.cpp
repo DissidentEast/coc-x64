@@ -222,6 +222,7 @@ void CUIScrollView::Draw				()
 		for(int idx=m_visible_rgn.x; idx<=m_visible_rgn.y; ++it,++idx)
 		{
 			CUIScrollView* sw			= smart_cast<CUIScrollView*>(*it);
+			(void)sw;
 			VERIFY						(sw==NULL);
 
 			if ((*it)->GetVisible())

@@ -71,6 +71,7 @@ void SMusicTrack::Load(LPCSTR fn, LPCSTR params)
 
 	// parse params
 	int cnt				= _GetItemCount(params); 
+	(void)cnt;
 	VERIFY				(cnt==5);
 	m_ActiveTime.set	(0,0);
 	m_PauseTime.set		(0,0);

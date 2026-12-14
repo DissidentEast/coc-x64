@@ -875,6 +875,7 @@ Fvector	CEntityAlive::get_new_local_point_on_mesh	( u16& bone_id ) const
 			continue;
 
 		SBoneShape const& shape			= kinematics->LL_GetData((*i).first).shape;
+		(void)shape;
 		VERIFY							( shape.type != SBoneShape::stNone );
 		VERIFY							( !shape.flags.is(SBoneShape::sfNoPickable) );
 
@@ -890,6 +891,7 @@ Fvector	CEntityAlive::get_new_local_point_on_mesh	( u16& bone_id ) const
 			continue;
 
 		SBoneShape const& shape			= kinematics->LL_GetData((*i).first).shape;
+		(void)shape;
 		VERIFY							( shape.type != SBoneShape::stNone );
 		VERIFY							( !shape.flags.is(SBoneShape::sfNoPickable) );
 

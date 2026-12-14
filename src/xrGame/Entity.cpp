@@ -104,6 +104,7 @@ void	CEntity::Hit(SHit* pHDS)
     // Calc impulse
     Fvector					vLocalDir;
     float					m = pHDS->dir.magnitude();
+    (void)m;
     VERIFY(m > EPS);
 
     // convert impulse into local coordinate system

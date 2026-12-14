@@ -53,8 +53,8 @@ typedef struct tagSoundElement
 	bool operator < (const tagSoundElement &s) const  { 
 		return (value < s.value);
 	}
-	IC void SetConvert(const CObject* who, int eType, const Fvector &position, float power, TTime time) {
-		this->who = who; type = ConvertSoundType((ESoundTypes)eType); this->position = position; this->power = power; this->time = time;
+	IC void SetConvert(const CObject* _who, int eType, const Fvector &_position, float _power, TTime _time) {
+		this->who = _who; type = ConvertSoundType((ESoundTypes)eType); this->position = _position; this->power = _power; this->time = _time;
 	}
 	TSoundDangerValue ConvertSoundType(ESoundTypes stype);
 
@@ -80,7 +80,7 @@ public:
 	void		init_external			(CBaseMonster *M, TTime mem_time);
 
 	void		HearSound				(const SoundElem &s);
-	void		HearSound				(const CObject* who, int eType, const Fvector &Position, float power, TTime time);
+	void		HearSound				(const CObject* _who, int eType, const Fvector &Position, float power, TTime time);
 	IC	bool	IsRememberSound			() {return (!Sounds.empty());}		
 	
 	// Lain: added

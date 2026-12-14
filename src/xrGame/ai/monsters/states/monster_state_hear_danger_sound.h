@@ -14,7 +14,7 @@ public:
 
 	virtual void	reselect_state						();
 	virtual void	setup_substates						();
-	virtual void	remove_links						(CObject* object) { inherited::remove_links(object);}
+	virtual void	remove_links						(CObject* _object) { inherited::remove_links(_object);}
 };
 
 #include "monster_state_hear_danger_sound_inline.h"

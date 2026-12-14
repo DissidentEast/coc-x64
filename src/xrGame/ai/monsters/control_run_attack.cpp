@@ -86,6 +86,7 @@ void CControlRunAttack::on_event(ControlCom::EEventType type, ControlCom::IEvent
 		{
 			// set animation speed
 			SControlAnimationData	*ctrl_data_anim = (SControlAnimationData*)m_man->data(this, ControlCom::eControlAnimation); 
+			(void)ctrl_data_anim;
 			VERIFY					(ctrl_data_anim);
 
 			CBlend					*blend = m_man->animation().current_blend();

@@ -45,14 +45,14 @@ void CAbstractObjectManager::reload					(LPCSTR section)
 TEMPLATE_SPECIALIZATION
 void CAbstractObjectManager::update					()
 {
-	float					result = flt_max;
+	float					_result = flt_max;
 	m_selected				= 0;
 	OBJECTS::const_iterator	I = m_objects.begin();
 	OBJECTS::const_iterator	E = m_objects.end();
 	for ( ; I != E; ++I) {
 		float				value = do_evaluate(*I);
-		if (result > value) {
-			result			= value;
+		if (_result > value) {
+			_result			= value;
 			m_selected		= *I;
 		}
 	}
@@ -67,8 +67,8 @@ float CAbstractObjectManager::do_evaluate			(T *object) const
 TEMPLATE_SPECIALIZATION
 bool CAbstractObjectManager::is_useful				(T *object) const
 {
-	const ISpatial			*self = (const ISpatial*)(object);
-	if (!self)
+	const ISpatial			*_self = (const ISpatial*)(object);
+	if (!_self)
 		return				(false);
 
 	if ((object->spatial.type & STYPE_VISIBLEFORAI) != STYPE_VISIBLEFORAI)

@@ -23,12 +23,12 @@ IC	Fvector construct_position		(u32 level_vertex_id, float x, float z)
 	return							(Fvector().set(x,ai().level_graph().vertex_plane_y(level_vertex_id,x,z),z));
 }
 
-IC	bool CSpaceRestrictionBase_inside	(CSpaceRestrictionBase *self, const Fvector &position, const float &radius)
+IC	bool CSpaceRestrictionBase_inside	(CSpaceRestrictionBase *_self, const Fvector &position, const float &radius)
 {
 	Fsphere							sphere;
 	sphere.P						= position;
 	sphere.R						= radius;
-	return							(self->inside(sphere));
+	return							(_self->inside(sphere));
 }
 
 bool CSpaceRestrictionBase::inside	(u32 level_vertex_id, bool partially_inside, float radius)

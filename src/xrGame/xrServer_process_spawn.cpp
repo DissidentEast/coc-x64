@@ -94,9 +94,9 @@ CSE_Abstract* xrServer::Process_spawn(NET_Packet& P, ClientID sender, BOOL bSpaw
 			if (bSpawnWithClientsMainEntityAsParent)
 			{
 				R_ASSERT				(CL);
-				CSE_Abstract* P		= CL->owner;
-				R_ASSERT				(P);
-				E->ID_Parent			= P->ID;
+				CSE_Abstract* _P		= CL->owner;
+				R_ASSERT				(_P);
+				E->ID_Parent			= _P->ID;
 			}
 			E->ID					=	PerformIDgen(E->ID);
 			E->owner				=	CL;

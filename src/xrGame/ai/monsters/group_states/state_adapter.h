@@ -47,7 +47,7 @@ public:
 	virtual	void	execute			 () { m_impl->execute(); }
 	virtual bool	check_completion () { return m_impl->check_completion(); }
 
-	virtual void	remove_links	 (CObject* object) { inherited::remove_links(object);}
+	virtual void	remove_links	 (CObject* _object) { inherited::remove_links(_object);}
 
 private:
 	CMonsterStateInterface* m_impl;

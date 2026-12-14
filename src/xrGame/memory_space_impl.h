@@ -59,7 +59,7 @@ IC	bool CMemoryObject<T>::operator==		(u16 id) const
 }
 
 template <typename T>
-IC	void CMemoryObject<T>::fill				(const T *game_object, const T *self, const squad_mask_type &mask)
+IC	void CMemoryObject<T>::fill				(const T *game_object, const T *_self, const squad_mask_type &mask)
 {
 #ifdef USE_UPDATE_COUNT
 	++m_update_count;
@@ -78,7 +78,7 @@ IC	void CMemoryObject<T>::fill				(const T *game_object, const T *self, const sq
 #endif
 	m_object				= game_object;
 	m_object_params.fill	(game_object);
-	m_self_params.fill		(self);
+	m_self_params.fill		(_self);
 	m_squad_mask.assign		(mask);
 	SMemoryObject::fill		();
 }
