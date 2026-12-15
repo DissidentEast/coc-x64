@@ -57,7 +57,6 @@ CPHMovementControl::CPHMovementControl(CObject* parent)
 
 #endif
 
-	m_material			=0;
 	m_capture			=NULL;
 	b_exect_position	=true;
 	m_start_index		=0;
@@ -185,24 +184,6 @@ void CPHMovementControl::Calculate(Fvector& vAccel,const Fvector& camDir,float /
 
 	UpdateCollisionDamage( );
 
-/*
-	u16 mat_injurios = m_character->InjuriousMaterialIDX();
-
-	if(m_character->LastMaterialIDX()!=GAMEMTL_NONE_IDX)
-	{
-		const SGameMtl *last_material=GMLib.GetMaterialByIdx(m_character->LastMaterialIDX());
-		if( last_material->Flags.test(SGameMtl::flInjurious) )
-			mat_injurios = m_character->LastMaterialIDX();
-	}
-
-	if( mat_injurios!=GAMEMTL_NONE_IDX)
-	{
-		if( fis_zero(gcontact_HealthLost) )
-				m_character->SetHitType( DefineCollisionHitType( mat_injurios ) );
-		gcontact_HealthLost+=Device.fTimeDelta*GMLib.GetMaterialByIdx( mat_injurios )->fInjuriousSpeed;
-	}
-
-*/
 	//IPhysicsShellHolder * O=di->DamageObject();
 	//SCollisionHitCallback* cc= O ? O->get_collision_hit_callback() : NULL;
 	ICollisionDamageInfo	*cdi=CollisionDamageInfo();
@@ -1187,7 +1168,6 @@ void CPHMovementControl::GetJumpParam(Fvector &velocity, JumpType &type,const Fv
 
 void CPHMovementControl::SetMaterial(u16 material)
 {
-	m_material=material;
 	if(m_character)
 	{
 		m_character->SetMaterial(material);
@@ -1197,7 +1177,6 @@ void CPHMovementControl::CreateCharacter()
 {	
 	dVector3 size={aabb.x2-aabb.x1,aabb.y2-aabb.y1,aabb.z2-aabb.z1};
 	m_character->Create(size);
-	m_character->SetMaterial(m_material);
 	m_character->SetAirControlFactor(fAirControlParam);
 #ifdef DEBUG
 	if(ph_dbg_draw_mask1.test(ph_m1_DbgTrackObject)&&(!!pObject->cName())&&_stricmp(PH_DBG_ObjectTrackName(),*pObject->cName())==0)

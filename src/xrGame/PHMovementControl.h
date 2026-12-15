@@ -134,7 +134,6 @@ private:
 
 
 	float				m_path_distance;
-	u16					m_material;
 
 	float				fLastMotionMag;
 

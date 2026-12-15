@@ -11,6 +11,7 @@
 #include "alife_space.h"
 #include "phmovementcontrol.h"
 #include "entity_alive.h"
+#include "ai/monsters/basemonster/base_monster.h"
 #include "CharacterPhysicsSupport.h"
 #include "../Include/xrRender/Kinematics.h"
 
@@ -63,6 +64,7 @@ void CMaterialManager::reinit		()
 	CEntityAlive			*entity_alive = smart_cast<CEntityAlive*>(m_object);
 	if (entity_alive) {
 		//VERIFY( entity_alive->character_physics_support()->movement()->CharacterExist() );
+		if (!smart_cast<CBaseMonster*>(entity_alive))
 		entity_alive->character_physics_support()->movement()->SetPLastMaterialIDX	(&m_last_material_idx);
 
 //		if (entity_alive->use_simplified_visual()) {
