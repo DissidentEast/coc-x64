@@ -16,7 +16,7 @@ CPatrolPathParams::CPatrolPathParams	(LPCSTR caPatrolPathToGo, const PatrolPathM
 	m_path_name			= caPatrolPathToGo;
 	m_path				= ai().patrol_paths().path(m_path_name,true);
 	
-	THROW3				(m_path,"There is no patrol path",caPatrolPathToGo);
+	R_ASSERT3				(m_path,"There is no patrol path",caPatrolPathToGo);
 	
 	m_tPatrolPathStart	= tPatrolPathStart;
 	m_tPatrolPathStop	= tPatrolPathStop;
@@ -51,6 +51,7 @@ const Fvector &CPatrolPathParams::point	(u32 index) const
 
 u32	CPatrolPathParams::level_vertex_id	(u32 index) const
 {
+	if (!m_path) return u32(-1);
 	VERIFY				(m_path->vertex(index));
 	if (!m_path->vertex(index)) return u32(-1);
 	return				(m_path->vertex(index)->data().level_vertex_id());
@@ -58,6 +59,7 @@ u32	CPatrolPathParams::level_vertex_id	(u32 index) const
 
 GameGraph::_GRAPH_ID CPatrolPathParams::game_vertex_id	(u32 index) const
 {
+	if (!m_path) return GameGraph::_GRAPH_ID(-1);
 	VERIFY				(m_path->vertex(index));
 	if (!m_path->vertex(index)) return GameGraph::_GRAPH_ID(-1);
 	return				(m_path->vertex(index)->data().game_vertex_id());
@@ -65,6 +67,7 @@ GameGraph::_GRAPH_ID CPatrolPathParams::game_vertex_id	(u32 index) const
 
 u32	CPatrolPathParams::point			(LPCSTR name) const
 {
+	if (!m_path) return u32(-1);
 	if (m_path->point(name))
 		return			(m_path->point(name)->vertex_id());
 	return				(u32(-1));
@@ -72,12 +75,14 @@ u32	CPatrolPathParams::point			(LPCSTR name) const
 
 u32	CPatrolPathParams::point			(const Fvector &point) const
 {
+	if (!m_path) return u32(-1);
 	if (!m_path->point(point)) return u32(-1);
 	return				(m_path->point(point)->vertex_id());
 }
 
 bool CPatrolPathParams::flag			(u32 index, u8 flag_index) const
 {
+	if (!m_path) return false;
 	VERIFY				(m_path->vertex(index));
 	if (!m_path->vertex(index)) return false;
 	return				(!!(m_path->vertex(index)->data().flags() & (u32(1) << flag_index)));
@@ -85,6 +90,7 @@ bool CPatrolPathParams::flag			(u32 index, u8 flag_index) const
 
 Flags32 CPatrolPathParams::flags		(u32 index) const
 {
+	if (!m_path) return Flags32();
 	VERIFY				(m_path->vertex(index));
 	if (!m_path->vertex(index)) return Flags32();
 	return				(Flags32().assign(m_path->vertex(index)->data().flags()));
@@ -92,6 +98,7 @@ Flags32 CPatrolPathParams::flags		(u32 index) const
 
 LPCSTR	CPatrolPathParams::name	(u32 index) const
 {
+	if (!m_path) return "";
 	VERIFY				(m_path->vertex(index));
 	if (!m_path->vertex(index)) return "";
 	return				(*m_path->vertex(index)->data().name());
@@ -99,6 +106,7 @@ LPCSTR	CPatrolPathParams::name	(u32 index) const
 
 bool CPatrolPathParams::terminal (u32 index) const
 {
+	if (!m_path) return false;
 	VERIFY				(m_path->vertex(index));
 	if (!m_path->vertex(index)) return false;
 	return				(m_path->vertex(index)->edges().size() == 0);

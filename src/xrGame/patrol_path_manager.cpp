@@ -106,6 +106,16 @@ void CPatrolPathManager::select_point(const Fvector &position, u32 &dest_vertex_
 	VERIFY						(m_path && !m_path->vertices().empty());
 	const bool WasFailed = m_failed;
 	m_failed = false;
+	if (!m_path)
+	{
+		m_failed			= true;
+		m_actuality			= false;
+		m_completed			= false;
+		if (!WasFailed)
+			Msg("[ai_path] NPC %s cannot select a waypoint on patrol %s from vertex %u", *m_game_object->cName(), *m_path_name, m_curr_point_index);
+		return;
+	}
+
 	const CPatrolPath::CVertex	*vertex = 0;
 	if (!actual() || !m_path->vertex(m_curr_point_index)) {
 		switch (m_start_type) {

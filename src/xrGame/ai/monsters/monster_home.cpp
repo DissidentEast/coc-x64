@@ -132,7 +132,7 @@ u32 CMonsterHome::get_place_in_min_home()
 			input_node = m_level_vertex_id;
 	} else {
 		const CPatrolPath::CVertex *vertex = m_path->vertex(Random.randI(m_path->vertex_count()));
-		input_node = vertex->data().level_vertex_id();
+		input_node = (vertex && ai().level_graph().valid_vertex_id(vertex->data().level_vertex_id())) ? vertex->data().level_vertex_id() : m_object->ai_location().level_vertex_id();
 	}
 	m_object->control().path_builder().get_node_in_radius(input_node, 1, m_radius_min , 5, result);
 	
@@ -165,7 +165,7 @@ u32 CMonsterHome::get_place_in_mid_home()
 				input_node = m_level_vertex_id;
 		} else {
 			vertex = m_path->vertex(Random.randI(m_path->vertex_count()));
-			input_node = vertex->data().level_vertex_id();
+			input_node = (vertex && ai().level_graph().valid_vertex_id(vertex->data().level_vertex_id())) ? vertex->data().level_vertex_id() : m_object->ai_location().level_vertex_id();
 		}
 		m_object->control().path_builder().get_node_in_radius(input_node, m_radius_min, m_radius_middle , 5, result);
 	} else {
@@ -324,7 +324,7 @@ u32 CMonsterHome::get_place_in_max_home()
 			input_node = m_level_vertex_id;
 	} else {
 		const CPatrolPath::CVertex *vertex = m_path->vertex(Random.randI(m_path->vertex_count()));
-		input_node = vertex->data().level_vertex_id();
+		input_node = (vertex && ai().level_graph().valid_vertex_id(vertex->data().level_vertex_id())) ? vertex->data().level_vertex_id() : m_object->ai_location().level_vertex_id();
 	}
 	m_object->control().path_builder().get_node_in_radius(input_node, m_radius_min, m_radius_max, 5, result);
 
@@ -364,6 +364,9 @@ u32	CMonsterHome::get_place()
 		//get_random_point
 		const CPatrolPath::CVertex *vertex = m_path->vertex(Random.randI(m_path->vertex_count()));
 		
+		if (!vertex || !ai().level_graph().valid_vertex_id(vertex->data().level_vertex_id()))
+			return m_object->ai_location().level_vertex_id();
+
 		//get_random node
 		m_object->control().path_builder().get_node_in_radius(vertex->data().level_vertex_id(), m_radius_min, m_radius_min + (m_radius_max - m_radius_min)/2, 5, result);
 		if (result == u32(-1)) {

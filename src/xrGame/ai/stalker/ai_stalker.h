@@ -254,7 +254,7 @@ public:
 	virtual	const MonsterSpace::SBoneRotation &head_orientation	() const;
 
 	//InventoryOwner stuff
-	virtual bool						CanPutInSlot			(PIItem item, u32 slot)		{return(slot!=OUTFIT_SLOT)&&(slot!=PDA_SLOT);};
+	virtual bool						CanPutInSlot			(PIItem item, u32 slot);
 
 	//////////////////////////////////////////////////////////////////////////
 	// action/evaluators support functions

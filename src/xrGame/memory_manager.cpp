@@ -330,6 +330,9 @@ void CMemoryManager::on_restrictions_change	()
 
 void CMemoryManager::make_object_visible_somewhen	(const CEntityAlive *enemy)
 {
+	if (!enemy || enemy->getDestroy())
+		return;
+
 	squad_mask_type				mask = stalker().agent_manager().member().mask(&stalker());
 	MemorySpace::CVisibleObject	*obj = visual().visible_object(enemy);
 //	if (obj) {

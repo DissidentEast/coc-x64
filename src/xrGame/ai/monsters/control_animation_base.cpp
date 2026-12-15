@@ -234,7 +234,12 @@ void CControlAnimationBase::select_animation(bool anim_end)
 
 	// установить анимацию	
 	string128	s1,s2;
-	MotionID	cur_anim		= smart_cast<IKinematicsAnimated*>(m_object->Visual())->ID_Cycle_Safe(strconcat(sizeof(s2),s2,*anim_it->target_name,_itoa(index,s1,10)));
+	MotionID	cur_anim;
+	LPCSTR const target_name = *anim_it->target_name;
+	if (!target_name || !target_name[0] || target_name[xr_strlen(target_name) - 1] == '_')
+		cur_anim		= smart_cast<IKinematicsAnimated*>(m_object->Visual())->ID_Cycle_Safe(strconcat(sizeof(s2),s2,target_name,_itoa(index,s1,10)));
+	else
+		cur_anim		= smart_cast<IKinematicsAnimated*>(m_object->Visual())->ID_Cycle_Safe(target_name);
 	if ( !cur_anim.valid() )
 		FATAL							(s2);
 
@@ -499,7 +504,7 @@ void CControlAnimationBase::UpdateAnimCount()
 		if (!(*it)) continue;
 
 		// проверить, были ли уже загружены данные
-		if ((*it)->count != 0) return;
+		if ((*it)->count != 0) continue;
 
 		string128	s, s_temp; 
 		u8 count = 0;

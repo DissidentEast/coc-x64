@@ -456,10 +456,9 @@ void CSE_ALifeTraderAbstract::set_specific_character	(shared_str new_spec_char)
 	}
 	u32 min_m = selected_char.MoneyDef().min_money;
 	u32 max_m = selected_char.MoneyDef().max_money;
-	if(min_m!=0 && max_m!=0){
-		m_dwMoney = min_m;
-		if(min_m!=max_m)	m_dwMoney += ::Random.randI(max_m-min_m);
-	}
+	m_dwMoney = min_m;
+	if (min_m != max_m)
+		m_dwMoney += ::Random.randI(max_m - min_m);
 #else
 	//в редакторе специфический профиль оставляем не заполненым
 	m_SpecificCharacter = NULL;
@@ -999,6 +998,23 @@ void CSE_ALifeCreatureAbstract::STATE_Write	(NET_Packet &tNetPacket)
 	tNetPacket.w_u8				(s_squad);
 	tNetPacket.w_u8				(s_group);
 	tNetPacket.w_float			(fHealth);
+#ifdef XRGAME_EXPORTS
+	for (xr_vector<ALife::_OBJECT_ID>::iterator it = m_dynamic_out_restrictions.begin(); it != m_dynamic_out_restrictions.end(); )
+	{
+		if (!ai().alife().objects().object(*it, true))
+			it = m_dynamic_out_restrictions.erase(it);
+		else
+			++it;
+	}
+	for (xr_vector<ALife::_OBJECT_ID>::iterator it = m_dynamic_in_restrictions.begin(); it != m_dynamic_in_restrictions.end(); )
+	{
+		if (!ai().alife().objects().object(*it, true))
+			it = m_dynamic_in_restrictions.erase(it);
+		else
+			++it;
+	}
+#endif // XRGAME_EXPORTS
+
 	save_data					(m_dynamic_out_restrictions,tNetPacket);
 	save_data					(m_dynamic_in_restrictions,tNetPacket);
 	tNetPacket.w_u16			( get_killer_id() );

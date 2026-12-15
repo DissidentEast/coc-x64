@@ -503,11 +503,16 @@ void CAI_Stalker::Die				(CObject* who)
 	if (!weapon)
 		return;
 
+	if (OnServer())
 	{
 		TIItemContainer::iterator	I = inventory().m_all.begin();
 		TIItemContainer::iterator	E = inventory().m_all.end();
 		for ( ; I != E; ++I) {
 			if (std::find(weapon->m_ammoTypes.begin(),weapon->m_ammoTypes.end(),(*I)->object().cNameSect()) == weapon->m_ammoTypes.end())
+				continue;
+
+			// The death callback can remove ammo before the client inventory processes its destroy events.
+			if ((*I)->object().getDestroy() || (*I)->object().object_removed() || !Level().Server->ID_to_entity((*I)->object().ID()))
 				continue;
 
 			NET_Packet				packet;
@@ -1186,6 +1191,9 @@ void CAI_Stalker::net_Relcase				(CObject*	 O)
 
 	sight().remove_links				(O);
 	movement().remove_links				(O);
+
+	if (O == m_throw_ignore_object)
+		m_throw_ignore_object = nullptr;
 
 	if (!g_Alive())
 		return;

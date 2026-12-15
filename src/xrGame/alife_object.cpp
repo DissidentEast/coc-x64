@@ -107,17 +107,33 @@ void CSE_ALifeObject::spawn_supplies		(LPCSTR ini_string)
 							W->m_addon_flags.set(CSE_ALifeItemWeapon::eWeaponAddonGrenadeLauncher, bLauncher);
 
 						//spawn count box(es) of the correct ammo for weapon
+						// adapted from ixray-1.6-stcop 6919e1ee3: magazine index counts only
+						// ammo sections that exist (CWeapon omits missing ones when building its list)
 						if (pSettings->line_exist(itmSection, "ammo_class"))
 						{
 							LPCSTR ammo_class = pSettings->r_string(itmSection, "ammo_class");
-							LPCSTR ammoSec = "";
+							string128 ammoSec = "";
+							int magazine_index = 0;
+							bool found_ammo_type = false;
 							for (int i = 0, _n = _GetItemCount(ammo_class); i < _n; ++i)
 							{
 								string128 tmp;
-								ammoSec = _GetItem(ammo_class, i, tmp);
-								if (i == i_ammo_type)
-									break;
+								LPCSTR candidate = _GetItem(ammo_class, i, tmp);
+								if (!pSettings->section_exist(candidate))
+									continue;
+
+								if (magazine_index == 0 || magazine_index == i_ammo_type)
+								{
+									xr_strcpy(ammoSec, candidate);
+									found_ammo_type = (magazine_index == i_ammo_type);
+									if (found_ammo_type)
+										break;
+								}
+								++magazine_index;
 							}
+							if (!found_ammo_type && i_ammo_type != 0)
+								Msg("! Invalid ammo_type in loadout for weapon [%s]", itmSection);
+
 							if (xr_strlen(ammoSec) && pSettings->section_exist(ammoSec))
 							{
 								for (u32 i = 1; i <= spawn_count; ++i)
@@ -126,8 +142,8 @@ void CSE_ALifeObject::spawn_supplies		(LPCSTR ini_string)
 								}
 							}
 						}
-					}
-					CSE_ALifeInventoryItem* IItem = smart_cast<CSE_ALifeInventoryItem*>(E);
+				}
+										CSE_ALifeInventoryItem* IItem = smart_cast<CSE_ALifeInventoryItem*>(E);
 					if (IItem)
 						IItem->m_fCondition = f_cond;
 					

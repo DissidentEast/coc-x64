@@ -33,7 +33,12 @@ bool object_position_valid(const CEntity *entity)
 
 Fvector get_bone_position	(CObject *object, LPCSTR bone_name)
 {
+	if (object == nullptr)
+		return Fvector().set(0.f, 0.f, 0.f);
 	u16 bone_id			= smart_cast<IKinematics*>(object->Visual())->LL_BoneID				(bone_name);
+	if (bone_id == BI_NONE)
+		return Fvector().set(0.f, 0.f, 0.f);
+
 	CBoneInstance &bone = smart_cast<IKinematics*>(object->Visual())->LL_GetBoneInstance	(bone_id);
 
 	Fmatrix	global_transform;

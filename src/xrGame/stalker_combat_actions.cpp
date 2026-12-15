@@ -12,6 +12,8 @@
 #include "script_game_object.h"
 #include "stalker_decision_space.h"
 #include "inventory.h"
+#include "object_handler_planner.h"
+#include "object_handler_planner_impl.h"
 #include "cover_evaluators.h"
 #include "cover_point.h"
 #include "cover_manager.h"
@@ -1248,6 +1250,11 @@ void CStalkerCombatActionThrowGrenade::finalize()
 	inherited::finalize();
 
 	m_storage->set_property(eWorldPropertyStartedToThrowGrenade, false);
+
+	if (object().g_Alive() && object().planner().current_action_object_id() == m_grenade_id)
+	{
+		object().CObjectHandler::set_goal(MonsterSpace::eObjectActionDeactivate);
+	}
 }
 
 void CStalkerCombatActionThrowGrenade::execute()

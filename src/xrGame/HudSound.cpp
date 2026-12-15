@@ -107,26 +107,27 @@ void HUD_SOUND_ITEM::PlaySound(	HUD_SOUND_ITEM&		hud_snd,
 	//-Alundaio
 
 	hud_snd.m_activeSnd = &hud_snd.sounds[ index ];
-	
-    if (hud_snd.m_b_exclusive)
-    {
-	hud_snd.m_activeSnd->snd.play_at_pos(	const_cast<CObject*>(parent),
-											flags&sm_2D?Fvector().set(0,0,0):position,
-											flags,
-											hud_snd.m_activeSnd->delay);
-    }
-    else
-    {
 
-        hud_snd.m_activeSnd->snd.play_no_feedback(const_cast<CObject*>(parent),
-                flags,
-                hud_snd.m_activeSnd->delay,
-                flags&sm_2D ? &Fvector().set(0, 0, 0) : &Fvector().set(position.x,position.y,position.z),
-                0, 0, 0);
-    }
+	float ai_vol = hud_snd.m_activeSnd->volume;
+	float hud_k = (b_hud_mode ? psHUDSoundVolume : 1.0f);
 
-	//hud_snd.m_activeSnd->snd.set_volume		(hud_snd.m_activeSnd->volume * b_hud_mode?psHUDSoundVolume:1.0f);
-	hud_snd.m_activeSnd->snd.set_volume(hud_snd.m_activeSnd->volume * (b_hud_mode ? psHUDSoundVolume : 1.0f));
+	Fvector pos = (flags & sm_2D) ? Fvector().set(0.f, 0.f, 0.f) : position;
+
+	if (hud_snd.m_b_exclusive)
+	{
+		hud_snd.m_activeSnd->snd.play_at_pos(const_cast<CObject*>(parent), pos, flags, hud_snd.m_activeSnd->delay);
+		hud_snd.m_activeSnd->snd.set_volume(ai_vol);
+		if (hud_snd.m_activeSnd->snd._feedback())
+		{
+			const CSound_params* params = hud_snd.m_activeSnd->snd.get_params();
+			if (params)
+				hud_snd.m_activeSnd->snd.set_base_volume(params->base_volume * hud_k);
+		}
+	}
+	else
+	{
+		hud_snd.m_activeSnd->snd.play_no_feedback(const_cast<CObject*>(parent), flags, hud_snd.m_activeSnd->delay, &pos, &ai_vol, 0, 0, &hud_k);
+	}
 }
 
 void HUD_SOUND_ITEM::StopSound(HUD_SOUND_ITEM& hud_snd)
