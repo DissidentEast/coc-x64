@@ -90,6 +90,16 @@ Release|x64).
   (`12 + sizeof(void*)`), so every docked string overflowed its pooled
   allocation by 4 bytes and corrupted allocator free lists during FS
   initialization. `HEADER` now equals `sizeof(str_value)`.
+- In-game crash found by launch-testing: the `C4458` rename of the local
+  `steering_torque` in `CarWheels.cpp` also rewrote its ini key string
+  literal, so car physics failed with "Can't find variable
+  _steering_torque in [car_definition]" when entering a level.
+  A string-literal audit of the whole batch (old vs new literal sets
+  per file) found exactly one other instance — the shader-disassembly
+  dump folder `"disasm\\"` in the four renderers, debug-only and
+  harmless. Both literals restored (identifier renames kept); the
+  earlier `af8d8522` cleanup commit audits clean. Verified by loading
+  the Agroprom autosave (`-load_last_save`): in-game, no FATAL.
 - `C5033` (`register` storage class removed in C++17): keyword dropped
   in the LZO decompressors (`rt_lzo1x_c.ch`, `rt_lzo1x_d.ch`,
   `rt_lzo1x_d3.cpp`), `ximaint.cpp` and `math3d.cpp`.

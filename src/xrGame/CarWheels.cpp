@@ -254,7 +254,7 @@ void CCar::SWheelSteer::Init()
 	}
 	
 	pos_right=pos_right>0.f ? -1.f : 1.f;
-	float _steering_torque=pKinematics->LL_UserData()->r_float("car_definition","_steering_torque");
+	float _steering_torque=pKinematics->LL_UserData()->r_float("car_definition","steering_torque");
 	VERIFY( pwheel );
 	pwheel->ApplySteerAxisTorque(_steering_torque);
 	VERIFY( pwheel->joint );
