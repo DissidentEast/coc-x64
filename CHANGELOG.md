@@ -83,6 +83,13 @@ Release|x64).
   (renamed the outer `min`/`max` to `tri_min`/`tri_max` so the macros'
   own `min`/`max` no longer hide them) and the `SORT` macro temporary
   in `OPC_TriTriOverlap.h`.
+- Startup crash found by launch-testing the hardened build:
+  `xrstring.h`'s `#pragma pack(push,8)` (a `C4315` fix) grew
+  `sizeof(str_value)` from 20 to 24, but `xrstring.cpp`'s allocation
+  header constant stayed hardcoded at the old pack(4) size
+  (`12 + sizeof(void*)`), so every docked string overflowed its pooled
+  allocation by 4 bytes and corrupted allocator free lists during FS
+  initialization. `HEADER` now equals `sizeof(str_value)`.
 - `C5033` (`register` storage class removed in C++17): keyword dropped
   in the LZO decompressors (`rt_lzo1x_c.ch`, `rt_lzo1x_d.ch`,
   `rt_lzo1x_d3.cpp`), `ximaint.cpp` and `math3d.cpp`.

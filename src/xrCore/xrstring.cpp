@@ -6,7 +6,12 @@
 #include "FS_impl.h"
 
 XRCORE_API extern str_container* g_pStringContainer = NULL;
-#define HEADER (12 + sizeof(void*)) // ref + len + crc + next
+// Header size of str_value (ref + len + crc + padding + next). Must track
+// sizeof(str_value): xrstring.h uses pack(8), so the pointer member sits at
+// offset 16 and sizeof(str_value) is 24, not the old pack(4) value of 20.
+// The previous hardcoded 20-byte header under-allocated every docked string
+// by 4 bytes, corrupting pooled-allocator free lists at startup.
+#define HEADER sizeof(str_value)
 
 #if 1
 
