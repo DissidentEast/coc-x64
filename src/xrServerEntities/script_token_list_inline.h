@@ -31,11 +31,20 @@ IC	void CScriptTokenList::remove	(LPCSTR name)
 {
 	iterator				I = token(name);
 	VERIFY					(I != m_token_list.end());
+	if (I == m_token_list.end())
+	{
+		return;
+	}
+	xr_free(I->name);
 	m_token_list.erase		(I);
 }
 
 IC	void CScriptTokenList::clear	()
 {
+	for (xr_token& Token : m_token_list)
+	{
+		xr_free(Token.name);
+	}
 	m_token_list.clear		();
 	xr_token				temp;
 	ZeroMemory				(&temp,sizeof(temp));

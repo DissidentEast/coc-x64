@@ -5,6 +5,9 @@
 
 #include "../Include/xrRender/DebugRender.h"
 #include "../Include/xrRender/UIRender.h"
+#include <unordered_set>
+#include "../ai_space.h"
+#include "../../xrServerEntities/script_engine.h"
 //#include "UIHelper.h"
 //#include "UIHint.h"
 //#include "../ScriptXMLInit.h"
@@ -98,6 +101,55 @@ void CUIWindow::ResetPPMode()
 	}
 }
 
+namespace UIWindowRegistry
+{
+	// HACK: Intentionally leaked so windows destroyed during shutdown can still unregister.
+	xrCriticalSection& GetLock()
+	{
+		static xrCriticalSection* Lock = new xrCriticalSection();
+		return *Lock;
+	}
+
+	std::unordered_set<const CUIWindow*>& GetLiveWindows()
+	{
+		static std::unordered_set<const CUIWindow*>* LiveWindows = new std::unordered_set<const CUIWindow*>();
+		return *LiveWindows;
+	}
+}
+
+bool CUIWindow::IsAliveWindow(const CUIWindow* Window)
+{
+	xrCriticalSection& Lock = UIWindowRegistry::GetLock();
+	Lock.Enter();
+	const bool Alive = UIWindowRegistry::GetLiveWindows().find(Window) != UIWindowRegistry::GetLiveWindows().end();
+	Lock.Leave();
+	return Alive;
+}
+
+bool CUIWindow::VerifyScriptAccess(const CUIWindow* Window, const char* Method)
+{
+	if (IsAliveWindow(Window))
+	{
+		return true;
+	}
+
+	Msg("! [UI] Script called %s on destroyed window %p", Method, Window);
+
+	lua_State* L = ai().script_engine().lua();
+	lua_Debug DebugInfo;
+	for (int Level = 0; L != nullptr && lua_getstack(L, Level, &DebugInfo); ++Level)
+	{
+		lua_getinfo(L, "nSl", &DebugInfo);
+		Msg("! [UI] %2d: %s(%d) : %s", Level, DebugInfo.short_src, DebugInfo.currentline, DebugInfo.name ? DebugInfo.name : "?");
+	}
+
+	return false;
+}
+
+bool CUIWindow::IsAlive_script() const
+{
+	return IsAliveWindow(this);
+}
 CUIWindow::CUIWindow()
 :m_pParentWnd(NULL),
 m_pMouseCapturer(NULL),
@@ -113,6 +165,9 @@ m_dwFocusReceiveTime(0),
 //m_sHint(""),
 m_bCustomDraw(false)
 {
+	UIWindowRegistry::GetLock().Enter();
+	UIWindowRegistry::GetLiveWindows().insert(this);
+	UIWindowRegistry::GetLock().Leave();
 	Show					(true);
 	Enable					(true);
 #ifdef LOG_ALL_WNDS
@@ -126,6 +181,10 @@ m_bCustomDraw(false)
 
 CUIWindow::~CUIWindow()
 {
+	UIWindowRegistry::GetLock().Enter();
+	UIWindowRegistry::GetLiveWindows().erase(this);
+	UIWindowRegistry::GetLock().Leave();
+
 	VERIFY( !(GetParent()&&IsAutoDelete()) );
 
 	//if (m_pHint)

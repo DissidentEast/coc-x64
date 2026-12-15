@@ -1640,7 +1640,7 @@ void CScriptGameObject::Weapon_AddonAttach(CScriptGameObject* item)
 		ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "CWeaponMagazined : cannot access class member Weapon_AddonAttach!");
 		return;
 	}
-	CInventoryItem* pItm = item->object().cast_inventory_item();
+	CInventoryItem* pItm = item ? item->object().cast_inventory_item() : nullptr;
 	if (!pItm)
 	{
 		ai().script_engine().script_log(ScriptStorage::eLuaMessageTypeError, "CWeaponMagazined : trying to attach non-CInventoryItem!");

@@ -158,9 +158,13 @@ public:
 	IC void					GetAbsolutePos		(Fvector2& p) 	{Frect abs; GetAbsoluteRect(abs); p.set(abs.x1,abs.y1);}
 
 
-			void			SetWndRect_script	(Frect rect)										{CUISimpleWindow::SetWndRect(rect);}
-			void			SetWndPos_script	(Fvector2 pos)										{CUISimpleWindow::SetWndPos(pos);}
-			void			SetWndSize_script	(Fvector2 size)										{CUISimpleWindow::SetWndSize(size);}
+			bool			IsAlive_script		() const;
+	static	bool			IsAliveWindow		(const CUIWindow* Window);
+	static	bool			VerifyScriptAccess	(const CUIWindow* Window, const char* Method);
+
+			void			SetWndRect_script	(Frect rect)										{if (VerifyScriptAccess(this, "SetWndRect")) CUISimpleWindow::SetWndRect(rect);}
+			void			SetWndPos_script	(Fvector2 pos)											{if (VerifyScriptAccess(this, "SetWndPos")) CUISimpleWindow::SetWndPos(pos);}
+			void			SetWndSize_script	(Fvector2 size)											{if (VerifyScriptAccess(this, "SetWndSize")) CUISimpleWindow::SetWndSize(size);}
 
 	//прорисовка окна
 	virtual void			Draw				();
