@@ -56,9 +56,15 @@ void CSE_ALifeOnlineOfflineGroup::update	()
 if (m_bOnline && !m_members.empty())
 	{
 		MEMBER* commander			= (*m_members.begin()).second;
-		o_Position					= commander->o_Position;
-		m_tNodeID					= commander->m_tNodeID;
-		m_tGraphID					= commander->m_tGraphID;
+		if (commander)
+		{
+			// Members are not in the level registry, so the switch manager never syncs them.
+			if (commander->m_bOnline)
+				commander->synchronize_location();
+			o_Position					= commander->o_Position;
+			m_tNodeID					= commander->m_tNodeID;
+			m_tGraphID					= commander->m_tGraphID;
+		}
 	}
 	if (!bfActive())
 		return;
@@ -159,11 +165,22 @@ CSE_ALifeOnlineOfflineGroup::MEMBER *CSE_ALifeOnlineOfflineGroup::member(ALife::
 bool CSE_ALifeOnlineOfflineGroup::synchronize_location	()
 {	
 if (m_bOnline && !m_members.empty()){
+		MEMBERS::iterator I = m_members.begin();
+		MEMBERS::iterator E = m_members.end();
+		for (; I != E; ++I)
+		{
+			if ((*I).second && (*I).second->m_bOnline)
+				(*I).second->synchronize_location();
+		}
+
 		MEMBER					*member = (*m_members.begin()).second;
-		o_Position				= member->o_Position;
-		m_tNodeID				= member->m_tNodeID;
-		m_tGraphID				= member->m_tGraphID;
-		m_fDistance				= member->m_fDistance;
+		if (member)
+		{
+			o_Position				= member->o_Position;
+			m_tNodeID				= member->m_tNodeID;
+			m_tGraphID				= member->m_tGraphID;
+			m_fDistance				= member->m_fDistance;
+		}
 	}
 
 	return						(true);
