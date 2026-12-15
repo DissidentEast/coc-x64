@@ -14,6 +14,10 @@
 #endif // DEBUG
 
 XRCORE_API xrCore Core;
+
+xr_resource::xr_resource(const xr_resource&) : dwReference(0) {}
+xr_resource& xr_resource::operator=(const xr_resource&) { return *this; }
+
 XRCORE_API u32 build_id;
 XRCORE_API LPCSTR build_date;
 

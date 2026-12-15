@@ -1,6 +1,7 @@
 #ifndef xr_resourceH
 #define xr_resourceH
 #pragma once
+#include <atomic>
 
 // resource itself, the base class for all derived resources
 class XRCORE_API xr_resource
@@ -8,8 +9,10 @@ class XRCORE_API xr_resource
 public:
     enum { RF_REGISTERED = 1 << 0 };
 public:
-    u32 dwReference;
-    xr_resource() : dwReference(0) { }
+	std::atomic<u32> dwReference;
+    xr_resource() : dwReference(0) {}
+	xr_resource(const xr_resource&);
+	xr_resource& operator=(const xr_resource&);
 };
 
 class XRCORE_API xr_resource_flagged : public xr_resource
@@ -43,10 +46,10 @@ protected:
     T* p_;
 protected:
     // ref-counting
-    void _inc() { if (0 == p_) return; p_->dwReference++; }
-    void _dec() { if (0 == p_) return; p_->dwReference--; if (0 == p_->dwReference) xr_delete(p_); }
+    void _inc() { if (0 == p_) return; p_->dwReference.fetch_add(1, std::memory_order_relaxed); }
+    void _dec() { if (0 == p_) return; if (p_->dwReference.fetch_sub(1, std::memory_order_acq_rel) == 1) xr_delete(p_); }
 public:
-    ICF void _set(T* rhs) { if (0 != rhs) rhs->dwReference++; _dec(); p_ = rhs; }
+    ICF void _set(T* rhs) { if (0 != rhs) rhs->dwReference.fetch_add(1, std::memory_order_relaxed); _dec(); p_ = rhs; }
     ICF void _set(resptr_base<T> const& rhs) { T* prhs = rhs._get(); _set(prhs); }
     ICF T* _get() const { return p_; }
     void _clear() { p_ = 0; }

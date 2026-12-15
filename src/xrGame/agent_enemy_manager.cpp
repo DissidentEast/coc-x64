@@ -108,14 +108,14 @@ void CAgentEnemyManager::fill_enemies			()
 				continue;
 			}
 
-			CMemoryManager* Memory = Member.GetMemoryManager();
-			if (!Memory)
+			CMemoryManager* MemberMemory = Member.GetMemoryManager();
+			if (!MemberMemory)
 			{
 				continue;
 			}
 
 			Order->probability(1.f);
-			Memory->fill_enemies(CEnemyFiller(&m_enemies, object().member().mask(&Member)));
+			MemberMemory->fill_enemies(CEnemyFiller(&m_enemies, object().member().mask(&Member)));
 		}
 	}
 
