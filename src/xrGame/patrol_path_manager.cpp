@@ -84,7 +84,7 @@ IC	bool CPatrolPathManager::accessible	(u32 vertex_id) const
 
 IC	bool CPatrolPathManager::accessible	(const CPatrolPath::CVertex *vertex) const
 {
-	return		(vertex ? object().accessible(vertex->data().position()) : true);
+	return vertex && accessible(vertex->data().position());
 }
 
 struct CAccessabilityEvaluator {
@@ -104,28 +104,25 @@ struct CAccessabilityEvaluator {
 void CPatrolPathManager::select_point(const Fvector &position, u32 &dest_vertex_id)
 {
 	VERIFY						(m_path && !m_path->vertices().empty());
+	const bool WasFailed = m_failed;
+	m_failed = false;
 	const CPatrolPath::CVertex	*vertex = 0;
 	if (!actual() || !m_path->vertex(m_curr_point_index)) {
 		switch (m_start_type) {
 			case ePatrolStartTypeFirst : {
 				vertex		= m_path->vertex(0);
-				VERIFY3		(accessible(vertex) || show_restrictions(m_object),*m_path_name,*m_game_object->cName());
 				break;
 			}
 			case ePatrolStartTypeLast : {
 				vertex		= m_path->vertex(m_path->vertices().size() - 1);
-				VERIFY3		(accessible(vertex) || show_restrictions(m_object),*m_path_name,*m_game_object->cName());
 				break;
 			}
 			case ePatrolStartTypeNearest : {
 				vertex		= m_path->point(position,CAccessabilityEvaluator(this));
-				VERIFY3		(accessible(vertex) || show_restrictions(m_object),*m_path_name,*m_game_object->cName());
 				break;
 			}
 			case ePatrolStartTypePoint : {
-				VERIFY3		(m_path->vertex(m_start_point_index),*m_path_name,*m_game_object->cName());
 				vertex		= m_path->vertex(m_start_point_index);
-				VERIFY3		(accessible(vertex) || show_restrictions(m_object),*m_path_name,*m_game_object->cName());
 				break;
 			}
 			case ePatrolStartTypeNext : {
@@ -144,22 +141,22 @@ void CPatrolPathManager::select_point(const Fvector &position, u32 &dest_vertex_
 				if (!vertex)
 					vertex		= m_path->point(position, CAccessabilityEvaluator(this));
 
-				VERIFY3		(accessible(vertex) || show_restrictions(m_object),*m_path_name,*m_game_object->cName());
 				break;
 			}
 			default			: NODEFAULT;
 		}
-		if ( !(vertex || show_restrictions(m_object)) ) {
-			// ugly HACK, just because Plecha asked...
-			VERIFY2					(
-				vertex || show_restrictions(m_object),
-				make_string(
-					"any vertex in patrol path [%s] is inaccessible for object [%s]",
-					*m_path_name,
-					*m_game_object->cName()
-				)
-			);
-			dest_vertex_id			= m_game_object->ai_location().level_vertex_id();
+		if (!accessible(vertex))
+		{
+			// Keep point selection pending until a waypoint becomes accessible.
+			// The extrapolation callback requires a valid waypoint index.
+			m_actuality = false;
+			m_completed = false;
+			m_failed = true;
+			if (!WasFailed)
+			{
+				Msg("[ai_path] NPC %s cannot select a waypoint on patrol %s from vertex %u",
+					*m_game_object->cName(), *m_path_name, m_game_object->ai_location().level_vertex_id());
+			}
 			return;
 		}
 
@@ -178,18 +175,6 @@ void CPatrolPathManager::select_point(const Fvector &position, u32 &dest_vertex_
 
 		m_curr_point_index	= vertex->vertex_id();
 
-#if 0
-		// если выбранная нода не соответствует текущей ноде - все ок
-		// иначе выбрать следующую вершину патрульного пути
-		if (vertex->data().level_vertex_id() != m_game_object->ai_location().level_vertex_id()) {
-			dest_vertex_id		= vertex->data().level_vertex_id();
-			m_dest_position		= vertex->data().position();
-			VERIFY				(accessible(m_dest_position) || show_restrictions(m_object));
-			m_actuality			= true;
-			m_completed			= false;
-			return;
-		}
-#else
 		if (!m_game_object->Position().similar(vertex->data().position(),.1f)) {
 			dest_vertex_id		= vertex->data().level_vertex_id();
 			m_dest_position		= vertex->data().position();
@@ -198,7 +183,7 @@ void CPatrolPathManager::select_point(const Fvector &position, u32 &dest_vertex_
 			m_completed			= false;
 			return;
 		}
-#endif
+
 	}
 	VERIFY3					(m_path->vertex(m_curr_point_index) || show_restrictions(m_object),*m_path_name,*m_game_object->cName());
 
@@ -372,6 +357,7 @@ void CPatrolPathManager::set_start_point	(int point_index)
 
 void CPatrolPathManager::reset()
 {
+	m_failed = false;
 	m_curr_point_index		= u32(-1);
 	m_prev_point_index		= u32(-1);
 	m_start_point_index		= u32(-1);
