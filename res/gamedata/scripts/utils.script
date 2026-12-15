@@ -432,6 +432,7 @@ function path_parse_waypoints_from_arglist(pathname, num_points, ...)
 end
 
 function action2(obj,...)
+	local arg = {...}
 	local act = entity_action()
 	local i = 1
 	while true do

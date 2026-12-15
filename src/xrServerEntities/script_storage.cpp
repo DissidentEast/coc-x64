@@ -353,6 +353,13 @@ void CScriptStorage::reinit()
 
 #endif //!USE_LUAJIT_ONE
 
+    // LuaJIT 2.1 dropped the Lua 5.1 math.mod alias (math.fmod); CoC scripts use it.
+    lua_getglobal(lua(), "math");
+    lua_getfield(lua(), -1, "fmod");
+    lua_setfield(lua(), -2, "mod");
+    lua_pop(lua(), 1);
+
+
     if (strstr(Core.Params, "-_g"))
         file_header = file_header_new; //AVO: I get fatal crash at the start if this is used
     else
