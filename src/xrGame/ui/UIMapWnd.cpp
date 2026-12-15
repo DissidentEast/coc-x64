@@ -216,13 +216,13 @@ void CUIMapWnd::Show(bool status)
 	{
 		m_GlobalMap->Show				(true);
 		m_GlobalMap->WorkingArea().set	(ActiveMapRect());
-		GameMaps::iterator	it			= m_GameMaps.begin();
+		GameMaps::iterator	_it			= m_GameMaps.begin();
 		GameMaps::iterator	it_e		= m_GameMaps.end();
-		for(;it!=it_e;++it)
+		for(;_it!=it_e;++_it)
 		{
-			m_GlobalMap->AttachChild		(it->second);
-			it->second->Show				(true);
-			it->second->WorkingArea().set	(ActiveMapRect());
+			m_GlobalMap->AttachChild		(_it->second);
+			_it->second->Show				(true);
+			_it->second->WorkingArea().set	(ActiveMapRect());
 		}
 
 		if(	m_view_actor )
@@ -514,13 +514,13 @@ void CUIMapWnd::ActivatePropertiesBox(CUIWindow* w)
 	{
 		m_UIPropertiesBox->AutoUpdateSize();
 
-		Fvector2 cursor_pos;
+		Fvector2 _cursor_pos;
 		Frect vis_rect;
 
 		GetAbsoluteRect(vis_rect);
-		cursor_pos = GetUICursor().GetCursorPosition();
-		cursor_pos.sub(vis_rect.lt);
-		m_UIPropertiesBox->Show(vis_rect, cursor_pos);
+		_cursor_pos = GetUICursor().GetCursorPosition();
+		_cursor_pos.sub(vis_rect.lt);
+		m_UIPropertiesBox->Show(vis_rect, _cursor_pos);
 	}
 }
 

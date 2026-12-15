@@ -131,8 +131,8 @@ BOOL CTheoraStream::ParseHeaders()
         }
         else
         {
-            int ret = ReadData(); // someone needs more data
-            if (ret == 0) FATAL("End of file while searching for codec headers.");
+            int _ret = ReadData(); // someone needs more data
+            if (_ret == 0) FATAL("End of file while searching for codec headers.");
         }
     }
 

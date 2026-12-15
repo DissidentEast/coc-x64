@@ -23,9 +23,8 @@ void CUIListWnd::script_register(lua_State *L)
 {
 
 	module(L)
-	[
-
-		class_<CUIListWnd, CUIWindow>("CUIListWnd")
+[
+class_<CUIListWnd, CUIWindow>("CUIListWnd")
 		.def(							constructor<>())
 //		.def("AddText",					&CUIListWnd::AddText_script)
 		.def("AddItem",                 &CUIListWnd::AddItem_script, adopt(_2))
@@ -53,16 +52,22 @@ void CUIListWnd::script_register(lua_State *L)
 		.def("ShowSelectedItem",		&CUIListWnd::ShowSelectedItem)
 
 		.def("GetSelectedItem",			&CUIListWnd::GetSelectedItem)
-		.def("ResetFocusCapture",		&CUIListWnd::ResetFocusCapture),
-
-		class_<CUIListItem, CUIButton, CUIListItemWrapper>("CUIListItem")
-		.def(							constructor<>()),
-
-		class_<CUIListItemEx, CUIListItem/**/, CUIListItemExWrapper/**/>("CUIListItemEx")
+		.def("ResetFocusCapture",		&CUIListWnd::ResetFocusCapture)
+];
+module(L)
+[
+class_<CUIListItem, CUIButton, CUIListItemWrapper>("CUIListItem")
 		.def(							constructor<>())
-		.def("SetSelectionColor",		&CUIListItemEx::SetSelectionColor),
-
-		class_<SServerFilters>("SServerFilters")
+];
+module(L)
+[
+class_<CUIListItemEx, CUIListItem/**/, CUIListItemExWrapper/**/>("CUIListItemEx")
+		.def(							constructor<>())
+		.def("SetSelectionColor",		&CUIListItemEx::SetSelectionColor)
+];
+module(L)
+[
+class_<SServerFilters>("SServerFilters")
 		.def(							constructor<>())
 		.def_readwrite("empty",				&SServerFilters::empty)
 		.def_readwrite("full",				&SServerFilters::full)
@@ -72,9 +77,11 @@ void CUIListWnd::script_register(lua_State *L)
 #ifdef BATTLEYE
 		.def_readwrite("with_battleye",		&SServerFilters::with_battleye)
 #endif // BATTLEYE
-		.def_readwrite("listen_servers",	&SServerFilters::listen_servers),
-
-		class_<CServerList, CUIWindow>("CServerList")
+		.def_readwrite("listen_servers",	&SServerFilters::listen_servers)
+];
+module(L)
+[
+class_<CServerList, CUIWindow>("CServerList")
 		.def(							constructor<>())
 		.def("ConnectToSelected",		&CServerList::ConnectToSelected)
 		.def("SetFilters",				&CServerList::SetFilters)
@@ -83,10 +90,11 @@ void CUIListWnd::script_register(lua_State *L)
 		.def("RefreshQuick",			&CServerList::RefreshQuick)
 		.def("ShowServerInfo",			&CServerList::ShowServerInfo)
 		.def("NetRadioChanged",			&CServerList::NetRadioChanged)
-		.def("SetSortFunc",				&CServerList::SetSortFunc),
-		
-
-		class_<CUIMapList, CUIWindow>("CUIMapList")
+		.def("SetSortFunc",				&CServerList::SetSortFunc)
+];
+module(L)
+[
+class_<CUIMapList, CUIWindow>("CUIMapList")
 		.def(							constructor<>())
 		.def("SetWeatherSelector",		&CUIMapList::SetWeatherSelector)
 		.def("SetModeSelector",			&CUIMapList::SetModeSelector)
@@ -100,9 +108,11 @@ void CUIListWnd::script_register(lua_State *L)
 		.def("SetMapPic",				&CUIMapList::SetMapPic)
 		.def("SetMapInfo",				&CUIMapList::SetMapInfo)
 		.def("ClearList",				&CUIMapList::ClearList)
-		.def("IsEmpty",					&CUIMapList::IsEmpty),
-		
-		class_<enum_exporter<EGameIDs> >("GAME_TYPE")
+		.def("IsEmpty",					&CUIMapList::IsEmpty)
+];
+module(L)
+[
+class_<enum_exporter<EGameIDs> >("GAME_TYPE")
 		.enum_("gametype")
 		[
 			value("GAME_UNKNOWN",			int(-1)),
@@ -111,6 +121,6 @@ void CUIListWnd::script_register(lua_State *L)
 			value("eGameIDArtefactHunt",	int(eGameIDArtefactHunt)),
 			value("eGameIDCaptureTheArtefact",int(eGameIDCaptureTheArtefact))
 		]
-		
-	];
+];
+
 }

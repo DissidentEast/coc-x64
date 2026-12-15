@@ -304,11 +304,11 @@ void	CRenderTarget::phase_combine	()
 		if (bDistort)		
 		{
 			PIX_EVENT(render_distort_objects);
-			FLOAT ColorRGBA[4] = { 127.0f/255.0f, 127.0f/255.0f, 0.0f, 127.0f/255.0f};
+			FLOAT _ColorRGBA[4] = { 127.0f/255.0f, 127.0f/255.0f, 0.0f, 127.0f/255.0f};
 			if( !RImplementation.o.dx10_msaa )
 			{
 				u_setrt(rt_Generic_1,0,0,HW.pBaseZB);		// Now RT is a distortion mask
-				HW.pContext->ClearRenderTargetView( rt_Generic_1->pRT, ColorRGBA);
+				HW.pContext->ClearRenderTargetView( rt_Generic_1->pRT, _ColorRGBA);
 			}
 			else
 			{

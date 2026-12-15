@@ -64,23 +64,64 @@ using namespace luabind;
 void CUIWindow::script_register(lua_State *L)
 {
 	module(L)
-	[
-		def("GetARGB",					&GetARGB),
-		def("GetFontSmall",				&GetFontSmall),
-		def("GetFontMedium",			&GetFontMedium),
-		def("GetFontDI",				&GetFontDI),
-		def("GetFontGraffiti19Russian",	&GetFontGraffiti19Russian),
-		def("GetFontGraffiti22Russian",	&GetFontGraffiti22Russian),
-		def("GetFontLetterica16Russian",&GetFontLetterica16Russian),
-		def("GetFontLetterica18Russian",&GetFontLetterica18Russian),
-		def("GetFontGraffiti32Russian",	&GetFontGraffiti32Russian),
-		def("GetFontGraffiti50Russian",	&GetFontGraffiti50Russian),
-		def("GetFontLetterica25",		&GetFontLetterica25),
-		def("GetCursorPosition",		&GetCursorPosition_script),
-		def("SetCursorPosition",		&SetCursorPosition_script),
-		def("FitInRect", &fit_in_rect),
-
-		class_<CUIWindow>("CUIWindow")
+[
+def("GetARGB",					&GetARGB)
+];
+module(L)
+[
+def("GetFontSmall",				&GetFontSmall)
+];
+module(L)
+[
+def("GetFontMedium",			&GetFontMedium)
+];
+module(L)
+[
+def("GetFontDI",				&GetFontDI)
+];
+module(L)
+[
+def("GetFontGraffiti19Russian",	&GetFontGraffiti19Russian)
+];
+module(L)
+[
+def("GetFontGraffiti22Russian",	&GetFontGraffiti22Russian)
+];
+module(L)
+[
+def("GetFontLetterica16Russian",&GetFontLetterica16Russian)
+];
+module(L)
+[
+def("GetFontLetterica18Russian",&GetFontLetterica18Russian)
+];
+module(L)
+[
+def("GetFontGraffiti32Russian",	&GetFontGraffiti32Russian)
+];
+module(L)
+[
+def("GetFontGraffiti50Russian",	&GetFontGraffiti50Russian)
+];
+module(L)
+[
+def("GetFontLetterica25",		&GetFontLetterica25)
+];
+module(L)
+[
+def("GetCursorPosition",		&GetCursorPosition_script)
+];
+module(L)
+[
+def("SetCursorPosition",		&SetCursorPosition_script)
+];
+module(L)
+[
+def("FitInRect", &fit_in_rect)
+];
+module(L)
+[
+class_<CUIWindow>("CUIWindow")
 		.def(							constructor<>())
 		.def("AttachChild",				&CUIWindow::AttachChild, adopt(_2))
 		.def("DetachChild",				&CUIWindow::DetachChild)
@@ -118,51 +159,62 @@ void CUIWindow::script_register(lua_State *L)
 		.def("WindowName",				&CUIWindow::WindowName_script)
 		.def("SetWindowName",			&CUIWindow::SetWindowName)
 		.def("SetPPMode",				&CUIWindow::SetPPMode)
-		.def("ResetPPMode",				&CUIWindow::ResetPPMode),
-
-		class_<CDialogHolder>("CDialogHolder")
+		.def("ResetPPMode",				&CUIWindow::ResetPPMode)
+];
+module(L)
+[
+class_<CDialogHolder>("CDialogHolder")
 		.def("AddDialogToRender",		&CDialogHolder::AddDialogToRender)
-		.def("RemoveDialogToRender",	&CDialogHolder::RemoveDialogToRender),
-
-		class_<CUIDialogWnd, CUIWindow>("CUIDialogWnd")
+		.def("RemoveDialogToRender",	&CDialogHolder::RemoveDialogToRender)
+];
+module(L)
+[
+class_<CUIDialogWnd, CUIWindow>("CUIDialogWnd")
 		.def("ShowDialog",				&CUIDialogWnd::ShowDialog)
 		.def("HideDialog",				&CUIDialogWnd::HideDialog)
-		.def("GetHolder",				&CUIDialogWnd::GetHolder),
-
-		class_<CUIFrameWindow, CUIWindow>("CUIFrameWindow")
+		.def("GetHolder",				&CUIDialogWnd::GetHolder)
+];
+module(L)
+[
+class_<CUIFrameWindow, CUIWindow>("CUIFrameWindow")
 		.def(							constructor<>())
 		.def("SetWidth",				&CUIFrameWindow::SetWidth)
 		.def("SetHeight",				&CUIFrameWindow::SetHeight)
-		.def("SetColor",				&CUIFrameWindow::SetTextureColor),
-
-		class_<CUIFrameLineWnd, CUIWindow>("CUIFrameLineWnd")
+		.def("SetColor",				&CUIFrameWindow::SetTextureColor)
+];
+module(L)
+[
+class_<CUIFrameLineWnd, CUIWindow>("CUIFrameLineWnd")
 		.def(							constructor<>())
 		.def("SetWidth",				&CUIFrameLineWnd::SetWidth)
 		.def("SetHeight",				&CUIFrameLineWnd::SetHeight)
-		.def("SetColor",				&CUIFrameLineWnd::SetTextureColor),
-
-		class_<UIHint, CUIWindow>("UIHint")
+		.def("SetColor",				&CUIFrameLineWnd::SetTextureColor)
+];
+module(L)
+[
+class_<UIHint, CUIWindow>("UIHint")
 		.def(							constructor<>())
 		.def("SetWidth",				&UIHint::SetWidth)
 		.def("SetHeight",				&UIHint::SetHeight)
 		.def("SetHintText",				&UIHint::set_text)
-		.def("GetHintText",				&UIHint::get_text),
-		
-		class_<CUIMMShniaga, CUIWindow>("CUIMMShniaga")
+		.def("GetHintText",				&UIHint::get_text)
+];
+module(L)
+[
+class_<CUIMMShniaga, CUIWindow>("CUIMMShniaga")
 		.enum_("enum_page_id")
-		[
+		[{
 			value("epi_main",				CUIMMShniaga::epi_main),
 			value("epi_new_game",			CUIMMShniaga::epi_new_game),
 			value("epi_new_network_game",	CUIMMShniaga::epi_new_network_game)
-		]
+		}]
 		.def("SetVisibleMagnifier",			&CUIMMShniaga::SetVisibleMagnifier)
 		.def("SetPage",						&CUIMMShniaga::SetPage)
-		.def("ShowPage",					&CUIMMShniaga::ShowPage),
-		
-		
-
-
-		class_<CUIScrollView, CUIWindow>("CUIScrollView")
+		.def("ShowPage",					&CUIMMShniaga::ShowPage)
+];
+module(L)
+[
+class_<CUIScrollView, CUIWindow>("CUIScrollView")
 		.def(							constructor<>())
 		.def("AddWindow",				&CUIScrollView::AddWindow)
 		.def("RemoveWindow",			&CUIScrollView::RemoveWindow)
@@ -173,11 +225,13 @@ void CUIWindow::script_register(lua_State *L)
 		.def("GetMaxScrollPos",			&CUIScrollView::GetMaxScrollPos)
 		.def("GetCurrentScrollPos",		&CUIScrollView::GetCurrentScrollPos)
 		.def("SetFixedScrollBar", 		&CUIScrollView::SetFixedScrollBar)
-		.def("SetScrollPos",			&CUIScrollView::SetScrollPos),
-
-		class_<enum_exporter<EUIMessages> >("ui_events")
+		.def("SetScrollPos",			&CUIScrollView::SetScrollPos)
+];
+module(L)
+[
+class_<enum_exporter<EUIMessages> >("ui_events")
 			.enum_("events")
-			[
+			[{
 	// CUIWindow
 				value("WINDOW_LBUTTON_DOWN",			int(WINDOW_LBUTTON_DOWN)),
 				value("WINDOW_RBUTTON_DOWN",			int(WINDOW_RBUTTON_DOWN)),
@@ -230,6 +284,7 @@ void CUIWindow::script_register(lua_State *L)
 				value("EDIT_TEXT_COMMIT",				int(EDIT_TEXT_COMMIT)),
 	// CMainMenu
 				value("MAIN_MENU_RELOADED",				int(MAIN_MENU_RELOADED))
-			]
-	];
+			}]
+];
+
 }

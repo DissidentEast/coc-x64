@@ -7,16 +7,18 @@ using namespace luabind;
 void SZoneMapEntityData::script_register(lua_State *L)
 {
 	module(L)
-		[
-			luabind::class_<SZoneMapEntityData>("SZoneMapEntityData")
+[
+luabind::class_<SZoneMapEntityData>("SZoneMapEntityData")
 			.def(	constructor<>()								)
 			.def_readwrite("pos",				&SZoneMapEntityData::pos	)
-			.def_readwrite("color",				&SZoneMapEntityData::color	),
-
-			luabind::class_< xr_vector<SZoneMapEntityData> >("ZoneMapEntities")
+			.def_readwrite("color",				&SZoneMapEntityData::color	)
+];
+module(L)
+[
+luabind::class_< xr_vector<SZoneMapEntityData> >("ZoneMapEntities")
 				.def("push_back",				(void (xr_vector<SZoneMapEntityData>::*)(SZoneMapEntityData&))(&xr_vector<SZoneMapEntityData>::push_back))
-			
-		];
+];
+
 }
 
 void RPoint::script_register(lua_State *L)

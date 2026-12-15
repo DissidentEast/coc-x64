@@ -24,10 +24,10 @@ void CScriptGameObject::script_register(lua_State *L)
     class_<CScriptGameObject>	instance("game_object");
 
     module(L)
-    [
-        class_<CSightParams>("CSightParams")
+[
+class_<CSightParams>("CSightParams")
             .enum_("bla-bla")
-            [
+            [{
                 value("eSightTypeCurrentDirection",		int(SightManager::eSightTypeCurrentDirection	)),
                 value("eSightTypePathDirection",		int(SightManager::eSightTypePathDirection		)),
                 value("eSightTypeDirection",			int(SightManager::eSightTypeDirection			)),
@@ -41,21 +41,25 @@ void CScriptGameObject::script_register(lua_State *L)
                 value("eSightTypeFirePosition",			int(SightManager::eSightTypeFirePosition		)),
                 value("eSightTypeAnimationDirection",	int(SightManager::eSightTypeAnimationDirection	)),
                 value("eSightTypeDummy",				int(SightManager::eSightTypeDummy				))
-            ]
+            }]
             .def(							constructor<>())
             .def_readonly("m_object",		&CSightParams::m_object)
             .def_readonly("m_vector",		&CSightParams::m_vector)
-            .def_readonly("m_sight_type",	&CSightParams::m_sight_type),
-        
-        script_register_game_object2(
+            .def_readonly("m_sight_type",	&CSightParams::m_sight_type)
+];
+module(L)
+[
+script_register_game_object2(
             script_register_game_object1(
                 script_register_game_object_trader(instance)
             )
-        ),
-
-        class_<enum_exporter<GameObject::ECallbackType> >("callback")
+        )
+];
+module(L)
+[
+class_<enum_exporter<GameObject::ECallbackType> >("callback")
             .enum_("callback_types")
-            [
+            [{
                 value("trade_start",				int(GameObject::eTradeStart)),
                 value("trade_stop",					int(GameObject::eTradeStop)),
                 value("trade_sell_buy_item",		int(GameObject::eTradeSellBuyItem)),
@@ -131,12 +135,27 @@ void CScriptGameObject::script_register(lua_State *L)
 				//-AVO
                 
                 value("map_location_added",			int(GameObject::eMapLocationAdded))
-            ],
+            }]
+];
+module(L)
+[
+def("buy_condition",				(void (*)(CScriptIniFile*,LPCSTR))(&::buy_condition))
+];
+module(L)
+[
+def("buy_condition",				(void (*)(float,float))(&::buy_condition))
+];
+module(L)
+[
+def("sell_condition",				(void (*)(CScriptIniFile*,LPCSTR))(&::sell_condition))
+];
+module(L)
+[
+def("sell_condition",				(void (*)(float,float))(&::sell_condition))
+];
+module(L)
+[
+def("show_condition",				&::show_condition)
+];
 
-        def("buy_condition",				(void (*)(CScriptIniFile*,LPCSTR))(&::buy_condition)),
-        def("buy_condition",				(void (*)(float,float))(&::buy_condition)),
-        def("sell_condition",				(void (*)(CScriptIniFile*,LPCSTR))(&::sell_condition)),
-        def("sell_condition",				(void (*)(float,float))(&::sell_condition)),
-        def("show_condition",				&::show_condition)
-    ];
 }

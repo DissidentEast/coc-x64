@@ -576,14 +576,14 @@ public:
     NV_ERROR_CODE normalize()
     {
         double u = x*x + y*y + z*z;
-        if (fabs(u - 1.0) < 1e-12)
+        if (_abs(u - 1.0) < 1e-12)
             return NV_OK; // already normalized
-        if (fabs((double)u) < 1e-12)
+        if (_abs((double)u) < 1e-12)
         {
             x = y = z = 0.0f;
             return NV_CANT_NORMALIZE;
         }
-        u = 1.0 / sqrt(u);
+        u = 1.0 / _sqrt(u);
         x = (float)(x*u);
         y = (float)(y*u);
         z = (float)(z*u);
@@ -669,14 +669,14 @@ public:
     NV_ERROR_CODE normalize()
     {
         double u = x*x + y*y + z*z;
-        if (fabs(u - 1.0) < 1e-12)
+        if (_abs(u - 1.0) < 1e-12)
             return NV_OK; // already normalized
-        if (fabs((double)u) < 1e-12)
+        if (_abs((double)u) < 1e-12)
         {
             x = y = z = 0.0f;
             return NV_CANT_NORMALIZE;
         }
-        u = 1.0 / sqrt(u);
+        u = 1.0 / _sqrt(u);
         x = (float)(x*u);
         y = (float)(y*u);
         z = (float)(z*u);
@@ -867,9 +867,9 @@ public:
         m_width = width;
         m_height = height;
     }
-    void realloc(size_t width, size_t height)
+    void reallocate(size_t width, size_t height)
     {
-        m_pixels.realloc(width * height);
+        m_pixels.reallocate(width * height);
         m_width = width;
         m_height = height;
     }
@@ -1024,9 +1024,9 @@ public:
         mipArray.resize(size);
     }
 
-    void realloc(size_t size)
+    void reallocate(size_t size)
     {
-        mipArray.realloc(size);
+        mipArray.reallocate(size);
     }
 
     size_t width() const
@@ -1268,9 +1268,9 @@ public:
         mipArray.clear();
     }
 
-    void realloc(size_t size)
+    void reallocate(size_t size)
     {
-        mipArray.realloc(size);
+        mipArray.reallocate(size);
     }
 
     void resize(size_t nMIPLevels)
@@ -1402,9 +1402,9 @@ public:
         }
     }
 
-    void realloc(size_t size)
+    void reallocate(size_t size)
     {
-        volumeArray.realloc(size);
+        volumeArray.reallocate(size);
     }
 
     fpMipMappedVolumeMap() {}

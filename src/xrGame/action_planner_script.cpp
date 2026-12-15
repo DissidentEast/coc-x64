@@ -33,8 +33,8 @@ CScriptActionPlanner *cast_planner(CScriptActionBase *action)
 void CScriptActionPlanner::script_register(lua_State *L)
 {
 	module(L)
-	[
-		class_<CScriptActionPlanner,CScriptActionPlannerWrapper>("action_planner")
+[
+class_<CScriptActionPlanner,CScriptActionPlannerWrapper>("action_planner")
 			.def_readonly("object",				&CScriptActionPlanner::m_object)
 			.def_readonly("storage",			&CScriptActionPlanner::m_storage)
 			.def(								constructor<>())
@@ -55,7 +55,10 @@ void CScriptActionPlanner::script_register(lua_State *L)
 #ifdef LOG_ACTION
 			.def("show",						&CScriptActionPlanner::show)
 #endif // LOG_ACTION
+];
+module(L)
+[
+def("cast_planner",					&cast_planner)
+];
 
-		,def("cast_planner",					&cast_planner)
-	];
 }

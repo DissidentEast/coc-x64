@@ -90,8 +90,8 @@ CScriptIniFile *create_ini_file	(LPCSTR ini_string)
 void CScriptIniFile::script_register(lua_State *L)
 {
 	module(L)
-	[
-		class_<CScriptIniFile>("ini_file")
+[
+class_<CScriptIniFile>("ini_file")
 			.def(constructor<LPCSTR>())
 			//Alundaio: Extend script ini file
 #ifdef INI_FILE_EXTENDED_EXPORTS
@@ -133,17 +133,29 @@ void CScriptIniFile::script_register(lua_State *L)
 			.def("r_s32",			&CScriptIniFile::r_s32)
 			.def("r_float",			&CScriptIniFile::r_float)
 			.def("r_vector",		&CScriptIniFile::r_fvector3)
-			.def("r_line",			&::r_line, out_value(_4) + out_value(_5)),
-
-		def("system_ini",			&get_system_ini),
-		//Alundaio: extend
+			.def("r_line",			&::r_line, out_value(_4) + out_value(_5))
+];
+module(L)
+[
+def("system_ini",			&get_system_ini)
+];
+module(L)
+[
+//Alundaio: extend
 #ifdef INI_FILE_EXTENDED_EXPORTS
-		def("reload_system_ini", &reload_system_ini),
+		def("reload_system_ini", &reload_system_ini)
+];
+module(L)
+[
 #endif
 		//Alundaio:: END
 #ifdef XRGAME_EXPORTS
-		def("game_ini",				&get_game_ini),
+		def("game_ini",				&get_game_ini)
+];
+module(L)
+[
 #endif // XRGAME_EXPORTS
 		def("create_ini_file",		&create_ini_file,	adopt(result))
-	];
+];
+
 }

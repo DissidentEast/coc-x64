@@ -69,10 +69,10 @@ void CActor::OnEvent(NET_Packet& P, u16 type)
 			{
 				if (IsGameTypeSingle())
 				{
-					NET_Packet		P;
-					u_EventGen		(P,GE_OWNERSHIP_REJECT,ID());
-					P.w_u16			(u16(Obj->ID()));
-					u_EventSend		(P);
+					NET_Packet		_P;
+					u_EventGen		(_P,GE_OWNERSHIP_REJECT,ID());
+					_P.w_u16			(u16(Obj->ID()));
+					u_EventSend		(_P);
 				} else
 				{
 					Msg("! ERROR: Actor [%d][%s]  tries to drop on take [%d][%s]", ID(), Name(), _GO->ID(), _GO->cNameSect().c_str());
@@ -290,10 +290,10 @@ void CActor::OnEvent(NET_Packet& P, u16 type)
 		}break;
 	case GEG_PLAYER_ATTACH_HOLDER:
 		{
-			u16 id = P.r_u16();
-			CObject* O	= Level().Objects.net_Find	(id);
+			u16 _id = P.r_u16();
+			CObject* O	= Level().Objects.net_Find	(_id);
 			if (!O){
-				Msg("! Error: No object to attach holder [%d]", id);
+				Msg("! Error: No object to attach holder [%d]", _id);
 				break;
 			}
 			VERIFY(m_holder==NULL);
@@ -304,11 +304,11 @@ void CActor::OnEvent(NET_Packet& P, u16 type)
 	case GEG_PLAYER_DETACH_HOLDER:
 		{
 			if			(!m_holder)	break;
-			u16 id			= P.r_u16();
-			(void)id;
+			u16 _id			= P.r_u16();
+			(void)_id;
 			CGameObject*	GO	= smart_cast<CGameObject*>(m_holder);
 			(void)GO;
-			VERIFY			(id==GO->ID());
+			VERIFY			(_id==GO->ID());
 			use_Holder		(NULL);
 		}break;
 	case GEG_PLAYER_PLAY_HEADSHOT_PARTICLE:

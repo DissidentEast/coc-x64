@@ -123,11 +123,11 @@ void   text_tree::output (int current_indent, int indent, Columns& columns, OutF
 		func(buffer.data(), num_siblings);
 	}
 
-	for ( Children::iterator i=children.begin(); i!=children.end(); ++i )
+	for ( Children::iterator _i=children.begin(); _i!=children.end(); ++_i )
 	{
-		if ( (*i)->shown )
+		if ( (*_i)->shown )
 		{
-			(*i)->output(current_indent+indent, indent, columns, func);
+			(*_i)->output(current_indent+indent, indent, columns, func);
 		}			
 	}
 }

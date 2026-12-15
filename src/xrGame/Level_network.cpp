@@ -363,15 +363,15 @@ bool			CLevel::Connect2Server				(const char* options)
 		u32 CurTime = GetTickCount();
 		if (CurTime > EndTime)
 		{
-			NET_Packet	P;
-			P.B.count = 0;
-			P.r_pos = 0;
+			NET_Packet	_P;
+			_P.B.count = 0;
+			_P.r_pos = 0;
 
-			P.w_u8(0);
-			P.w_u8(0);
-			P.w_stringZ("Data verification failed. Cheater?");
+			_P.w_u8(0);
+			_P.w_u8(0);
+			_P.w_stringZ("Data verification failed. Cheater?");
 
-			OnConnectResult(&P);			
+			OnConnectResult(&_P);			
 		}
 		if (net_isFails_Connect())
 		{

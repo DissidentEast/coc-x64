@@ -79,9 +79,9 @@ void CActor::camUpdateLadder(float dt)
 	{
 		float &cam_pitch					= cameras[eacFirstEye]->pitch;
 		const float ldown_pitch				= cameras[eacFirstEye]->lim_pitch.y;
-		float delta							= angle_difference_signed(ldown_pitch,cam_pitch);
-		if(delta>0.f)
-			cam_pitch						+= delta* _min(dt*10.f,1.f) ;
+		float _delta							= angle_difference_signed(ldown_pitch,cam_pitch);
+		if(_delta>0.f)
+			cam_pitch						+= _delta* _min(dt*10.f,1.f) ;
 	}
 }
 
@@ -257,9 +257,9 @@ void	CActor::cam_Lookout	( const Fmatrix &xform, float camera_height )
 					float angle;
 					for (angle=0.f; _abs(angle)<_abs(alpha); angle+=da)
 					{
-						Fvector				pt;
-						calc_gl_point( pt, xform, radius, angle );
-						if (test_point( pt, mat,ext, this )) 
+						Fvector				_pt;
+						calc_gl_point( _pt, xform, radius, angle );
+						if (test_point( _pt, mat,ext, this )) 
 							{ bIntersect=TRUE; break; } 
 					}
 					valid_angle	= bIntersect?angle:alpha;

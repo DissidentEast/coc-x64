@@ -8,8 +8,8 @@ using namespace luabind;
 void CUITabControl::script_register(lua_State *L)
 {
 	module(L)
-	[
-		class_<CUITabControl, CUIWindow>("CUITabControl")
+[
+class_<CUITabControl, CUIWindow>("CUITabControl")
 		.def(							constructor<>())
 		.def("AddItem",					(bool (CUITabControl::*)(CUITabButton*))(&CUITabControl::AddItem), adopt(_2))
 		.def("AddItem",					(bool (CUITabControl::*)(LPCSTR, LPCSTR,Fvector2,Fvector2))	&CUITabControl::AddItem)
@@ -17,10 +17,13 @@ void CUITabControl::script_register(lua_State *L)
 		.def("GetActiveId",				&CUITabControl::GetActiveId_script)
 		.def("GetTabsCount",			&CUITabControl::GetTabsCount)
 		.def("SetActiveTab",			&CUITabControl::SetActiveTab_script)
-		.def("GetButtonById",			&CUITabControl::GetButtonById_script),
+		.def("GetButtonById",			&CUITabControl::GetButtonById_script)
+];
+module(L)
+[
+class_<CUITabButton, CUIButton>("CUITabButton")
+		.def(							constructor<>())
+];
 
-		class_<CUITabButton, CUIButton>("CUITabButton")
-		.def(							constructor<>())		
-	];
 
 }

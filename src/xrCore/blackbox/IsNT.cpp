@@ -5,6 +5,10 @@ Copyright (c) 1997-2000 John Robbins -- All rights reserved.
 
 #include "stdafx_.h"
 #include "BugslayerUtil.h"
+#include <winternl.h>
+
+extern "C" NTSTATUS NTAPI RtlGetVersion(OSVERSIONINFOW*);
+#pragma comment(lib, "ntdll.lib")
 //#include "Internal.h"
 
 /*//////////////////////////////////////////////////////////////////////
@@ -22,12 +26,12 @@ BOOL __stdcall IsNT ( void )
         return ( TRUE == g_bIsNT ) ;
     }
 
-    OSVERSIONINFO stOSVI ;
+    OSVERSIONINFOW stOSVI ;
 
-    FillMemory ( &stOSVI , sizeof ( OSVERSIONINFO ), NULL ) ;
-    stOSVI.dwOSVersionInfoSize = sizeof ( OSVERSIONINFO ) ;
+    FillMemory ( &stOSVI , sizeof ( OSVERSIONINFOW ), NULL ) ;
+    stOSVI.dwOSVersionInfoSize = sizeof ( OSVERSIONINFOW ) ;
 
-    BOOL bRet = GetVersionEx ( &stOSVI ) ;
+    BOOL bRet = ( RtlGetVersion ( &stOSVI ) == 0 ) ;
     ASSERT ( TRUE == bRet ) ;
     if ( FALSE == bRet )
     {

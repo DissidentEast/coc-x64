@@ -258,8 +258,8 @@ IC bool RAYvsCYLINDER(const Fcylinder& c_cylinder, const Fvector &S, const Fvect
 						float sq_sphere_dist=sq_sin*tc_h*tc_h;
 						//if(sq_sphere_dist>sq_horde)return false	;
 						float tr_c=tr-tc_h*cs						;
-						float diff=_sqrt(sq_horde-sq_sphere_dist)	;
-						tr2=tr_c+diff								;
+						float _diff=_sqrt(sq_horde-sq_sphere_dist)	;
+						tr2=tr_c+_diff								;
 						if(tr2<0.f) return false					;//
 						if(tr2<R){R=tr2;return true;}
 					}
@@ -284,8 +284,8 @@ IC bool RAYvsCYLINDER(const Fcylinder& c_cylinder, const Fvector &S, const Fvect
 				{
 					if(bCull)return false;
 					else{
-						float diff=c_diff/cs				;
-						tr2=tr+diff							;
+						float _diff=c_diff/cs				;
+						tr2=tr+_diff							;
 						if(tr2<0.f) return false			;//
 						if(tr2<R){R=tr2;return true;}
 					}
@@ -306,10 +306,10 @@ IC bool RAYvsCYLINDER(const Fcylinder& c_cylinder, const Fvector &S, const Fvect
 				{
 					if(bCull)return false;
 					else{
-						float tc_h=tc-h								;
-						float tr_c=tr-tc_h*cs						;
-						float diff=_sqrt(sq_horde-sq_sin*tc_h*tc_h)	;
-						tr2=tr_c+diff								;
+						float _tc_h=tc-h								;
+						float _tr_c=tr-_tc_h*cs						;
+						float _diff=_sqrt(sq_horde-sq_sin*_tc_h*_tc_h)	;
+						tr2=_tr_c+_diff								;
 						if(tr2<R){R=tr2;return true;}
 					}
 				}
@@ -457,29 +457,29 @@ void capped_cylinder_ray_collision_test()
 	CTimer t;t.Start();
 	for(int i=0;i<1000000;i++)
 	{
-		Fcylinder c;
-		c.m_center.random_point(Fvector().set(2,2,2));
-		c.m_direction.random_dir();
-		c.m_height=Random.randF(0.2f,2.f);
-		c.m_radius=Random.randF(0.1f,2.f);
+		Fcylinder _c;
+		_c.m_center.random_point(Fvector().set(2,2,2));
+		_c.m_direction.random_dir();
+		_c.m_height=Random.randF(0.2f,2.f);
+		_c.m_radius=Random.randF(0.1f,2.f);
 		//ray
-		Fvector dir,pos;float R=Random.randF(0.1f,2.f);
-		dir.random_dir();pos.random_point(Fvector().set(2,2,2));
-		RAYvsCYLINDER(c,pos,dir,R,TRUE);
+		Fvector _dir,_pos;float _R=Random.randF(0.1f,2.f);
+		_dir.random_dir();_pos.random_point(Fvector().set(2,2,2));
+		RAYvsCYLINDER(_c,_pos,_dir,_R,TRUE);
 	}
 	Msg("my RAYvsCYLINDE time %f ms",t.GetElapsed_sec()*1000.f);
 	t.Start();
 	for(int i=0;i<1000000;i++)
 	{
-		Fcylinder c;
-		c.m_center.random_point(Fvector().set(2,2,2));
-		c.m_direction.random_dir();
-		c.m_height=Random.randF(0.2f,2.f);
-		c.m_radius=Random.randF(0.1f,2.f);
+		Fcylinder _c;
+		_c.m_center.random_point(Fvector().set(2,2,2));
+		_c.m_direction.random_dir();
+		_c.m_height=Random.randF(0.2f,2.f);
+		_c.m_radius=Random.randF(0.1f,2.f);
 		//ray
-		Fvector dir,pos;//float R=Random.randF(0.1f,2.f);
-		dir.random_dir();pos.random_point(Fvector().set(2,2,2));
-		c.intersect(pos,dir,ir,code);
+		Fvector _dir,_pos;//float R=Random.randF(0.1f,2.f);
+		_dir.random_dir();_pos.random_point(Fvector().set(2,2,2));
+		_c.intersect(_pos,_dir,ir,code);
 	}
 		Msg("current intersect time %f ms",t.GetElapsed_sec()*1000.f);
 

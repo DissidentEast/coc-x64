@@ -207,8 +207,8 @@ public:
         size_t len = sizeof(_Type) * cols;
         for (row = 0; row < rows / 2; row++)
         {
-            end_row = rows - row - 1;
-            start_row = row;
+            end_row = (int)(rows - row - 1);
+            start_row = (int)row;
             // copy row toward end of image into temporary swap buffer
             for (size_t i = 0; i < cols; i++)
                 swap[i] = m[end_row][i];
@@ -365,7 +365,7 @@ public:
     }
 
     // nvVector semantics: realloc preserves contents, resize does not.
-    void realloc(size_t new_size)
+    void reallocate(size_t new_size)
     {
         resize(new_size);
     }
@@ -501,13 +501,13 @@ private:
         {
             if (m_buffer)
             {
-                free(m_buffer);
+                xr_free(m_buffer);
                 m_buffer = NULL;
             }
         }
         else // realloc the buffer
         {
-			T* tmp = (T*)::realloc(m_buffer, sizeof(T) * m_buffer_size);
+			T* tmp = (T*)xr_realloc(m_buffer, sizeof(T) * m_buffer_size);
 			if (tmp)
 				m_buffer = tmp;
         }

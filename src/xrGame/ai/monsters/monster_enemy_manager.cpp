@@ -139,11 +139,11 @@ void CMonsterEnemyManager::update()
 
 
 
-void CMonsterEnemyManager::force_enemy (const CEntityAlive *enemy)
+void CMonsterEnemyManager::force_enemy (const CEntityAlive *_enemy)
 {
-	this->enemy		= enemy;
-	position		= enemy->Position();
-	vertex			= enemy->ai_location().level_vertex_id();
+	this->enemy		= _enemy;
+	position		= _enemy->Position();
+	vertex			= _enemy->ai_location().level_vertex_id();
 	time_last_seen	= time();
 
 	forced			= true;
@@ -192,9 +192,9 @@ void CMonsterEnemyManager::reinit()
 }
 
 
-void CMonsterEnemyManager::add_enemy(const CEntityAlive *enemy)
+void CMonsterEnemyManager::add_enemy(const CEntityAlive *_enemy)
 {
-	monster->EnemyMemory.add_enemy(enemy);
+	monster->EnemyMemory.add_enemy(_enemy);
 }
 
 
@@ -203,9 +203,9 @@ bool CMonsterEnemyManager::see_enemy_now()
 	return monster->memory().visual().visible_right_now(enemy); 
 }
 
-bool CMonsterEnemyManager::see_enemy_now(const CEntityAlive* enemy)
+bool CMonsterEnemyManager::see_enemy_now(const CEntityAlive* _enemy)
 {
-	return monster->memory().visual().visible_right_now(enemy); 
+	return monster->memory().visual().visible_right_now(_enemy); 
 }
 
 bool CMonsterEnemyManager::see_enemy_recently()
@@ -213,9 +213,9 @@ bool CMonsterEnemyManager::see_enemy_recently()
 	return see_enemy_recently(enemy); 
 }
 
-bool CMonsterEnemyManager::see_enemy_recently(const CEntityAlive* enemy)
+bool CMonsterEnemyManager::see_enemy_recently(const CEntityAlive* _enemy)
 {
-	return monster->memory().visual().visible_now(enemy); 
+	return monster->memory().visual().visible_now(_enemy); 
 }
 
 bool CMonsterEnemyManager::enemy_see_me_now()
@@ -298,9 +298,9 @@ void CMonsterEnemyManager::script_enemy	()
 	m_script_enemy		= 0;
 }
 
-void CMonsterEnemyManager::script_enemy	(const CEntityAlive &enemy)
+void CMonsterEnemyManager::script_enemy	(const CEntityAlive &enemy_value)
 {
-	m_script_enemy		= &enemy;
+	m_script_enemy		= &enemy_value;
 }
 
 void CMonsterEnemyManager::remove_links (CObject* O)

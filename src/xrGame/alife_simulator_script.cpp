@@ -418,8 +418,8 @@ void set_process_time(CALifeSimulator *_self, int micro)
 void CALifeSimulator::script_register			(lua_State *L)
 {
 	module(L)
-	[
-		class_<CALifeSimulator>("alife_simulator")
+[
+class_<CALifeSimulator>("alife_simulator")
 			.def("valid_object_id",			&valid_object_id)
 			.def("level_id",				&get_level_id)
 			.def("level_name",				&get_level_name)
@@ -457,9 +457,12 @@ void CALifeSimulator::script_register			(lua_State *L)
 			.def("set_objects_per_update", &set_objects_per_update)
 			.def("set_process_time", &set_process_time)
 			//Alundaio: END
-	
-		,def("alife",						&alife)
-    ];
+];
+module(L)
+[
+def("alife",						&alife)
+];
+
 
 	{
 		if (story_ids.empty())

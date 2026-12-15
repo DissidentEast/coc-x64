@@ -74,7 +74,7 @@ rcEncNormalize( _PPMD_FILE* stream )
 {
     while(      (low ^ (low+range)) < TOP 
             ||  range < BOT 
-            &&  ((range= -low & (BOT-1)),1)
+            &&  ((range= (0u-low) & (BOT-1)),1)
          ) 
     {
         _PPMD_E_PUTC( low >> 24, stream );
@@ -87,7 +87,7 @@ static inline void rcInitEncoder() { low=0; range=DWORD(-1); }
 /*
 #define RC_ENC_NORMALIZE(stream) {                                          \
     while ((low ^ (low+range)) < TOP || range < BOT &&                      \
-            ((range= -low & (BOT-1)),1)) {                                  \
+            ((range= (0u-low) & (BOT-1)),1)) {                                  \
         _PPMD_E_PUTC(low >> 24,stream);                                     \
         range <<= 8;                        low <<= 8;                      \
     }                                                                       \
@@ -116,7 +116,7 @@ rcDecNormalize( _PPMD_FILE* stream )
 {
     while(      (low ^ (low+range)) < TOP 
             ||  range < BOT 
-            &&  ((range= -low & (BOT-1)),1) 
+            &&  ((range= (0u-low) & (BOT-1)),1) 
          ) 
     {
         code    = (code << 8) | _PPMD_D_GETC(stream);
@@ -128,7 +128,7 @@ rcDecNormalize( _PPMD_FILE* stream )
 /*
 #define RC_DEC_NORMALIZE(stream) {                                          \
     while ((low ^ (low+range)) < TOP || range < BOT &&                      \
-            ((range= -low & (BOT-1)),1)) {                                  \
+            ((range= (0u-low) & (BOT-1)),1)) {                                  \
         code=(code << 8) | _PPMD_D_GETC(stream);                            \
         range <<= 8;                        low <<= 8;                      \
     }                                                                       \

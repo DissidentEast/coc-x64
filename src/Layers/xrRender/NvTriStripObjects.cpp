@@ -1049,16 +1049,16 @@ void NvStripifier::SplitUpStripsAndOptimize(NvStripInfoVec &allStrips, NvStripIn
 			bestNumHits = -1.0f;
 			
 			//find best strip to add next, given the current cache
-			for(int i = 0; i < tempStrips2.size(); i++)
+			for(int _i = 0; _i < tempStrips2.size(); _i++)
 			{
-				if(tempStrips2[i]->visited)
+				if(tempStrips2[_i]->visited)
 					continue;
 				
-				numHits = CalcNumHitsStrip(vcache, tempStrips2[i]);
+				numHits = CalcNumHitsStrip(vcache, tempStrips2[_i]);
 				if(numHits > bestNumHits)
 				{
 					bestNumHits = numHits;
-					bestIndex = i;
+					bestIndex = _i;
 				}
 			}
 			
@@ -1305,14 +1305,14 @@ void NvStripifier::FindAllStrips(NvStripInfoVec &allStrips,
 			
 			// build the first strip of the list
 			experiments[i][0]->Build(allEdgeInfos, allFaceInfos);
-			int experimentId = experiments[i][0]->m_experimentId;
+			int _experimentId = experiments[i][0]->m_experimentId;
 			
 			NvStripInfo *stripIter = experiments[i][0];
 			NvStripStartInfo startInfo(NULL, NULL, false);
 			while (FindTraversal(allFaceInfos, allEdgeInfos, stripIter, startInfo)){
 				
 				// create the _new strip info
-				stripIter = xr_new<NvStripInfo> (startInfo, stripId++, experimentId);
+				stripIter = xr_new<NvStripInfo> (startInfo, stripId++, _experimentId);
 				
 				// build the next strip
 				stripIter->Build(allEdgeInfos, allFaceInfos);

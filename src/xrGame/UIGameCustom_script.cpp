@@ -13,12 +13,14 @@ CUIGameCustom* get_hud(){
 void CUIGameCustom::script_register(lua_State *L)
 {
 	module(L)
-		[
-			class_< StaticDrawableWrapper >("StaticDrawableWrapper")
+[
+class_< StaticDrawableWrapper >("StaticDrawableWrapper")
 			.def_readwrite("m_endTime",		&StaticDrawableWrapper::m_endTime)
-			.def("wnd",					&StaticDrawableWrapper::wnd),
-
-			class_< CUIGameCustom >("CUIGameCustom")
+			.def("wnd",					&StaticDrawableWrapper::wnd)
+];
+module(L)
+[
+class_< CUIGameCustom >("CUIGameCustom")
 			.def("AddDialogToRender",		&CUIGameCustom::AddDialogToRender)
 			.def("RemoveDialogToRender",	&CUIGameCustom::RemoveDialogToRender)
 			.def("AddCustomStatic",			&CUIGameCustom::AddCustomStatic)
@@ -33,7 +35,11 @@ void CUIGameCustom::script_register(lua_State *L)
 			.def("hide_messages",			&CUIGameCustom::HideMessagesWindow)
 			.def("GetCustomStatic",			&CUIGameCustom::GetCustomStatic)
 			.def("update_fake_indicators",	&CUIGameCustom::update_fake_indicators)
-			.def("enable_fake_indicators",	&CUIGameCustom::enable_fake_indicators),
-			def("get_hud",					&get_hud)
-		];
+			.def("enable_fake_indicators",	&CUIGameCustom::enable_fake_indicators)
+];
+module(L)
+[
+def("get_hud",					&get_hud)
+];
+
 }

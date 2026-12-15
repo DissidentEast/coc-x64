@@ -177,7 +177,7 @@ int _cpuid ( _processor_info *pinfo )
 
 	// All logical processors
 	pinfo->n_threads = (unsigned int)logicalProcessorCount;
-	pinfo->affinity_mask = pa_mask_save;
+	pinfo->affinity_mask = (unsigned int)pa_mask_save;
 	pinfo->n_cores = (unsigned int)processorCoreCount;
 
 	return pinfo->feature;

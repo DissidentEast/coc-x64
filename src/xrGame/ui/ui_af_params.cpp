@@ -126,8 +126,8 @@ void CUIArtefactParams::InitFromXml( CUIXml& xml )
 		m_immunity_item[i]->Init( xml, af_immunity_section_names[i] );
 		m_immunity_item[i]->SetAutoDelete(false);
 
-		LPCSTR name = CStringTable().translate(af_immunity_caption[i]).c_str();
-		m_immunity_item[i]->SetCaption( name );
+		LPCSTR _name = CStringTable().translate(af_immunity_caption[i]).c_str();
+		m_immunity_item[i]->SetCaption( _name );
 
 		xml.SetLocalRoot( base_node );
 	}
@@ -138,8 +138,8 @@ void CUIArtefactParams::InitFromXml( CUIXml& xml )
 		m_restore_item[i]->Init( xml, af_restore_section_names[i] );
 		m_restore_item[i]->SetAutoDelete(false);
 
-		LPCSTR name = CStringTable().translate(af_restore_caption[i]).c_str();
-		m_restore_item[i]->SetCaption( name );
+		LPCSTR _name = CStringTable().translate(af_restore_caption[i]).c_str();
+		m_restore_item[i]->SetCaption( _name );
 
 		xml.SetLocalRoot( base_node );
 	}
@@ -149,8 +149,8 @@ void CUIArtefactParams::InitFromXml( CUIXml& xml )
 		m_additional_weight->Init( xml, "additional_weight" );
 		m_additional_weight->SetAutoDelete(false);
 
-		LPCSTR name = CStringTable().translate( "ui_inv_weight" ).c_str();
-		m_additional_weight->SetCaption( name );
+		LPCSTR _name = CStringTable().translate( "ui_inv_weight" ).c_str();
+		m_additional_weight->SetCaption( _name );
 
 		//xml.SetLocalRoot( base_node );
 	}

@@ -223,25 +223,73 @@ static bool is_enough_address_space_available_impl()
 void CScriptEngine::script_register(lua_State *L)
 {
     module(L)
-    [
-        //def("log1", (void(*) (LPCSTR msg)) &Log), // AVO: fixed log func
-        def("log", &LuaLog),
-        def("print_stack", &PrintStack),
-        def("error_log", &ErrorLog),
-        def("flush", &FlushLogs),
-        def("prefetch", &prefetch_module),
-        def("verify_if_thread_is_running", &verify_if_thread_is_running),
-        def("editor", &is_editor),
-        def("bit_and", &bit_and),
-        def("bit_or", &bit_or),
-        def("bit_xor", &bit_xor),
-        def("bit_not", &bit_not),
-        def("user_name", &user_name),
-        def("time_global", &script_time_global),
-        def("time_global_async", &script_time_global_async),
+[
+//def("log1", (void(*) (LPCSTR msg)) &Log), // AVO: fixed log func
+        def("log", &LuaLog)
+];
+module(L)
+[
+def("print_stack", &PrintStack)
+];
+module(L)
+[
+def("error_log", &ErrorLog)
+];
+module(L)
+[
+def("flush", &FlushLogs)
+];
+module(L)
+[
+def("prefetch", &prefetch_module)
+];
+module(L)
+[
+def("verify_if_thread_is_running", &verify_if_thread_is_running)
+];
+module(L)
+[
+def("editor", &is_editor)
+];
+module(L)
+[
+def("bit_and", &bit_and)
+];
+module(L)
+[
+def("bit_or", &bit_or)
+];
+module(L)
+[
+def("bit_xor", &bit_xor)
+];
+module(L)
+[
+def("bit_not", &bit_not)
+];
+module(L)
+[
+def("user_name", &user_name)
+];
+module(L)
+[
+def("time_global", &script_time_global)
+];
+module(L)
+[
+def("time_global_async", &script_time_global_async)
+];
+module(L)
+[
 #ifdef XRGAME_EXPORTS
-        def("device", &get_device),
-        def("is_enough_address_space_available", &is_enough_address_space_available_impl),
+        def("device", &get_device)
+];
+module(L)
+[
+def("is_enough_address_space_available", &is_enough_address_space_available_impl)
+];
+module(L)
+[
 #endif //-XRGAME_EXPORTS
         class_<profile_timer_script>("profile_timer")
             .def(constructor<>())
@@ -252,7 +300,8 @@ void CScriptEngine::script_register(lua_State *L)
             .def("start", &profile_timer_script::start)
             .def("stop", &profile_timer_script::stop)
             .def("time", &profile_timer_script::time)
-    ];
+];
+
 
     //function(L, "print_stack", PrintStack);
     //function(L, "log", LuaLog);

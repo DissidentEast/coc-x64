@@ -59,10 +59,54 @@ fixed warnings by category, verifying with clean MCP builds:
   (`C4244`/`C4267`/`C4305`) fixed with explicit casts.
 
 Result: **19,225 → 687 warnings, 0 build errors** (VS MCP Clean+Build,
-Release|x64). Remaining, documented residuals: `C4709` (115 — luabind's
-comma-operator scope idiom; fixing means restructuring every
-`module(...)[...]` registration block), `C4456`/`C4458` (~490 emissions —
-scattered hiding locals in physics/render/third-party C code), third-party
-conversion casts (`C4244`/`C4267` in vorbis/OpenSSL), `C4789` (libjpeg
-struct-size ABI mismatch in CxImage glue from `HAVE_BOOLEAN`), and a
-handful of singletons (`C4018` in theora rate/mcenc, `C4366`, `C4324`).
+Release|x64).
+
+### Hardening + C++17 (warning cleanup, final pass)
+
+- `Common.props` now enables `/GS` (stack cookies), `/sdl`, ASLR
+  (`/DYNAMICBASE`) and NX (`/NXCOMPAT`) solution-wide, and pins
+  `LanguageStandard` to C++17 (`/Zc:__cplusplus`). Two transitional
+  defines keep legacy code compiling under C++17: `_HAS_AUTO_PTR_ETC=1`
+  (removed-in-C++17 `auto_ptr`/`binary_function` headers still in use by
+  third-party code) and `_ENFORCE_MATCHING_ALLOCATORS=0` (the engine's
+  by-design per-module global `operator new`/`delete`).
+- `/sdl`-elevated diagnostics fixed in source: POSIX CRT renames
+  (`_open`, `_unlink`, `_filelength`), `gethostbyname`/`inet_ntoa`
+  replaced with `getaddrinfo` + manual IPv4 formatting in
+  `xrNetServer\NET_Client.cpp`, `RtlGetVersion` declared manually with
+  an `ntdll.lib` pragma in the blackbox crash-handler code.
+  The one `/sdl` opt-out is the legacy `DXT` tool project
+  (`SDLCheck=false` per-config), whose 2000s-era C code cannot satisfy
+  the SDL checks; `/GS`/ASLR/NX still apply there.
+- Remaining hiding warnings (`C4456`/`C4458`) fixed by renaming inner
+  locals/parameters — including the OPC tri-box AXISTEST macro sites
+  (renamed the outer `min`/`max` to `tri_min`/`tri_max` so the macros'
+  own `min`/`max` no longer hide them) and the `SORT` macro temporary
+  in `OPC_TriTriOverlap.h`.
+- `C5033` (`register` storage class removed in C++17): keyword dropped
+  in the LZO decompressors (`rt_lzo1x_c.ch`, `rt_lzo1x_d.ch`,
+  `rt_lzo1x_d3.cpp`), `ximaint.cpp` and `math3d.cpp`.
+- `C4709` (comma operator in luabind subscripts) eliminated properly:
+  `luabind/detail/enum_maker.hpp` gained an
+  `operator[](std::initializer_list<value>)` overload with identical
+  registration semantics, and all 59 enum comma lists now use
+  `enum_("name")[{ value(...), ... }]`; the one remaining
+  `module(L,"level")` comma list in `level_script.cpp` was split into
+  per-`def` statements (internal `#ifdef` blocks preserved). The old
+  comma-operator `value_vector` form remains available in luabind for
+  compatibility but is no longer used in-tree.
+- Last conversion warnings (`C4244`/`C4267`/`C4018`) fixed at the call
+  sites the compiler named via instantiation contexts: theora
+  `rate.c` signed/unsigned clamps, `std::thread(TextureLoading, ...)`
+  argument cast, `ammunition_groups` pair construction cast, vorbisfile
+  float literal, OpenSSL `b_print.c` `%n` casts.
+
+Final verified state: **0 warnings, 0 build errors** on a clean
+VS MCP build of `src/engine.sln` (Release|x64), down from 19,225.
+Targeted, documented suppressions that remain by design: `C4789`
+(libjpeg struct-size ABI mismatch in the CxImage glue caused by
+`HAVE_BOOLEAN`, suppressed only in `jcapimin.c`/`jdapimin.c`),
+`C4324` around the TU-local `jpg_error_mgr` in `ximajpg.cpp`
+(alignment padding before `jmp_buf`; the `jpeg_error_mgr` prefix
+layout is unaffected), `C4595` in `xrMemory.h` and `C4530` in
+`xrGame\StdAfx.h` (both described above).

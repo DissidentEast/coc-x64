@@ -484,13 +484,13 @@ void CConsole::DrawBackgrounds(bool bGame)
 
     if (m_select_tip < (int)m_tips.size())
     {
-        Frect r;
+        Frect _r;
         xr_string tmp;
-        vecTipsEx::iterator itb = m_tips.begin() + m_start_tip;
-        vecTipsEx::iterator ite = m_tips.end();
-        for (u32 i = 0; itb != ite; ++itb, ++i) // tips
+        vecTipsEx::iterator _itb = m_tips.begin() + m_start_tip;
+        vecTipsEx::iterator _ite = m_tips.end();
+        for (u32 i = 0; _itb != _ite; ++_itb, ++i) // tips
         {
-            TipString const& ts = (*itb);
+            TipString const& ts = (*_itb);
             if ((ts.HL_start < 0) || (ts.HL_finish < 0) || (ts.HL_start > ts.HL_finish))
             {
                 continue;
@@ -501,22 +501,22 @@ void CConsole::DrawBackgrounds(bool bGame)
                 continue;
             }
 
-            r.null();
+            _r.null();
             tmp.assign(ts.text.c_str(), ts.HL_start);
-            r.x1 = pr.x1 + w1 + pFont->SizeOf_(tmp.c_str());
-            r.y1 = pr.y1 + i * font_h;
+            _r.x1 = pr.x1 + w1 + pFont->SizeOf_(tmp.c_str());
+            _r.y1 = pr.y1 + i * font_h;
 
             tmp.assign(ts.text.c_str(), ts.HL_finish);
-            r.x2 = pr.x1 + w1 + pFont->SizeOf_(tmp.c_str());
-            r.y2 = r.y1 + font_h;
+            _r.x2 = pr.x1 + w1 + pFont->SizeOf_(tmp.c_str());
+            _r.y2 = _r.y1 + font_h;
 
-            DrawRect(r, tips_word_color);
+            DrawRect(_r, tips_word_color);
 
             if (i >= VIEW_TIPS_COUNT - 1)
             {
-                break; // for itb
+                break; // for _itb
             }
-        }// for itb
+        }// for _itb
     } // if
 
     // --------------------------- scroll bar --------------------

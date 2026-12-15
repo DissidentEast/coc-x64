@@ -1146,6 +1146,7 @@ BOOL	IPureClient::net_IsSyncronised()
 
 #include <WINSOCK2.H>
 #include <Ws2tcpip.h>
+
 bool	IPureClient::GetServerAddress		(ip_address& pAddress, DWORD* pPort)
 {
 	*pPort		= 0;
@@ -1159,11 +1160,23 @@ bool	IPureClient::GetServerAddress		(ip_address& pAddress, DWORD* pPort)
 	string2048				HostName;
 	CHK_DX(WideCharToMultiByte(CP_ACP,0,wstrHostname,-1,HostName,sizeof(HostName),0,0));
 
-	hostent* pHostEnt		= gethostbyname(HostName);
-	char*					localIP;
-	localIP					= inet_ntoa (*(struct in_addr *)*pHostEnt->h_addr_list);
-	pHostEnt				= gethostbyname(pHostEnt->h_name);
-	localIP					= inet_ntoa (*(struct in_addr *)*pHostEnt->h_addr_list);
+	addrinfo hints;
+	ZeroMemory(&hints, sizeof(hints));
+	hints.ai_family = AF_INET;
+	addrinfo* pHostEnt = NULL;
+	static char localIPbuf[INET_ADDRSTRLEN];
+	char*					localIP = localIPbuf;
+	if (getaddrinfo(HostName, NULL, &hints, &pHostEnt) == 0 && pHostEnt)
+	{
+		{ const unsigned char* ip_bytes = (const unsigned char*)&((sockaddr_in*)pHostEnt->ai_addr)->sin_addr; sprintf_s(localIPbuf, sizeof(localIPbuf), "%u.%u.%u.%u", ip_bytes[0], ip_bytes[1], ip_bytes[2], ip_bytes[3]); }
+		addrinfo* pCanon = NULL;
+		if (pHostEnt->ai_canonname && getaddrinfo(pHostEnt->ai_canonname, NULL, &hints, &pCanon) == 0 && pCanon)
+		{
+			{ const unsigned char* ip_bytes = (const unsigned char*)&((sockaddr_in*)pCanon->ai_addr)->sin_addr; sprintf_s(localIPbuf, sizeof(localIPbuf), "%u.%u.%u.%u", ip_bytes[0], ip_bytes[1], ip_bytes[2], ip_bytes[3]); }
+			freeaddrinfo(pCanon);
+		}
+		freeaddrinfo(pHostEnt);
+	}
 	pAddress.set			(localIP);
 
 //.	pAddress[0]				= (char)(*(struct in_addr *)*pHostEnt->h_addr_list).s_net;

@@ -498,8 +498,8 @@ void CRender::Calculate				()
 							// rendering
 							if (o_it==uID_LTRACK && renderable->renderable_ROS())	{
 								// track lighting environment
-								CROS_impl*		T = (CROS_impl*)renderable->renderable_ROS();
-								T->update			(renderable);
+								CROS_impl*		_T = (CROS_impl*)renderable->renderable_ROS();
+								_T->update			(renderable);
 							}
 							set_Object						(renderable);
 							renderable->renderable_Render	();
@@ -761,14 +761,14 @@ static HRESULT create_shader				(
 
 	if (disasm)
 	{
-		ID3DXBuffer*	disasm	= 0;
-		D3DXDisassembleShader(LPDWORD(buffer), FALSE, 0, &disasm );
+		ID3DXBuffer*	_disasm	= 0;
+		D3DXDisassembleShader(LPDWORD(buffer), FALSE, 0, &_disasm );
 		string_path		dname;
-		strconcat		(sizeof(dname),dname,"disasm\\",file_name,('v'==pTarget[0])?".vs":".ps" );
+		strconcat		(sizeof(dname),dname,"_disasm\\",file_name,('v'==pTarget[0])?".vs":".ps" );
 		IWriter*		W = FS.w_open("$logs$",dname);
-		W->w			(disasm->GetBufferPointer(),disasm->GetBufferSize());
+		W->w			(_disasm->GetBufferPointer(),_disasm->GetBufferSize());
 		FS.w_close		(W);
-		_RELEASE		(disasm);
+		_RELEASE		(_disasm);
 	}
 
 	return				_result;

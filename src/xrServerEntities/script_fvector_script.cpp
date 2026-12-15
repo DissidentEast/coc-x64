@@ -15,8 +15,8 @@ using namespace luabind;
 void CScriptFvector::script_register(lua_State *L)
 {
 	module(L)
-	[
-		class_<Fvector>("vector")
+[
+class_<Fvector>("vector")
 			.def_readwrite("x",					&Fvector::x)
 			.def_readwrite("y",					&Fvector::y)
 			.def_readwrite("z",					&Fvector::z)
@@ -87,7 +87,10 @@ void CScriptFvector::script_register(lua_State *L)
 			.def("getP",						&Fvector::getP)
 
 			.def("reflect",						&Fvector::reflect,																										return_reference_to(_1))
-			.def("slide",						&Fvector::slide,																										return_reference_to(_1)),
+			.def("slide",						&Fvector::slide,																										return_reference_to(_1))
+];
+module(L)
+[
 //			.def("generate_orthonormal_basis",	&Fvector::generate_orthonormal_basis),
 
 		class_<Fvector2>("vector2")
@@ -95,14 +98,18 @@ void CScriptFvector::script_register(lua_State *L)
 			.def_readwrite("y",					&Fvector2::y)
 			.def(								constructor<>())
 			.def("set",							(Fvector2 & (Fvector2::*)(float,float))(&Fvector2::set),																return_reference_to(_1))
-			.def("set",							(Fvector2 & (Fvector2::*)(const Fvector2 &))(&Fvector2::set),																return_reference_to(_1)),
-
-		class_<Fbox>("Fbox")
+			.def("set",							(Fvector2 & (Fvector2::*)(const Fvector2 &))(&Fvector2::set),																return_reference_to(_1))
+];
+module(L)
+[
+class_<Fbox>("Fbox")
 			.def_readwrite("min",				&Fbox::min)
 			.def_readwrite("max",				&Fbox::max)
-			.def(								constructor<>()),
-
-		class_<Frect>("Frect")
+			.def(								constructor<>())
+];
+module(L)
+[
+class_<Frect>("Frect")
 			.def(								constructor<>())
 			.def("set",							(Frect & (Frect::*)(float,float,float,float))(&Frect::set),																return_reference_to(_1))
 			.def_readwrite("lt",				&Frect::lt)
@@ -111,6 +118,6 @@ void CScriptFvector::script_register(lua_State *L)
 			.def_readwrite("x2",				&Frect::x2)
 			.def_readwrite("y1",				&Frect::y1)
 			.def_readwrite("y2",				&Frect::y2)
+];
 
-	];
 }

@@ -821,119 +821,343 @@ void CLevel::script_register(lua_State *L)
 	class_<CEnvironment>("CEnvironment")
 		.def("current",							current_environment);
 
-	module(L,"level")
-	[
-		//Alundaio: Extend level namespace exports
+	//Alundaio: Extend level namespace exports
 #ifdef NAMESPACE_LEVEL_EXPORTS
-		def("send", &g_send), //allow the ability to send netpacket to level
-		def("get_target_obj", &g_get_target_obj), //intentionally named to what is in xray extensions
-		def("get_target_dist", &g_get_target_dist),
-		def("get_target_element", &g_get_target_element), //Can get bone cursor is targetting
-		def("spawn_item", &spawn_section),
-		def("get_active_cam", &get_active_cam),
-		def("set_active_cam", &set_active_cam),
-		def("get_start_time", &get_start_time),
+module(L,"level")
+[
+def("send", &g_send)
+];
+module(L,"level")
+[
+//allow the ability to send netpacket to level
+		def("get_target_obj", &g_get_target_obj)
+];
+module(L,"level")
+[
+//intentionally named to what is in xray extensions
+		def("get_target_dist", &g_get_target_dist)
+];
+module(L,"level")
+[
+def("get_target_element", &g_get_target_element)
+];
+module(L,"level")
+[
+//Can get bone cursor is targetting
+		def("spawn_item", &spawn_section)
+];
+module(L,"level")
+[
+def("get_active_cam", &get_active_cam)
+];
+module(L,"level")
+[
+def("set_active_cam", &set_active_cam)
+];
+module(L,"level")
+[
+def("get_start_time", &get_start_time)
+];
 #endif
-		//Alundaio: END
+module(L,"level")
+[
+//Alundaio: END
 		// obsolete\deprecated
-		def("object_by_id",						get_object_by_id),
+		def("object_by_id",						get_object_by_id)
+];
 #ifdef DEBUG
-		def("debug_object",						get_object_by_name),
-		def("debug_actor",						tpfGetActor),
-		def("check_object",						check_object),
+module(L,"level")
+[
+def("debug_object",						get_object_by_name)
+];
+module(L,"level")
+[
+def("debug_actor",						tpfGetActor)
+];
+module(L,"level")
+[
+def("check_object",						check_object)
+];
 #endif
-		
-		def("get_weather",						get_weather),
-		def("set_weather",						set_weather),
-		def("set_weather_fx",					set_weather_fx),
-		def("start_weather_fx_from_time",		start_weather_fx_from_time),
-		def("is_wfx_playing",					is_wfx_playing),
-		def("get_wfx_time",						get_wfx_time),
-		def("stop_weather_fx",					stop_weather_fx),
-
-		def("environment",						environment),
-		
-		def("set_time_factor",					set_time_factor),
-		def("get_time_factor",					get_time_factor),
-
-		def("set_game_difficulty",				set_game_difficulty),
-		def("get_game_difficulty",				get_game_difficulty),
-		
-		def("get_time_days",					get_time_days),
-		def("get_time_hours",					get_time_hours),
-		def("get_time_minutes",					get_time_minutes),
-		def("change_game_time",					change_game_time),
-
-		def("high_cover_in_direction",			high_cover_in_direction),
-		def("low_cover_in_direction",			low_cover_in_direction),
-		def("vertex_in_direction",				vertex_in_direction),
-		def("rain_factor",						rain_factor),
-		def("patrol_path_exists",				patrol_path_exists),
-		def("vertex_position",					vertex_position),
-		def("name",								get_name),
-		def("prefetch_sound",					prefetch_sound),
-
-		def("client_spawn_manager",				get_client_spawn_manager),
-
-		def("map_add_object_spot_ser",			map_add_object_spot_ser),
-		def("map_add_object_spot",				map_add_object_spot),
+module(L,"level")
+[
+def("get_weather",						get_weather)
+];
+module(L,"level")
+[
+def("set_weather",						set_weather)
+];
+module(L,"level")
+[
+def("set_weather_fx",					set_weather_fx)
+];
+module(L,"level")
+[
+def("start_weather_fx_from_time",		start_weather_fx_from_time)
+];
+module(L,"level")
+[
+def("is_wfx_playing",					is_wfx_playing)
+];
+module(L,"level")
+[
+def("get_wfx_time",						get_wfx_time)
+];
+module(L,"level")
+[
+def("stop_weather_fx",					stop_weather_fx)
+];
+module(L,"level")
+[
+def("environment",						environment)
+];
+module(L,"level")
+[
+def("set_time_factor",					set_time_factor)
+];
+module(L,"level")
+[
+def("get_time_factor",					get_time_factor)
+];
+module(L,"level")
+[
+def("set_game_difficulty",				set_game_difficulty)
+];
+module(L,"level")
+[
+def("get_game_difficulty",				get_game_difficulty)
+];
+module(L,"level")
+[
+def("get_time_days",					get_time_days)
+];
+module(L,"level")
+[
+def("get_time_hours",					get_time_hours)
+];
+module(L,"level")
+[
+def("get_time_minutes",					get_time_minutes)
+];
+module(L,"level")
+[
+def("change_game_time",					change_game_time)
+];
+module(L,"level")
+[
+def("high_cover_in_direction",			high_cover_in_direction)
+];
+module(L,"level")
+[
+def("low_cover_in_direction",			low_cover_in_direction)
+];
+module(L,"level")
+[
+def("vertex_in_direction",				vertex_in_direction)
+];
+module(L,"level")
+[
+def("rain_factor",						rain_factor)
+];
+module(L,"level")
+[
+def("patrol_path_exists",				patrol_path_exists)
+];
+module(L,"level")
+[
+def("vertex_position",					vertex_position)
+];
+module(L,"level")
+[
+def("name",								get_name)
+];
+module(L,"level")
+[
+def("prefetch_sound",					prefetch_sound)
+];
+module(L,"level")
+[
+def("client_spawn_manager",				get_client_spawn_manager)
+];
+module(L,"level")
+[
+def("map_add_object_spot_ser",			map_add_object_spot_ser)
+];
+module(L,"level")
+[
+def("map_add_object_spot",				map_add_object_spot)
+];
+module(L,"level")
+[
 //-		def("map_add_object_spot_complex",		map_add_object_spot_complex),
-		def("map_remove_object_spot",			map_remove_object_spot),
-		def("map_has_object_spot",				map_has_object_spot),
-		def("map_change_spot_hint",				map_change_spot_hint),
+		def("map_remove_object_spot",			map_remove_object_spot)
+];
+module(L,"level")
+[
+def("map_has_object_spot",				map_has_object_spot)
+];
+module(L,"level")
+[
+def("map_change_spot_hint",				map_change_spot_hint)
+];
+module(L,"level")
+[
+def("add_dialog_to_render",				add_dialog_to_render)
+];
+module(L,"level")
+[
+def("remove_dialog_to_render",			remove_dialog_to_render)
+];
+module(L,"level")
+[
+def("hide_indicators",					hide_indicators)
+];
+module(L,"level")
+[
+def("hide_indicators_safe",				hide_indicators_safe)
+];
+module(L,"level")
+[
+def("show_indicators",					show_indicators)
+];
+module(L,"level")
+[
+def("show_weapon",						show_weapon)
+];
+module(L,"level")
+[
+def("add_call",							((void (*) (const luabind::functor<bool> &,const luabind::functor<void> &)) &add_call))
+];
+module(L,"level")
+[
+def("add_call",							((void (*) (const luabind::object &,const luabind::functor<bool> &,const luabind::functor<void> &)) &add_call))
+];
+module(L,"level")
+[
+def("add_call",							((void (*) (const luabind::object &, LPCSTR, LPCSTR)) &add_call))
+];
+module(L,"level")
+[
+def("remove_call",						((void (*) (const luabind::functor<bool> &,const luabind::functor<void> &)) &remove_call))
+];
+module(L,"level")
+[
+def("remove_call",						((void (*) (const luabind::object &,const luabind::functor<bool> &,const luabind::functor<void> &)) &remove_call))
+];
+module(L,"level")
+[
+def("remove_call",						((void (*) (const luabind::object &, LPCSTR, LPCSTR)) &remove_call))
+];
+module(L,"level")
+[
+def("remove_calls_for_object",			remove_calls_for_object)
+];
+module(L,"level")
+[
+def("present",							is_level_present)
+];
+module(L,"level")
+[
+def("disable_input",					disable_input)
+];
+module(L,"level")
+[
+def("enable_input",						enable_input)
+];
+module(L,"level")
+[
+def("spawn_phantom",					spawn_phantom)
+];
+module(L,"level")
+[
+def("get_bounding_volume",				get_bounding_volume)
+];
+module(L,"level")
+[
+def("iterate_sounds",					&iterate_sounds1)
+];
+module(L,"level")
+[
+def("iterate_sounds",					&iterate_sounds2)
+];
+module(L,"level")
+[
+def("physics_world",					&physics_world_scripted)
+];
+module(L,"level")
+[
+def("get_snd_volume",					&get_snd_volume)
+];
+module(L,"level")
+[
+def("set_snd_volume",					&set_snd_volume)
+];
+module(L,"level")
+[
+def("add_cam_effector",					&add_cam_effector)
+];
+module(L,"level")
+[
+def("add_cam_effector2",				&add_cam_effector2)
+];
+module(L,"level")
+[
+def("remove_cam_effector",				&remove_cam_effector)
+];
+module(L,"level")
+[
+def("add_pp_effector",					&add_pp_effector)
+];
+module(L,"level")
+[
+def("set_pp_effector_factor",			&set_pp_effector_factor)
+];
+module(L,"level")
+[
+def("set_pp_effector_factor",			&set_pp_effector_factor2)
+];
+module(L,"level")
+[
+def("remove_pp_effector",				&remove_pp_effector)
+];
+module(L,"level")
+[
+def("add_complex_effector",				&add_complex_effector)
+];
+module(L,"level")
+[
+def("remove_complex_effector",			&remove_complex_effector)
+];
+module(L,"level")
+[
+def("vertex_id",						&vertex_id)
+];
+module(L,"level")
+[
+def("game_id",							&GameID)
+];
+module(L,"level")
+[
+def("ray_pick", &ray_pick)
+];
 
-		def("add_dialog_to_render",				add_dialog_to_render),
-		def("remove_dialog_to_render",			remove_dialog_to_render),
-		def("hide_indicators",					hide_indicators),
-		def("hide_indicators_safe",				hide_indicators_safe),
-
-		def("show_indicators",					show_indicators),
-		def("show_weapon",						show_weapon),
-		def("add_call",							((void (*) (const luabind::functor<bool> &,const luabind::functor<void> &)) &add_call)),
-		def("add_call",							((void (*) (const luabind::object &,const luabind::functor<bool> &,const luabind::functor<void> &)) &add_call)),
-		def("add_call",							((void (*) (const luabind::object &, LPCSTR, LPCSTR)) &add_call)),
-		def("remove_call",						((void (*) (const luabind::functor<bool> &,const luabind::functor<void> &)) &remove_call)),
-		def("remove_call",						((void (*) (const luabind::object &,const luabind::functor<bool> &,const luabind::functor<void> &)) &remove_call)),
-		def("remove_call",						((void (*) (const luabind::object &, LPCSTR, LPCSTR)) &remove_call)),
-		def("remove_calls_for_object",			remove_calls_for_object),
-		def("present",							is_level_present),
-		def("disable_input",					disable_input),
-		def("enable_input",						enable_input),
-		def("spawn_phantom",					spawn_phantom),
-
-		def("get_bounding_volume",				get_bounding_volume),
-
-		def("iterate_sounds",					&iterate_sounds1),
-		def("iterate_sounds",					&iterate_sounds2),
-		def("physics_world",					&physics_world_scripted),
-		def("get_snd_volume",					&get_snd_volume),
-		def("set_snd_volume",					&set_snd_volume),
-		def("add_cam_effector",					&add_cam_effector),
-		def("add_cam_effector2",				&add_cam_effector2),
-		def("remove_cam_effector",				&remove_cam_effector),
-		def("add_pp_effector",					&add_pp_effector),
-		def("set_pp_effector_factor",			&set_pp_effector_factor),
-		def("set_pp_effector_factor",			&set_pp_effector_factor2),
-		def("remove_pp_effector",				&remove_pp_effector),
-
-		def("add_complex_effector",				&add_complex_effector),
-		def("remove_complex_effector",			&remove_complex_effector),
-		
-		def("vertex_id",						&vertex_id),
-
-		def("game_id",							&GameID),
-    	def("ray_pick", &ray_pick)    
-	],
 	
 	module(L,"actor_stats")
-	[
-		def("add_points",						&add_actor_points),
-		def("add_points_str",					&add_actor_points_str),
-		def("get_points",						&get_actor_points)
-	];
+[
+def("add_points",						&add_actor_points)
+];
+module(L,"actor_stats")
+[
+def("add_points_str",					&add_actor_points_str)
+];
+module(L,"actor_stats")
+[
+def("get_points",						&get_actor_points)
+];
+
  	module(L)
-	[
-	   class_<CRayPick>("ray_pick")
+[
+class_<CRayPick>("ray_pick")
 	   .def(								constructor<>())
 	   .def(								constructor<Fvector&, Fvector&, float, collide::rq_target, CScriptGameObject*>())
 	   .def("set_position",				&CRayPick::set_position)
@@ -945,15 +1169,21 @@ void CLevel::script_register(lua_State *L)
 	   .def("get_result",					&CRayPick::get_result)
 	   .def("get_object",					&CRayPick::get_object)
 	   .def("get_distance",				&CRayPick::get_distance)
-	   .def("get_element",					&CRayPick::get_element),	
-    class_<script_rq_result>("rq_result")
+	   .def("get_element",					&CRayPick::get_element)
+];
+module(L)
+[
+class_<script_rq_result>("rq_result")
       .def_readonly("object",			&script_rq_result::O)
       .def_readonly("range",			&script_rq_result::range)
       .def_readonly("element",		&script_rq_result::element)
-      .def(								constructor<>()), 	
-    class_<enum_exporter<collide::rq_target> >("rq_target")
+      .def(								constructor<>())
+];
+module(L)
+[
+class_<enum_exporter<collide::rq_target> >("rq_target")
       .enum_("targets")
-    [
+    [{
       value("rqtNone",						int(collide::rqtNone)),
       value("rqtObject",						int(collide::rqtObject)),
       value("rqtStatic",						int(collide::rqtStatic)),
@@ -961,44 +1191,73 @@ void CLevel::script_register(lua_State *L)
       value("rqtObstacle",					int(collide::rqtObstacle)),
       value("rqtBoth",						int(collide::rqtBoth)),
       value("rqtDyn",							int(collide::rqtDyn))
-    ]
-	];  
+    }]
+];
+  
 
 	module(L)
-	[
-		def("command_line",						&command_line),
-		def("IsGameTypeSingle",					&IsGameTypeSingle),
-		def("IsDynamicMusic",					&IsDynamicMusic),
-		def("render_get_dx_level",				&render_get_dx_level),
-		def("IsImportantSave",					&IsImportantSave)
-	];
+[
+def("command_line",						&command_line)
+];
+module(L)
+[
+def("IsGameTypeSingle",					&IsGameTypeSingle)
+];
+module(L)
+[
+def("IsDynamicMusic",					&IsDynamicMusic)
+];
+module(L)
+[
+def("render_get_dx_level",				&render_get_dx_level)
+];
+module(L)
+[
+def("IsImportantSave",					&IsImportantSave)
+];
+
 
 	module(L,"relation_registry")
-	[
-		def("community_goodwill",				&g_community_goodwill),
-		def("set_community_goodwill",			&g_set_community_goodwill),
-		def("change_community_goodwill",		&g_change_community_goodwill),
-		
-		def("community_relation",				&g_get_community_relation),
-		def("set_community_relation",			&g_set_community_relation),
-		def("get_general_goodwill_between",		&g_get_general_goodwill_between)
-	];
+[
+def("community_goodwill",				&g_community_goodwill)
+];
+module(L,"relation_registry")
+[
+def("set_community_goodwill",			&g_set_community_goodwill)
+];
+module(L,"relation_registry")
+[
+def("change_community_goodwill",		&g_change_community_goodwill)
+];
+module(L,"relation_registry")
+[
+def("community_relation",				&g_get_community_relation)
+];
+module(L,"relation_registry")
+[
+def("set_community_relation",			&g_set_community_relation)
+];
+module(L,"relation_registry")
+[
+def("get_general_goodwill_between",		&g_get_general_goodwill_between)
+];
+
 	module(L,"game")
-	[
-	class_< xrTime >("CTime")
+[
+class_< xrTime >("CTime")
 		.enum_("date_format")
-		[
+		[{
 			value("DateToDay",		int(InventoryUtilities::edpDateToDay)),
 			value("DateToMonth",	int(InventoryUtilities::edpDateToMonth)),
 			value("DateToYear",		int(InventoryUtilities::edpDateToYear))
-		]
+		}]
 		.enum_("time_format")
-		[
+		[{
 			value("TimeToHours",	int(InventoryUtilities::etpTimeToHours)),
 			value("TimeToMinutes",	int(InventoryUtilities::etpTimeToMinutes)),
 			value("TimeToSeconds",	int(InventoryUtilities::etpTimeToSeconds)),
 			value("TimeToMilisecs",	int(InventoryUtilities::etpTimeToMilisecs))
-		]
+		}]
 		.def(						constructor<>()				)
 		.def(						constructor<const xrTime&>())
 		.def(const_self <			xrTime()					)
@@ -1018,17 +1277,35 @@ void CLevel::script_register(lua_State *L)
 		.def("set"					,&xrTime::set)
 		.def("get"					,&xrTime::get, out_value(_2) + out_value(_3) + out_value(_4) + out_value(_5) + out_value(_6) + out_value(_7) + out_value(_8))
 		.def("dateToString"			,&xrTime::dateToString)
-		.def("timeToString"			,&xrTime::timeToString),
-		// declarations
-		def("time",					get_time),
-		def("get_game_time",		get_time_struct),
+		.def("timeToString"			,&xrTime::timeToString)
+];
+module(L,"game")
+[
+// declarations
+		def("time",					get_time)
+];
+module(L,"game")
+[
+def("get_game_time",		get_time_struct)
+];
+module(L,"game")
+[
 //		def("get_surge_time",	Game::get_surge_time),
 //		def("get_object_by_name",Game::get_object_by_name),
 	
-	def("start_tutorial",		&start_tutorial),
-	def("stop_tutorial",		&stop_tutorial),
-	def("has_active_tutorial",	&has_active_tutotial),
-	def("translate_string",		&translate_string)
+	def("start_tutorial",		&start_tutorial)
+];
+module(L,"game")
+[
+def("stop_tutorial",		&stop_tutorial)
+];
+module(L,"game")
+[
+def("has_active_tutorial",	&has_active_tutotial)
+];
+module(L,"game")
+[
+def("translate_string",		&translate_string)
+];
 
-	];
 }

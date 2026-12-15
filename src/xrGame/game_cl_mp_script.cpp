@@ -85,13 +85,16 @@ LPCSTR game_cl_mp_script::GetRoundTime()
 void game_cl_mp::script_register(lua_State *L)
 {
 	module(L)
-	[
-		class_<game_cl_GameState,game_GameState>("game_cl_GameState")
+[
+class_<game_cl_GameState,game_GameState>("game_cl_GameState")
 			.def_readwrite("local_svdpnid",		&game_cl_GameState::local_svdpnid)
-			.def_readwrite("local_player",		&game_cl_GameState::local_player),
+			.def_readwrite("local_player",		&game_cl_GameState::local_player)
+];
+module(L)
+[
+class_<game_cl_mp,game_cl_GameState>("game_cl_mp")
+];
 
-		class_<game_cl_mp,game_cl_GameState>("game_cl_mp")
-	];
 }
 
 void game_cl_mp_script::script_register(lua_State *L)

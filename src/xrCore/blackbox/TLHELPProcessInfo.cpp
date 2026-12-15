@@ -286,15 +286,13 @@ DWORD __stdcall TLHELPGetModuleFileNameEx ( DWORD     dwPID        ,
                 DWORD dwLen = _tcslen ( stME32.szExePath ) ;
                 if ( dwLen > nSize )
                 {
-                    _tcsncpy ( szFilename       ,
-                               stME32.szExePath ,
-                               nSize - 1         ) ;
+                    _tcsncpy_s ( szFilename, nSize, stME32.szExePath, _TRUNCATE ) ;
                     szFilename[ nSize ] = _T ( '\0' ) ;
                     dwRet = nSize ;
                 }
                 else
                 {
-                    _tcscpy ( szFilename , stME32.szExePath ) ;
+                    _tcscpy_s ( szFilename , nSize , stME32.szExePath ) ;
                     dwRet = dwLen ;
                 }
                 break ;

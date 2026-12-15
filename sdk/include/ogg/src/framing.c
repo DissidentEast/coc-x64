@@ -666,13 +666,12 @@ long ogg_sync_pageseek(ogg_sync_state *oy,ogg_page *og){
   
   /* yes, have a whole page all ready to go */
   {
-    unsigned char *page=oy->data+oy->returned;
-    long bytes;
+    unsigned char *_page=oy->data+oy->returned;
 
     if(og){
-      og->header=page;
+      og->header=_page;
       og->header_len=oy->headerbytes;
-      og->body=page+oy->headerbytes;
+      og->body=_page+oy->headerbytes;
       og->body_len=oy->bodybytes;
     }
 

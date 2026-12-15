@@ -2,7 +2,7 @@
 #define xrstringH
 #pragma once
 
-#pragma pack(push,4)
+#pragma pack(push,8)
 //////////////////////////////////////////////////////////////////////////
 typedef const char* str_c;
 

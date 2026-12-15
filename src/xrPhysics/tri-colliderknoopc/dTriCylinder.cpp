@@ -16,19 +16,19 @@ bool dcTriListCollider::circleLineIntersection(const dReal* cn,const dReal* cp,d
 
 	dVector3 LC={lp[0]-cp[0],lp[1]-cp[1],lp[2]-cp[2]};
 
-	dReal A,B,C,B_A,B_A_2,D;
+	dReal A,quad_b,C,B_A,B_A_2,D;
 	dReal t1,t2;
 	A=dDOT(lv,lv);
-	B=dDOT(LC,lv);
+	quad_b=dDOT(LC,lv);
 	C=dDOT(LC,LC)-r*r;
-	B_A=B/A;
+	B_A=quad_b/A;
 	B_A_2=B_A*B_A;
 	D=B_A_2-C;
 	if(D<0.f){
 		
-		point[0]=lp[0]-lv[0]*B;
-		point[1]=lp[1]-lv[1]*B;
-		point[2]=lp[2]-lv[2]*B;
+		point[0]=lp[0]-lv[0]*quad_b;
+		point[1]=lp[1]-lv[1]*quad_b;
+		point[2]=lp[2]-lv[2]*quad_b;
 		return false;
 		
 	}

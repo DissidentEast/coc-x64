@@ -21,24 +21,60 @@ using namespace luabind;
 void CArtefact::script_register(lua_State *L)
 {
 	module(L)
-	[
-		class_<CArtefact			,CGameObject>("CArtefact")
+[
+class_<CArtefact			,CGameObject>("CArtefact")
 		.def(						constructor<>() )
 		.def("FollowByPath",		&CArtefact::FollowByPath)
 		.def("SwitchVisibility",	&CArtefact::SwitchVisibility)
-		.def("GetAfRank",			&CArtefact::GetAfRank),
+		.def("GetAfRank",			&CArtefact::GetAfRank)
+];
+module(L)
+[
+class_<CMercuryBall			,CArtefact>("CMercuryBall").def		(constructor<>())
+];
+module(L)
+[
+class_<CBlackDrops			,CArtefact>("CBlackDrops").def		(constructor<>())
+];
+module(L)
+[
+class_<CBlackGraviArtefact	,CArtefact>("CBlackGraviArtefact").def(constructor<>())
+];
+module(L)
+[
+class_<CBastArtefact		,CArtefact>("CBastArtefact").def		(constructor<>())
+];
+module(L)
+[
+class_<CDummyArtefact		,CArtefact>("CDummyArtefact").def		(constructor<>())
+];
+module(L)
+[
+class_<CZudaArtefact		,CArtefact>("CZudaArtefact").def		(constructor<>())
+];
+module(L)
+[
+class_<CThornArtefact		,CArtefact>("CThornArtefact").def		(constructor<>())
+];
+module(L)
+[
+class_<CFadedBall			,CArtefact>("CFadedBall").def			(constructor<>())
+];
+module(L)
+[
+class_<CElectricBall		,CArtefact>("CElectricBall").def		(constructor<>())
+];
+module(L)
+[
+class_<CRustyHairArtefact	,CArtefact>("CRustyHairArtefact").def	(constructor<>())
+];
+module(L)
+[
+class_<CGalantineArtefact	,CArtefact>("CGalantineArtefact").def	(constructor<>())
+];
+module(L)
+[
+class_<CGraviArtefact		,CArtefact>("CGraviArtefact").def		(constructor<>())
+];
 
-		class_<CMercuryBall			,CArtefact>("CMercuryBall").def		(constructor<>()),
-		class_<CBlackDrops			,CArtefact>("CBlackDrops").def		(constructor<>()),
-		class_<CBlackGraviArtefact	,CArtefact>("CBlackGraviArtefact").def(constructor<>()),
-		class_<CBastArtefact		,CArtefact>("CBastArtefact").def		(constructor<>()),
-		class_<CDummyArtefact		,CArtefact>("CDummyArtefact").def		(constructor<>()),
-		class_<CZudaArtefact		,CArtefact>("CZudaArtefact").def		(constructor<>()),
-		class_<CThornArtefact		,CArtefact>("CThornArtefact").def		(constructor<>()),
-		class_<CFadedBall			,CArtefact>("CFadedBall").def			(constructor<>()),
-		class_<CElectricBall		,CArtefact>("CElectricBall").def		(constructor<>()),
-		class_<CRustyHairArtefact	,CArtefact>("CRustyHairArtefact").def	(constructor<>()),
-		class_<CGalantineArtefact	,CArtefact>("CGalantineArtefact").def	(constructor<>()),
-		class_<CGraviArtefact		,CArtefact>("CGraviArtefact").def		(constructor<>())
-	];
 }

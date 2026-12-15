@@ -189,7 +189,7 @@ _dopr(
     size_t currlen;
 
     state = DP_S_DEFAULT;
-    flags = currlen = cflags = min = 0;
+    flags = 0; currlen = 0; cflags = 0; min = 0;
     max = -1;
     ch = *format++;
 
@@ -372,7 +372,7 @@ _dopr(
 		    if (buffer)
 			max = INT_MAX;
 		    else
-			max = *maxlen;
+			max = (int)*maxlen;
 		}
                 fmtstr(sbuffer, buffer, &currlen, maxlen, strvalue,
                        flags, min, max);
@@ -386,7 +386,7 @@ _dopr(
                 if (cflags == DP_C_SHORT) {
                     short int *num;
                     num = va_arg(args, short int *);
-                    *num = currlen;
+                    *num = (short)currlen;
                 } else if (cflags == DP_C_LONG) { /* XXX */
                     long int *num;
                     num = va_arg(args, long int *);
@@ -398,7 +398,7 @@ _dopr(
                 } else {
                     int    *num;
                     num = va_arg(args, int *);
-                    *num = currlen;
+                    *num = (int)currlen;
                 }
                 break;
             case '%':

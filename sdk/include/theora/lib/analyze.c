@@ -1534,9 +1534,9 @@ static void oc_skip_cost(oc_enc_ctx *_enc,oc_enc_pipeline_state *_pipe,
       }
     }
     else{
-      ogg_int64_t mask;
-      mask=_enc->state.borders[borderi].mask;
-      for(pi=0;pi<64;pi++,mask>>=1)if(mask&1){
+      ogg_int64_t _mask;
+      _mask=_enc->state.borders[borderi].mask;
+      for(pi=0;pi<64;pi++,_mask>>=1)if(_mask&1){
         uncoded_ssd+=buffer[pi]*buffer[pi];
         uncoded_dc+=buffer[pi];
       }

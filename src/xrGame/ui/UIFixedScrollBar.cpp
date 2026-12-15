@@ -170,10 +170,10 @@ bool CUIFixedScrollBar::OnMouseAction(float x, float y, EUIMessages mouse_action
 			{
 				bool im_capturer = (GetMouseCapturer() == m_ScrollBox);
 				bool cursor_over = false;
-				Fvector2 cursor_pos = GetUICursor().GetCursorPosition();
+				Fvector2 _cursor_pos = GetUICursor().GetCursorPosition();
 				Frect box_rect;
 				m_ScrollBox->GetAbsoluteRect(box_rect);
-				if(box_rect.in(cursor_pos))
+				if(box_rect.in(_cursor_pos))
 					cursor_over = true;
 
 				//bool over_x = ( x >= -512.0f && x < (m_ScrollBox->GetWidth()  + 512.0f) );
@@ -213,12 +213,12 @@ bool CUIFixedScrollBar::OnMouseDown(int mouse_btn)
 }
 bool CUIFixedScrollBar::OnMouseDownEx()
 {
-	Fvector2 cursor_pos = GetUICursor().GetCursorPosition();
+	Fvector2 _cursor_pos = GetUICursor().GetCursorPosition();
 	Frect box_rect, dec_rect, inc_rect;
 	m_ScrollBox->GetAbsoluteRect(box_rect);
 	m_DecButton->GetAbsoluteRect(dec_rect);
 	m_IncButton->GetAbsoluteRect(inc_rect);
-	if(dec_rect.in(cursor_pos) && (m_mouse_state != 2))
+	if(dec_rect.in(_cursor_pos) && (m_mouse_state != 2))
 	{
 		TryScrollDec();
 		m_mouse_state = 1;

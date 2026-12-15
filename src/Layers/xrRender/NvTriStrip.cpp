@@ -105,9 +105,9 @@ void GenerateStrips(const u16* in_indices, const s32 in_numIndices, xr_vector<Pr
 
 		//count the total number of indices
 		unsigned int numIndices = 0;
-		for(int i = 0; i < tempStrips.size(); i++)
+		for(int _i = 0; _i < tempStrips.size(); _i++)
 		{
-			numIndices += tempStrips[i]->m_faces.size() * 3;
+			numIndices += tempStrips[_i]->m_faces.size() * 3;
 		}
 
 		//add in the list
@@ -119,22 +119,22 @@ void GenerateStrips(const u16* in_indices, const s32 in_numIndices, xr_vector<Pr
 
 		//do strips
 		unsigned int indexCtr = 0;
-		for(u32 i = 0; i < tempStrips.size(); i++)
+		for(u32 _i = 0; _i < tempStrips.size(); _i++)
 		{
-			for(int j = 0; j < tempStrips[i]->m_faces.size(); j++)
+			for(int j = 0; j < tempStrips[_i]->m_faces.size(); j++)
 			{
-				primGroups[0].indices[indexCtr++] = u16(tempStrips[i]->m_faces[j]->m_v0);
-				primGroups[0].indices[indexCtr++] = u16(tempStrips[i]->m_faces[j]->m_v1);
-				primGroups[0].indices[indexCtr++] = u16(tempStrips[i]->m_faces[j]->m_v2);
+				primGroups[0].indices[indexCtr++] = u16(tempStrips[_i]->m_faces[j]->m_v0);
+				primGroups[0].indices[indexCtr++] = u16(tempStrips[_i]->m_faces[j]->m_v1);
+				primGroups[0].indices[indexCtr++] = u16(tempStrips[_i]->m_faces[j]->m_v2);
 			}
 		}
 
 		//do lists
-		for(u32 i = 0; i < tempFaces.size(); i++)
+		for(u32 _i = 0; _i < tempFaces.size(); _i++)
 		{
-			primGroups[0].indices[indexCtr++] = u16(tempFaces[i]->m_v0);
-			primGroups[0].indices[indexCtr++] = u16(tempFaces[i]->m_v1);
-			primGroups[0].indices[indexCtr++] = u16(tempFaces[i]->m_v2);
+			primGroups[0].indices[indexCtr++] = u16(tempFaces[_i]->m_v0);
+			primGroups[0].indices[indexCtr++] = u16(tempFaces[_i]->m_v1);
+			primGroups[0].indices[indexCtr++] = u16(tempFaces[_i]->m_v2);
 		}
 	}
 	else
@@ -159,10 +159,10 @@ void GenerateStrips(const u16* in_indices, const s32 in_numIndices, xr_vector<Pr
 			if(numSeparateStrips != 1)
 			{
 				//if we've got multiple strips, we need to figure out the correct length
-				int i;
-				for(i = startingLoc; i < stripIndices.size(); i++)
+				int _i;
+				for(_i = startingLoc; _i < stripIndices.size(); _i++)
 				{
-					if(stripIndices[i] == -1)
+					if(stripIndices[_i] == -1)
 						break;
 				}
 				
@@ -176,8 +176,8 @@ void GenerateStrips(const u16* in_indices, const s32 in_numIndices, xr_vector<Pr
 			primGroups[stripCtr].numIndices = stripLength;
 			
 			int indexCtr = 0;
-			for(int i = startingLoc; i < stripLength + startingLoc; i++)
-				primGroups[stripCtr].indices[indexCtr++] = u16(stripIndices[i]);
+			for(int _i = startingLoc; _i < stripLength + startingLoc; _i++)
+				primGroups[stripCtr].indices[indexCtr++] = u16(stripIndices[_i]);
 			
 			startingLoc += stripLength + 1; //we add 1 to account for the -1 separating strips
 		}
@@ -190,11 +190,11 @@ void GenerateStrips(const u16* in_indices, const s32 in_numIndices, xr_vector<Pr
 			primGroups[faceGroupLoc].indices    = xr_alloc<u16>	(tempFaces.size() * 3);
 			primGroups[faceGroupLoc].numIndices = tempFaces.size() * 3;
 			int indexCtr = 0;
-			for(int i = 0; i < tempFaces.size(); i++)
+			for(int _i = 0; _i < tempFaces.size(); _i++)
 			{
-				primGroups[faceGroupLoc].indices[indexCtr++] = u16(tempFaces[i]->m_v0);
-				primGroups[faceGroupLoc].indices[indexCtr++] = u16(tempFaces[i]->m_v1);
-				primGroups[faceGroupLoc].indices[indexCtr++] = u16(tempFaces[i]->m_v2);
+				primGroups[faceGroupLoc].indices[indexCtr++] = u16(tempFaces[_i]->m_v0);
+				primGroups[faceGroupLoc].indices[indexCtr++] = u16(tempFaces[_i]->m_v1);
+				primGroups[faceGroupLoc].indices[indexCtr++] = u16(tempFaces[_i]->m_v2);
 			}
 		}
 	}
@@ -202,19 +202,19 @@ void GenerateStrips(const u16* in_indices, const s32 in_numIndices, xr_vector<Pr
 	//clean up everything
 
 	//_delete strips
-	for(u32 i = 0; i < tempStrips.size(); i++)
+	for(u32 _i = 0; _i < tempStrips.size(); _i++)
 	{
-		for(int j = 0; j < tempStrips[i]->m_faces.size(); j++)
+		for(int j = 0; j < tempStrips[_i]->m_faces.size(); j++)
 		{
-			xr_delete(tempStrips[i]->m_faces[j]);
+			xr_delete(tempStrips[_i]->m_faces[j]);
 		}
-		xr_delete(tempStrips[i]);
+		xr_delete(tempStrips[_i]);
 	}
 
 	//_delete faces
-	for(u32 i = 0; i < tempFaces.size(); i++)
+	for(u32 _i = 0; _i < tempFaces.size(); _i++)
 	{
-		xr_delete(tempFaces[i]);
+		xr_delete(tempFaces[_i]);
 	}
 }
 

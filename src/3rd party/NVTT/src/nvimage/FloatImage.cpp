@@ -29,7 +29,7 @@ namespace
 
 	static float frac(float f)
 	{
-		return f - floor(f);
+		return f - floorf(f);
 	}
 
 	static int mirror(int x, int w)
@@ -237,7 +237,7 @@ void FloatImage::exponentiate(uint base_component, uint num, float power)
 		float * ptr = this->channel(base_component + c);
 		
 		for(uint i = 0; i < size; i++) {
-			ptr[i] = pow(ptr[i], power);
+			ptr[i] = (float)pow(ptr[i], power);
 		}
 	}
 }

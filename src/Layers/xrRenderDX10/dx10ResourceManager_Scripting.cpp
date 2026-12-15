@@ -235,14 +235,14 @@ void	CResourceManager::LS_Load			()
 	function		(LSVM, "log",	LuaLog);
 
 	module			(LSVM)
-	[
-		class_<adopt_dx10options>("_dx10options")
+[
+class_<adopt_dx10options>("_dx10options")
 		.def("dx10_msaa_alphatest_atoc",	&adopt_dx10options::_dx10_msaa_alphatest_atoc		)
 		//.def("",					&adopt_dx10options::_dx10Options		),	// returns options-object
-		,
-
-
-		class_<adopt_dx10sampler>("_dx10sampler")
+];
+module			(LSVM)
+[
+class_<adopt_dx10sampler>("_dx10sampler")
 		//.def("texture",						&adopt_sampler::_texture		,return_reference_to(_1))
 		//.def("project",						&adopt_sampler::_projective		,return_reference_to(_1))
 		//.def("clamp",						&adopt_sampler::_clamp			,return_reference_to(_1))
@@ -263,9 +263,10 @@ void	CResourceManager::LS_Load			()
 		//.def("fmag_none",					&adopt_sampler::_fmag_none		,return_reference_to(_1))
 		//.def("fmag_point",					&adopt_sampler::_fmag_point		,return_reference_to(_1))
 		//.def("fmag_linear",					&adopt_sampler::_fmag_linear	,return_reference_to(_1))
-		,
-
-		class_<adopt_compiler>("_compiler")
+];
+module			(LSVM)
+[
+class_<adopt_compiler>("_compiler")
 			.def(								constructor<const adopt_compiler&>())
 			.def("begin",						&adopt_compiler::_pass			,return_reference_to(_1))
 			.def("begin",						&adopt_compiler::_passgs		,return_reference_to(_1))
@@ -287,12 +288,16 @@ void	CResourceManager::LS_Load			()
 			.def("dx10zfunc",					&adopt_compiler::_dx10ZFunc		,return_reference_to(_1))			
 
 			.def("dx10sampler",					&adopt_compiler::_dx10sampler		)	// returns sampler-object
-			.def("dx10Options",					&adopt_compiler::_dx10Options		),	// returns options-object			
+			.def("dx10Options",					&adopt_compiler::_dx10Options		)
+];
+module			(LSVM)
+[
+// returns options-object			
 
 
 		class_<adopt_blend>("blend")
 			.enum_("blend")
-			[
+			[{
 				value("zero",					int(D3DBLEND_ZERO)),
 				value("one",					int(D3DBLEND_ONE)),
 				value("srccolor",				int(D3DBLEND_SRCCOLOR)),
@@ -304,11 +309,13 @@ void	CResourceManager::LS_Load			()
 				value("destcolor",				int(D3DBLEND_DESTCOLOR)),
 				value("invdestcolor",			int(D3DBLEND_INVDESTCOLOR)),
 				value("srcalphasat",			int(D3DBLEND_SRCALPHASAT))
-			],
-
-		class_<adopt_cmp_func>("cmp_func")
+			}]
+];
+module			(LSVM)
+[
+class_<adopt_cmp_func>("cmp_func")
 			.enum_("cmp_func")
-			[
+			[{
 				value("never",					int(D3DCMP_NEVER)),
 				value("less",					int(D3DCMP_LESS)),
 				value("equal",					int(D3DCMP_EQUAL)),
@@ -317,11 +324,13 @@ void	CResourceManager::LS_Load			()
 				value("notequal",				int(D3DCMP_NOTEQUAL)),
 				value("greaterequal",			int(D3DCMP_GREATEREQUAL)),
 				value("always",					int(D3DCMP_ALWAYS))
-			],
-
-		class_<adopt_stencil_op>("stencil_op")
+			}]
+];
+module			(LSVM)
+[
+class_<adopt_stencil_op>("stencil_op")
 			.enum_("stencil_op")
-			[
+			[{
 				value("keep",					int(D3DSTENCILOP_KEEP)),
 				value("zero",					int(D3DSTENCILOP_ZERO)),
 				value("replace",				int(D3DSTENCILOP_REPLACE)),
@@ -330,8 +339,9 @@ void	CResourceManager::LS_Load			()
 				value("invert",					int(D3DSTENCILOP_INVERT)),
 				value("incr",					int(D3DSTENCILOP_INCR)),
 				value("decr",					int(D3DSTENCILOP_DECR))
-			]
-	];
+			}]
+];
+
 
 	// load shaders
 	xr_vector<char*>*	folder			= FS.file_list_open	("$game_shaders$",::Render->getShaderPath(),FS_ListFiles|FS_RootOnly);

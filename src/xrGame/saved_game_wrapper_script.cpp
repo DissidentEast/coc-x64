@@ -23,14 +23,17 @@ xrTime CSavedGameWrapper__game_time		(const CSavedGameWrapper *_self)
 void CSavedGameWrapper::script_register	(lua_State *L)
 {
 	module(L)
-	[
-		class_<CSavedGameWrapper>("CSavedGameWrapper")
+[
+class_<CSavedGameWrapper>("CSavedGameWrapper")
 			.def(constructor<LPCSTR>())
 			.def("game_time",		&CSavedGameWrapper__game_time)
 			.def("level_id",		&CSavedGameWrapper::level_id)
 			.def("level_name",		&CSavedGameWrapper::level_name)
-			.def("actor_health",	&CSavedGameWrapper::actor_health),
+			.def("actor_health",	&CSavedGameWrapper::actor_health)
+];
+module(L)
+[
+def("valid_saved_game",		(bool (*)(LPCSTR))(&valid_saved_game))
+];
 
-		def("valid_saved_game",		(bool (*)(LPCSTR))(&valid_saved_game))
-	];
 }

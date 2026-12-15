@@ -258,10 +258,10 @@ void CUIActorMenu::HighlightForEachInSlot(luabind::functor<bool> functor, u8 typ
 void CUIActorMenu::script_register(lua_State *L)
 {
 	module(L)
-	[
-		class_< enum_exporter<EDDListType> >("EDDListType")
+[
+class_< enum_exporter<EDDListType> >("EDDListType")
 			.enum_("EDDListType")
-			[
+			[{
 				value("iActorBag", int(EDDListType::iActorBag)),
 				value("iActorBelt", int(EDDListType::iActorBelt)),
 				value("iActorSlot", int(EDDListType::iActorSlot)),
@@ -272,9 +272,11 @@ void CUIActorMenu::script_register(lua_State *L)
 				value("iPartnerTradeBag", int(EDDListType::iPartnerTradeBag)),
 				value("iQuickSlot", int(EDDListType::iQuickSlot)),
 				value("iTrashSlot", int(EDDListType::iTrashSlot))
-			],
-
-			class_< CUIActorMenu, CUIDialogWnd, CUIWndCallback>("CUIActorMenu")
+			}]
+];
+module(L)
+[
+class_< CUIActorMenu, CUIDialogWnd, CUIWndCallback>("CUIActorMenu")
 				.def(constructor<>())
 				.def("get_drag_item", &CUIActorMenu::GetCurrentItemAsGameObject)
 				.def("highlight_section_in_slot", &CUIActorMenu::HighlightSectionInSlot)
@@ -284,9 +286,11 @@ void CUIActorMenu::script_register(lua_State *L)
 				.def("ShowDialog", &CUIActorMenu::ShowDialog)
 				.def("HideDialog", &CUIActorMenu::HideDialog)
 				.def("ToSlot", &CUIActorMenu::ToSlotScript)
-				.def("ToBelt", &CUIActorMenu::ToBeltScript),
-				
-			class_< CUIPdaWnd, CUIDialogWnd>("CUIPdaWnd")
+				.def("ToBelt", &CUIActorMenu::ToBeltScript)
+];
+module(L)
+[
+class_< CUIPdaWnd, CUIDialogWnd>("CUIPdaWnd")
 				.def(constructor<>())
 				.def("IsShown", &CUIPdaWnd::IsShown)
 				.def("ShowDialog", &CUIPdaWnd::ShowDialog)
@@ -295,12 +299,20 @@ void CUIActorMenu::script_register(lua_State *L)
 				.def("SetActiveDialog", &CUIPdaWnd::SetActiveDialog)
 				.def("GetActiveDialog", &CUIPdaWnd::GetActiveDialog)
 				.def("GetActiveSection", &CUIPdaWnd::GetActiveSection)
-	];
+];
+
 
 	module(L, "ActorMenu")
-	[
-		def("get_pda_menu", &GetPDAMenu),
-		def("get_actor_menu", &GetActorMenu),
-		def("get_menu_mode", &GrabMenuMode)
-	];
+[
+def("get_pda_menu", &GetPDAMenu)
+];
+module(L, "ActorMenu")
+[
+def("get_actor_menu", &GetActorMenu)
+];
+module(L, "ActorMenu")
+[
+def("get_menu_mode", &GrabMenuMode)
+];
+
 }

@@ -95,12 +95,12 @@ void R_dsgraph_structure::r_dsgraph_insert_dynamic	(dxRender_Visual *pVisual, Fv
 #if RENDER!=R_R1
 			if (sh->flags.bEmissive) 
 			{
-				mapSorted_Node* N		= mapHUDEmissive.insertInAnyWay	(distSQ);
-				N->val.ssa				= SSA;
-				N->val.pObject			= RI.val_pObject;
-				N->val.pVisual			= pVisual;
-				N->val.Matrix			= *RI.val_pTransform;
-				N->val.se				= &*pVisual->shader->E[4];		// 4=L_special
+				mapSorted_Node* _N		= mapHUDEmissive.insertInAnyWay	(distSQ);
+				_N->val.ssa				= SSA;
+				_N->val.pObject			= RI.val_pObject;
+				_N->val.pVisual			= pVisual;
+				_N->val.Matrix			= *RI.val_pTransform;
+				_N->val.se				= &*pVisual->shader->E[4];		// 4=L_special
 			}
 #endif	//	RENDER!=R_R1
 			return;
@@ -404,10 +404,10 @@ void CRender::add_leafs_Dynamic	(dxRender_Visual *pVisual)
 			// Add all children, doesn't perform any tests
 			PS::CParticleGroup* pG	= (PS::CParticleGroup*)pVisual;
 			for (PS::CParticleGroup::SItemVecIt i_it=pG->items.begin(); i_it!=pG->items.end(); ++i_it)	{
-				PS::CParticleGroup::SItem&			I		= *i_it;
-				if (I._effect)		add_leafs_Dynamic		(I._effect);
-				for (xr_vector<dxRender_Visual*>::iterator pit = I._children_related.begin();	pit!=I._children_related.end(); ++pit)	add_leafs_Dynamic(*pit);
-				for (xr_vector<dxRender_Visual*>::iterator pit = I._children_free.begin();		pit!=I._children_free.end();	++pit)	add_leafs_Dynamic(*pit);
+				PS::CParticleGroup::SItem&			_I		= *i_it;
+				if (_I._effect)		add_leafs_Dynamic		(_I._effect);
+				for (xr_vector<dxRender_Visual*>::iterator pit = _I._children_related.begin();	pit!=_I._children_related.end(); ++pit)	add_leafs_Dynamic(*pit);
+				for (xr_vector<dxRender_Visual*>::iterator pit = _I._children_free.begin();		pit!=_I._children_free.end();	++pit)	add_leafs_Dynamic(*pit);
 			}
 		}
 		return;
@@ -470,10 +470,10 @@ void CRender::add_leafs_Static(dxRender_Visual *pVisual)
 			// Add all children, doesn't perform any tests
 			PS::CParticleGroup* pG = (PS::CParticleGroup*)pVisual;
 			for (PS::CParticleGroup::SItemVecIt i_it = pG->items.begin(); i_it != pG->items.end(); ++i_it){
-				PS::CParticleGroup::SItem&			I		= *i_it;
-				if (I._effect)		add_leafs_Dynamic		(I._effect);
-				for (xr_vector<dxRender_Visual*>::iterator pit = I._children_related.begin(); pit != I._children_related.end(); ++pit)	add_leafs_Dynamic(*pit);
-				for (xr_vector<dxRender_Visual*>::iterator pit = I._children_free.begin(); pit != I._children_free.end(); ++pit)	add_leafs_Dynamic(*pit);
+				PS::CParticleGroup::SItem&			_I		= *i_it;
+				if (_I._effect)		add_leafs_Dynamic		(_I._effect);
+				for (xr_vector<dxRender_Visual*>::iterator pit = _I._children_related.begin(); pit != _I._children_related.end(); ++pit)	add_leafs_Dynamic(*pit);
+				for (xr_vector<dxRender_Visual*>::iterator pit = _I._children_free.begin(); pit != _I._children_free.end(); ++pit)	add_leafs_Dynamic(*pit);
 			}
 		}
 		return;
@@ -562,17 +562,17 @@ BOOL CRender::add_Dynamic(dxRender_Visual *pVisual, u32 planes)
 			PS::CParticleGroup* pG = (PS::CParticleGroup*)pVisual;
 			for (PS::CParticleGroup::SItemVecIt i_it=pG->items.begin(); i_it!=pG->items.end(); i_it++)
 			{
-				PS::CParticleGroup::SItem&			I		= *i_it;
+				PS::CParticleGroup::SItem&			_I		= *i_it;
 				if (fcvPartial==VIS) 
 				{
-					if (I._effect)		add_Dynamic				(I._effect,planes);
-					for (xr_vector<dxRender_Visual*>::iterator pit = I._children_related.begin(); pit != I._children_related.end(); ++pit)	add_Dynamic(*pit, planes);
-					for (xr_vector<dxRender_Visual*>::iterator pit = I._children_free.begin();		pit!=I._children_free.end();	++pit)	add_Dynamic(*pit,planes);
+					if (_I._effect)		add_Dynamic				(_I._effect,planes);
+					for (xr_vector<dxRender_Visual*>::iterator pit = _I._children_related.begin(); pit != _I._children_related.end(); ++pit)	add_Dynamic(*pit, planes);
+					for (xr_vector<dxRender_Visual*>::iterator pit = _I._children_free.begin();		pit!=_I._children_free.end();	++pit)	add_Dynamic(*pit,planes);
 				} else 
 				{
-					if (I._effect)		add_leafs_Dynamic		(I._effect);
-					for (xr_vector<dxRender_Visual*>::iterator pit = I._children_related.begin(); pit != I._children_related.end(); ++pit)	add_leafs_Dynamic(*pit);
-					for (xr_vector<dxRender_Visual*>::iterator pit = I._children_free.begin();		pit!=I._children_free.end();	++pit)	add_leafs_Dynamic(*pit);
+					if (_I._effect)		add_leafs_Dynamic		(_I._effect);
+					for (xr_vector<dxRender_Visual*>::iterator pit = _I._children_related.begin(); pit != _I._children_related.end(); ++pit)	add_leafs_Dynamic(*pit);
+					for (xr_vector<dxRender_Visual*>::iterator pit = _I._children_free.begin();		pit!=_I._children_free.end();	++pit)	add_leafs_Dynamic(*pit);
 				}
 			}
 		}
@@ -599,9 +599,9 @@ BOOL CRender::add_Dynamic(dxRender_Visual *pVisual, u32 planes)
 			BOOL	_use_lod			= FALSE	;
 			if (pV->m_lod)				
 			{
-				Fvector							Tpos;	float		D;
-				val_pTransform->transform_tiny	(Tpos, pV->vis.sphere.P);
-				float		ssa		=	CalcSSA	(D,Tpos,pV->vis.sphere.R/2.f);	// assume dynamics never consume full sphere
+				Fvector							_Tpos;	float		D;
+				val_pTransform->transform_tiny	(_Tpos, pV->vis.sphere.P);
+				float		ssa		=	CalcSSA	(D,_Tpos,pV->vis.sphere.R/2.f);	// assume dynamics never consume full sphere
 				if (ssa<r_ssaLOD_A)	_use_lod	= TRUE		;
 			}
 			if (_use_lod)
@@ -657,15 +657,15 @@ void CRender::add_Static(dxRender_Visual *pVisual, u32 planes)
 			// Add all children, doesn't perform any tests
 			PS::CParticleGroup* pG = (PS::CParticleGroup*)pVisual;
 			for (PS::CParticleGroup::SItemVecIt i_it = pG->items.begin(); i_it != pG->items.end(); ++i_it){
-				PS::CParticleGroup::SItem&			I		= *i_it;
+				PS::CParticleGroup::SItem&			_I		= *i_it;
 				if (fcvPartial==VIS) {
-					if (I._effect)		add_Dynamic				(I._effect,planes);
-					for (xr_vector<dxRender_Visual*>::iterator pit = I._children_related.begin(); pit != I._children_related.end(); ++pit)	add_Dynamic(*pit, planes);
-					for (xr_vector<dxRender_Visual*>::iterator pit = I._children_free.begin(); pit != I._children_free.end(); ++pit)	add_Dynamic(*pit, planes);
+					if (_I._effect)		add_Dynamic				(_I._effect,planes);
+					for (xr_vector<dxRender_Visual*>::iterator pit = _I._children_related.begin(); pit != _I._children_related.end(); ++pit)	add_Dynamic(*pit, planes);
+					for (xr_vector<dxRender_Visual*>::iterator pit = _I._children_free.begin(); pit != _I._children_free.end(); ++pit)	add_Dynamic(*pit, planes);
 				} else {
-					if (I._effect)		add_leafs_Dynamic		(I._effect);
-					for (xr_vector<dxRender_Visual*>::iterator pit = I._children_related.begin(); pit != I._children_related.end(); ++pit)	add_leafs_Dynamic(*pit);
-					for (xr_vector<dxRender_Visual*>::iterator pit = I._children_free.begin(); pit != I._children_free.end(); ++pit)	add_leafs_Dynamic(*pit);
+					if (_I._effect)		add_leafs_Dynamic		(_I._effect);
+					for (xr_vector<dxRender_Visual*>::iterator pit = _I._children_related.begin(); pit != _I._children_related.end(); ++pit)	add_leafs_Dynamic(*pit);
+					for (xr_vector<dxRender_Visual*>::iterator pit = _I._children_free.begin(); pit != _I._children_free.end(); ++pit)	add_leafs_Dynamic(*pit);
 				}
 			}
 		}

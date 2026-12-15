@@ -196,8 +196,8 @@ void	CResourceManager::LS_Load			()
 	function		(LSVM, "log",	LuaLog);
 
 	module			(LSVM)
-	[
-		class_<adopt_sampler>("_sampler")
+[
+class_<adopt_sampler>("_sampler")
 			.def(								constructor<const adopt_sampler&>())
 			.def("texture",						&adopt_sampler::_texture		,return_reference_to(_1))
 			.def("project",						&adopt_sampler::_projective		,return_reference_to(_1))
@@ -218,9 +218,11 @@ void	CResourceManager::LS_Load			()
 			.def("fmip_linear",					&adopt_sampler::_fmip_linear	,return_reference_to(_1))
 			.def("fmag_none",					&adopt_sampler::_fmag_none		,return_reference_to(_1))
 			.def("fmag_point",					&adopt_sampler::_fmag_point		,return_reference_to(_1))
-			.def("fmag_linear",					&adopt_sampler::_fmag_linear	,return_reference_to(_1)),
-
-		class_<adopt_compiler>("_compiler")
+			.def("fmag_linear",					&adopt_sampler::_fmag_linear	,return_reference_to(_1))
+];
+module			(LSVM)
+[
+class_<adopt_compiler>("_compiler")
 			.def(								constructor<const adopt_compiler&>())
 			.def("begin",						&adopt_compiler::_pass			,return_reference_to(_1))
 			.def("sorting",						&adopt_compiler::_options		,return_reference_to(_1))
@@ -232,11 +234,15 @@ void	CResourceManager::LS_Load			()
 			.def("blend",						&adopt_compiler::_blend			,return_reference_to(_1))
 			.def("aref",						&adopt_compiler::_aref			,return_reference_to(_1))
 			.def("color_write_enable",			&adopt_compiler::_color_write_enable,return_reference_to(_1))
-			.def("sampler",						&adopt_compiler::_sampler		),	// returns sampler-object
+			.def("sampler",						&adopt_compiler::_sampler		)
+];
+module			(LSVM)
+[
+// returns sampler-object
 
 		class_<adopt_blend>("blend")
 			.enum_("blend")
-			[
+			[{
 				value("zero",					int(D3DBLEND_ZERO)),
 				value("one",					int(D3DBLEND_ONE)),
 				value("srccolor",				int(D3DBLEND_SRCCOLOR)),
@@ -248,8 +254,9 @@ void	CResourceManager::LS_Load			()
 				value("destcolor",				int(D3DBLEND_DESTCOLOR)),
 				value("invdestcolor",			int(D3DBLEND_INVDESTCOLOR)),
 				value("srcalphasat",			int(D3DBLEND_SRCALPHASAT))
-			]
-	];
+			}]
+];
+
 
 	// load shaders
 	xr_vector<char*>*	folder			= FS.file_list_open	("$game_shaders$",::Render->getShaderPath(),FS_ListFiles|FS_RootOnly);

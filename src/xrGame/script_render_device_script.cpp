@@ -37,8 +37,8 @@ u32 time_global(const CRenderDevice *_self)
 void CScriptRenderDevice::script_register(lua_State *L)
 {
 	module(L)
-	[
-		class_<CRenderDevice>("render_device")
+[
+class_<CRenderDevice>("render_device")
 			.def_readonly("width",					&CRenderDevice::dwWidth)
 			.def_readonly("height",					&CRenderDevice::dwHeight)
 			.def_readonly("time_delta",				&CRenderDevice::dwTimeDelta)
@@ -56,7 +56,11 @@ void CScriptRenderDevice::script_register(lua_State *L)
 			.def_readonly("precache_frame",			&CRenderDevice::dwPrecacheFrame)
 			.def_readonly("frame",					&CRenderDevice::dwFrame)
 			.def("is_paused",						&is_device_paused)
-			.def("pause",							&set_device_paused),
-			def("app_ready",						&is_app_ready)
-	];
+			.def("pause",							&set_device_paused)
+];
+module(L)
+[
+def("app_ready",						&is_app_ready)
+];
+
 }

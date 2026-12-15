@@ -250,9 +250,9 @@ static int _vds_shared_init(vorbis_dsp_state *v,vorbis_info *vi,int encp){
   v->pcm=_ogg_malloc(vi->channels*sizeof(*v->pcm));
   v->pcmret=_ogg_malloc(vi->channels*sizeof(*v->pcmret));
   {
-    int i;
-    for(i=0;i<vi->channels;i++)
-      v->pcm[i]=_ogg_calloc(v->pcm_storage,sizeof(*v->pcm[i]));
+    int _i;
+    for(_i=0;_i<vi->channels;_i++)
+      v->pcm[_i]=_ogg_calloc(v->pcm_storage,sizeof(*v->pcm[_i]));
   }
 
   /* all 1 (large block) or 0 (small block) */
@@ -985,9 +985,9 @@ int vorbis_synthesis_lapout(vorbis_dsp_state *v,float ***pcm){
   }
 
   if(pcm){
-    int i;
-    for(i=0;i<vi->channels;i++)
-      v->pcmret[i]=v->pcm[i]+v->pcm_returned;
+    int _i;
+    for(_i=0;_i<vi->channels;_i++)
+      v->pcmret[_i]=v->pcm[_i]+v->pcm_returned;
     *pcm=v->pcmret;
   }
 

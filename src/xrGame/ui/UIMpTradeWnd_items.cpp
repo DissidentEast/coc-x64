@@ -651,9 +651,9 @@ void CUIMpTradeWnd::ApplyPreset(ETradePreset idx)
 			{
 				if(_one.addon_state)
 				{
-					for(u32 i=0; i<3; ++i)
+					for(u32 _i=0; _i<3; ++_i)
 					{
-						item_addon_type at		= (i==0)?at_scope : ((i==1)?at_glauncher : at_silencer);
+						item_addon_type at		= (_i==0)?at_scope : ((_i==1)?at_glauncher : at_silencer);
 						
 						if(!(_one.addon_state&at) )	
 							continue;

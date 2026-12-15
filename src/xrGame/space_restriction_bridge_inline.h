@@ -60,10 +60,10 @@ IC	u32	CSpaceRestrictionBridge::accessible_nearest	(T const &restriction, const 
 	{
 		min_dist_sqr = flt_max;
 		u32	new_selected = u32(-1);
-		CLevelGraph::const_iterator	I, E;
-		ai().level_graph().begin(selected,I,E);
-		for ( ; I != E; ++I) {
-			u32	current = ai().level_graph().value(selected,I);
+		CLevelGraph::const_iterator	_I, _E;
+		ai().level_graph().begin(selected,_I,_E);
+		for ( ; _I != _E; ++_I) {
+			u32	current = ai().level_graph().value(selected,_I);
 			if (!ai().level_graph().valid_vertex_id(current))
 				continue;
 			// if (out_restriction)

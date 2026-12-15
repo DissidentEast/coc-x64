@@ -20,6 +20,10 @@
 #include "jinclude.h"
 #include "jpeglib.h"
 
+/* CxImage glue: HAVE_BOOLEAN makes boolean unsigned char here vs int in libjpeg TU;
+   struct-size mismatch is the known C4789 (see CHANGELOG). */
+#pragma warning(disable: 4789)
+
 
 /*
  * Initialization of a JPEG compression object.

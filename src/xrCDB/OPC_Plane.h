@@ -26,15 +26,15 @@
 		//! Constructor
 		inline_			Plane(const Point& p0, const Point& p1, const Point& p2)		{ Set(p0, p1, p2);									}
 		//! Constructor
-		inline_			Plane(const Point& n, float d)									{ this->n = n; this->d = d;							}
+		inline_			Plane(const Point& _n, float _d)									{ this->n = _n; this->d = _d;							}
 		//! Copy constructor
 		inline_			Plane(const Plane& plane) : n(plane.n), d(plane.d)				{													}
 		//! Destructor
 		inline_			~Plane()														{													}
 
 		inline_	Plane&	Zero()															{ n.Zero(); d = 0.0f;				return *this;	}
-		inline_	Plane&	Set(float nx, float ny, float nz, float d)						{ n.Set(nx, ny, nz); this->d = d;	return *this;	}
-		inline_	Plane&	Set(const Point& p, const Point& n)								{ this->n = n; d = - p | n;			return *this;	}
+		inline_	Plane&	Set(float nx, float ny, float nz, float _d)						{ n.Set(nx, ny, nz); this->d = _d;	return *this;	}
+		inline_	Plane&	Set(const Point& p, const Point& _n)								{ this->n = _n; d = - p | _n;			return *this;	}
 				Plane&	Set(const Point& p0, const Point& p1, const Point& p2);
 
 		inline_	float	Distance(const Point& p)			const						{ return (p | n) + d;								}

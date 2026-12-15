@@ -374,7 +374,7 @@ void CResourceManager::DeferredUpload()
             tex_to_load.push_back(tex.second);
 
         for (u16 i = 0; i < th_count; i++)
-            th_arr[i] = std::thread(TextureLoading, i + 1);
+            th_arr[i] = std::thread(TextureLoading, static_cast<u16>(i + 1));
 
         for (size_t i = 0; i < th_count; i++)
             th_arr[i].join();

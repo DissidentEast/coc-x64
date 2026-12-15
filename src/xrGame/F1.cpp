@@ -20,23 +20,45 @@ using namespace luabind;
 void CF1::script_register	(lua_State *L)
 {
 	module(L)
-	[
-		class_<CF1,CGameObject>("CF1")
-			.def(constructor<>()),
-			//new 14.10.08 peacemaker
-		class_<CWeaponAmmo,CGameObject>("CWeaponAmmo")
-			.def(constructor<>()),
-		class_<CMedkit,CGameObject>("CMedkit")
-			.def(constructor<>()),
-		class_<CAntirad,CGameObject>("CAntirad")
-			.def(constructor<>()),
-		class_<CFoodItem,CGameObject>("CFoodItem")
-			.def(constructor<>()),
-		class_<CBottleItem,CGameObject>("CBottleItem")
-			.def(constructor<>()),
-		class_<CInventoryBox,CGameObject>("CInventoryBox")
-			.def(constructor<>()),
-		class_<CExplosiveItem,CGameObject>("CExplosiveItem")
+[
+class_<CF1,CGameObject>("CF1")
 			.def(constructor<>())
-	];
+];
+module(L)
+[
+//new 14.10.08 peacemaker
+		class_<CWeaponAmmo,CGameObject>("CWeaponAmmo")
+			.def(constructor<>())
+];
+module(L)
+[
+class_<CMedkit,CGameObject>("CMedkit")
+			.def(constructor<>())
+];
+module(L)
+[
+class_<CAntirad,CGameObject>("CAntirad")
+			.def(constructor<>())
+];
+module(L)
+[
+class_<CFoodItem,CGameObject>("CFoodItem")
+			.def(constructor<>())
+];
+module(L)
+[
+class_<CBottleItem,CGameObject>("CBottleItem")
+			.def(constructor<>())
+];
+module(L)
+[
+class_<CInventoryBox,CGameObject>("CInventoryBox")
+			.def(constructor<>())
+];
+module(L)
+[
+class_<CExplosiveItem,CGameObject>("CExplosiveItem")
+			.def(constructor<>())
+];
+
 }

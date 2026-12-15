@@ -382,7 +382,7 @@ _DDS:
 
 _DDS_CUBE:
 		{
-			HRESULT const result	=
+			HRESULT const _result	=
 				D3DXCreateCubeTextureFromFileInMemoryEx(
 					HW.pDevice,
 					S->pointer(),S->length(),
@@ -397,7 +397,7 @@ _DDS_CUBE:
 				);
 			FS.r_close				(S);
 
-			if ( FAILED(result) ) {
+			if ( FAILED(_result) ) {
 				Msg					("! Can't load texture '%s'",fn);
 				string_path			temp;
 				R_ASSERT			( FS.exist( temp, "$game_textures$", "ed\\ed_not_existing_texture", ".dds" ) );
@@ -419,7 +419,7 @@ _DDS_2D:
 			_strlwr					(fn);
 			// Load   SYS-MEM-surface, bound to device restrictions
 			ID3DTexture2D*		T_sysmem;
-			HRESULT const result	=
+			HRESULT const _result	=
 				D3DXCreateTextureFromFileInMemoryEx(
 					HW.pDevice,S->pointer(),S->length(),
 					D3DX_DEFAULT,D3DX_DEFAULT,
@@ -433,7 +433,7 @@ _DDS_2D:
 				);
 			FS.r_close				(S);
 
-			if ( FAILED(result) ) {
+			if ( FAILED(_result) ) {
 				Msg					("! Can't load texture '%s'",fn);
 				string_path			temp;
 				R_ASSERT			( FS.exist( temp, "$game_textures$", "ed\\ed_not_existing_texture", ".dds" ) );

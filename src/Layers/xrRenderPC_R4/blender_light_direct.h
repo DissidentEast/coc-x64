@@ -22,10 +22,10 @@ public:
   virtual		BOOL		canBeLMAPped()	{ return FALSE;	}
 
   virtual		void		Compile			(CBlender_Compile& C);
-  virtual   void    SetDefine( LPCSTR Name, LPCSTR Definition )
+  virtual   void    SetDefine( LPCSTR _Name, LPCSTR _Definition )
   {
-     this->Name = Name;
-     this->Definition = Definition;
+     this->Name = _Name;
+     this->Definition = _Definition;
   }
    LPCSTR Name;
 	LPCSTR Definition;
@@ -44,10 +44,10 @@ class CBlender_accum_direct_volumetric_msaa : public IBlender
 		virtual		BOOL		canBeLMAPped()	{ return FALSE;	}
 
 		virtual		void		Compile			(CBlender_Compile& C);
-		virtual   void    SetDefine( LPCSTR Name, LPCSTR Definition )
+		virtual   void    SetDefine( LPCSTR _Name, LPCSTR _Definition )
 		{
-			this->Name = Name;
-			this->Definition = Definition;
+			this->Name = _Name;
+			this->Definition = _Definition;
 		}
 
 		CBlender_accum_direct_volumetric_msaa();
@@ -65,10 +65,10 @@ class CBlender_accum_direct_volumetric_sun_msaa : public IBlender
 		virtual		BOOL		canBeLMAPped()	{ return FALSE;	}
 
 		virtual		void		Compile			(CBlender_Compile& C);
-		virtual   void    SetDefine( LPCSTR Name, LPCSTR Definition )
+		virtual   void    SetDefine( LPCSTR _Name, LPCSTR _Definition )
 		{
-			this->Name = Name;
-			this->Definition = Definition;
+			this->Name = _Name;
+			this->Definition = _Definition;
 		}
 
 		CBlender_accum_direct_volumetric_sun_msaa();

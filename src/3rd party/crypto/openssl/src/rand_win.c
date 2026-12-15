@@ -465,7 +465,7 @@ int RAND_poll(void)
 		HEAPENTRY32 hentry;
 		PROCESSENTRY32 p;
 		THREADENTRY32 t;
-		MODULEENTRY32 m;
+		MODULEENTRY32 _m;
 		DWORD stoptime = 0;
 
 		snap = (CREATETOOLHELP32SNAPSHOT)
@@ -502,7 +502,7 @@ int RAND_poll(void)
 			if (heaplist_first(handle, &hlist))
 				do
 					{
-					RAND_add(&hlist, hlist.dwSize, 3);
+					RAND_add(&hlist, (int)hlist.dwSize, 3);
 					hentry.dwSize = sizeof(HEAPENTRY32);
 					if (heap_first(&hentry,
 						hlist.th32ProcessID,
@@ -511,7 +511,7 @@ int RAND_poll(void)
 						int entrycnt = 80;
 						do
 							RAND_add(&hentry,
-								hentry.dwSize, 5);
+								(int)hentry.dwSize, 5);
 						while (heap_next(&hentry)
 							&& --entrycnt > 0);
 						}
@@ -548,12 +548,12 @@ int RAND_poll(void)
                          * with each entry.  Consider each field a source of
                          * 1 byte of entropy.
                          */
-			m.dwSize = sizeof(MODULEENTRY32);
+			_m.dwSize = sizeof(MODULEENTRY32);
 			if (good) stoptime = GetTickCount() + MAXDELAY;
-			if (module_first(handle, &m))
+			if (module_first(handle, &_m))
 				do
-					RAND_add(&m, m.dwSize, 9);
-				while (module_next(handle, &m)
+					RAND_add(&_m, _m.dwSize, 9);
+				while (module_next(handle, &_m)
 					       	&& (GetTickCount() < stoptime));
 			if (close_snap)
 				close_snap(handle);

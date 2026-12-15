@@ -402,19 +402,19 @@ void CTexture::Load		()
 
 //			HRESULT hrr = HW.pDevice->CreateTexture(
 //				_w, _h, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, &pTexture, NULL );
-			D3D_TEXTURE2D_DESC	desc;
-			desc.Width = _w;
-			desc.Height = _h;
-			desc.MipLevels = 1;
-			desc.ArraySize = 1;
-			desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
-			desc.SampleDesc.Count = 1;
-			desc.SampleDesc.Quality = 0;
-			desc.Usage = D3D_USAGE_DYNAMIC;
-			desc.BindFlags = D3D_BIND_SHADER_RESOURCE;
-			desc.CPUAccessFlags = D3D_CPU_ACCESS_WRITE;
-			desc.MiscFlags = 0;
-			HRESULT hrr = HW.pDevice->CreateTexture2D(&desc, 0, &pTexture);
+			D3D_TEXTURE2D_DESC	_desc;
+			_desc.Width = _w;
+			_desc.Height = _h;
+			_desc.MipLevels = 1;
+			_desc.ArraySize = 1;
+			_desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+			_desc.SampleDesc.Count = 1;
+			_desc.SampleDesc.Quality = 0;
+			_desc.Usage = D3D_USAGE_DYNAMIC;
+			_desc.BindFlags = D3D_BIND_SHADER_RESOURCE;
+			_desc.CPUAccessFlags = D3D_CPU_ACCESS_WRITE;
+			_desc.MiscFlags = 0;
+			HRESULT hrr = HW.pDevice->CreateTexture2D(&_desc, 0, &pTexture);
 
 			pSurface = pTexture;
 			if (FAILED(hrr))
@@ -448,19 +448,19 @@ void CTexture::Load		()
 				//pAVI->m_dwWidth,pAVI->m_dwHeight,1,0,D3DFMT_A8R8G8B8,D3DPOOL_MANAGED,
 				//	&pTexture,NULL
 				//	);
-				D3D_TEXTURE2D_DESC	desc;
-				desc.Width = pAVI->m_dwWidth;
-				desc.Height = pAVI->m_dwHeight;
-				desc.MipLevels = 1;
-				desc.ArraySize = 1;
-				desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
-				desc.SampleDesc.Count = 1;
-				desc.SampleDesc.Quality = 0;
-				desc.Usage = D3D_USAGE_DYNAMIC;
-				desc.BindFlags = D3D_BIND_SHADER_RESOURCE;
-				desc.CPUAccessFlags = D3D_CPU_ACCESS_WRITE;
-				desc.MiscFlags = 0;
-				HRESULT hrr = HW.pDevice->CreateTexture2D(&desc, 0, &pTexture);
+				D3D_TEXTURE2D_DESC	_desc;
+				_desc.Width = pAVI->m_dwWidth;
+				_desc.Height = pAVI->m_dwHeight;
+				_desc.MipLevels = 1;
+				_desc.ArraySize = 1;
+				_desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+				_desc.SampleDesc.Count = 1;
+				_desc.SampleDesc.Quality = 0;
+				_desc.Usage = D3D_USAGE_DYNAMIC;
+				_desc.BindFlags = D3D_BIND_SHADER_RESOURCE;
+				_desc.CPUAccessFlags = D3D_CPU_ACCESS_WRITE;
+				_desc.MiscFlags = 0;
+				HRESULT hrr = HW.pDevice->CreateTexture2D(&_desc, 0, &pTexture);
 
 				pSurface	= pTexture;
 				if (FAILED(hrr))

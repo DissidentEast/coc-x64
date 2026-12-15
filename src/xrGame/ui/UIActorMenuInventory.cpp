@@ -955,12 +955,12 @@ void CUIActorMenu::ActivatePropertiesBox()
 	{
 		m_UIPropertiesBox->AutoUpdateSize();
 
-		Fvector2 cursor_pos;
+		Fvector2 _cursor_pos;
 		Frect						vis_rect;
 		GetAbsoluteRect				(vis_rect);
-		cursor_pos					= GetUICursor().GetCursorPosition();
-		cursor_pos.sub				(vis_rect.lt);
-		m_UIPropertiesBox->Show		(vis_rect, cursor_pos);
+		_cursor_pos					= GetUICursor().GetCursorPosition();
+		_cursor_pos.sub				(vis_rect.lt);
+		m_UIPropertiesBox->Show		(vis_rect, _cursor_pos);
 		PlaySnd						(eProperties);
 	}
 }
@@ -1428,10 +1428,10 @@ void CUIActorMenu::ProcessPropertiesBoxClicked( CUIWindow* w, void* d )
 		}
 	case INVENTORY_ATTACH_ADDON:
 		{
-			PIItem item = CurrentIItem(); // temporary storing because of AttachAddon is setting curiitem to NULL
+			PIItem _item = CurrentIItem(); // temporary storing because of AttachAddon is setting curiitem to NULL
 			AttachAddon((PIItem)(m_UIPropertiesBox->GetClickedItem()->GetData()));
 			if(m_currMenuMode==mmDeadBodySearch)
-				RemoveItemFromList(m_pDeadBodyBagList, item);
+				RemoveItemFromList(m_pDeadBodyBagList, _item);
 			
 			break;
 		}

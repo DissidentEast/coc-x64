@@ -76,14 +76,14 @@ void mdct_init(mdct_lookup *lookup,int n){
   /* bitreverse lookup... */
 
   {
-    int mask=(1<<(log2n-1))-1,i,j;
+    int mask=(1<<(log2n-1))-1,bi,j;
     int msb=1<<(log2n-2);
-    for(i=0;i<n/8;i++){
+    for(bi=0;bi<n/8;bi++){
       int acc=0;
       for(j=0;msb>>j;j++)
-        if((msb>>j)&i)acc|=1<<j;
-      bitrev[i*2]=((~acc)&mask)-1;
-      bitrev[i*2+1]=acc;
+        if((msb>>j)&bi)acc|=1<<j;
+      bitrev[bi*2]=((~acc)&mask)-1;
+      bitrev[bi*2+1]=acc;
 
     }
   }
@@ -437,55 +437,55 @@ void mdct_backward(mdct_lookup *init, DATA_TYPE *in, DATA_TYPE *out){
   {
     DATA_TYPE *oX1=out+n2+n4;
     DATA_TYPE *oX2=out+n2+n4;
-    DATA_TYPE *iX =out;
+    DATA_TYPE *_iX =out;
     T             =init->trig+n2;
 
     do{
       oX1-=4;
 
-      oX1[3]  =  MULT_NORM (iX[0] * T[1] - iX[1] * T[0]);
-      oX2[0]  = -MULT_NORM (iX[0] * T[0] + iX[1] * T[1]);
+      oX1[3]  =  MULT_NORM (_iX[0] * T[1] - _iX[1] * T[0]);
+      oX2[0]  = -MULT_NORM (_iX[0] * T[0] + _iX[1] * T[1]);
 
-      oX1[2]  =  MULT_NORM (iX[2] * T[3] - iX[3] * T[2]);
-      oX2[1]  = -MULT_NORM (iX[2] * T[2] + iX[3] * T[3]);
+      oX1[2]  =  MULT_NORM (_iX[2] * T[3] - _iX[3] * T[2]);
+      oX2[1]  = -MULT_NORM (_iX[2] * T[2] + _iX[3] * T[3]);
 
-      oX1[1]  =  MULT_NORM (iX[4] * T[5] - iX[5] * T[4]);
-      oX2[2]  = -MULT_NORM (iX[4] * T[4] + iX[5] * T[5]);
+      oX1[1]  =  MULT_NORM (_iX[4] * T[5] - _iX[5] * T[4]);
+      oX2[2]  = -MULT_NORM (_iX[4] * T[4] + _iX[5] * T[5]);
 
-      oX1[0]  =  MULT_NORM (iX[6] * T[7] - iX[7] * T[6]);
-      oX2[3]  = -MULT_NORM (iX[6] * T[6] + iX[7] * T[7]);
+      oX1[0]  =  MULT_NORM (_iX[6] * T[7] - _iX[7] * T[6]);
+      oX2[3]  = -MULT_NORM (_iX[6] * T[6] + _iX[7] * T[7]);
 
       oX2+=4;
-      iX    +=   8;
+      _iX    +=   8;
       T     +=   8;
-    }while(iX<oX1);
+    }while(_iX<oX1);
 
-    iX=out+n2+n4;
+    _iX=out+n2+n4;
     oX1=out+n4;
     oX2=oX1;
 
     do{
       oX1-=4;
-      iX-=4;
+      _iX-=4;
 
-      oX2[0] = -(oX1[3] = iX[3]);
-      oX2[1] = -(oX1[2] = iX[2]);
-      oX2[2] = -(oX1[1] = iX[1]);
-      oX2[3] = -(oX1[0] = iX[0]);
+      oX2[0] = -(oX1[3] = _iX[3]);
+      oX2[1] = -(oX1[2] = _iX[2]);
+      oX2[2] = -(oX1[1] = _iX[1]);
+      oX2[3] = -(oX1[0] = _iX[0]);
 
       oX2+=4;
-    }while(oX2<iX);
+    }while(oX2<_iX);
 
-    iX=out+n2+n4;
+    _iX=out+n2+n4;
     oX1=out+n2+n4;
     oX2=out+n2;
     do{
       oX1-=4;
-      oX1[0]= iX[3];
-      oX1[1]= iX[2];
-      oX1[2]= iX[1];
-      oX1[3]= iX[0];
-      iX+=4;
+      oX1[0]= _iX[3];
+      oX1[1]= _iX[2];
+      oX1[2]= _iX[1];
+      oX1[3]= _iX[0];
+      _iX+=4;
     }while(oX1>oX2);
   }
 }

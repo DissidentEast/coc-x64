@@ -13,12 +13,14 @@ int dik_to_bind(int dik){
 void key_binding_registrator::script_register(lua_State *L)
 {
 	module(L)
-	[
-		def("dik_to_bind",		&dik_to_bind),
-
-		class_<enum_exporter<EGameActions> >("key_bindings")
+[
+def("dik_to_bind",		&dik_to_bind)
+];
+module(L)
+[
+class_<enum_exporter<EGameActions> >("key_bindings")
 			.enum_("commands")
-			[
+			[{
 				value("kFWD",						int(kFWD)),
 				value("kARTEFACT",					int(kARTEFACT)),
 				value("kBACK",						int(kBACK)),
@@ -80,10 +82,13 @@ void key_binding_registrator::script_register(lua_State *L)
 				value("kBUY",						int(kBUY)),
 				value("kSKIN",						int(kSKIN)),
 				value("kTEAM",						int(kTEAM))
-			],
-		class_<key_binding_registrator >("DIK_keys")
+			}]
+];
+module(L)
+[
+class_<key_binding_registrator >("DIK_keys")
 			.enum_("dik_keys")
-			[
+			[{
 				value("DIK_ESCAPE",						int(DIK_ESCAPE		)),
 				value("DIK_2",							int(DIK_2			)),
 				value("DIK_4",							int(DIK_4			)),
@@ -211,6 +216,7 @@ void key_binding_registrator::script_register(lua_State *L)
 				value("DIK_RETURN",						int(DIK_RETURN		)),
 				value("DIK_NUMPADENTER",				int(DIK_NUMPADENTER	))
 				
-			]
-	];
+			}]
+];
+
 }

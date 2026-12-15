@@ -45,6 +45,10 @@ protected:
 	typedef typename _Graph::_edge_type				_edge_type;
 
 protected:
+public:
+	typedef typename _Graph::const_iterator				const_iterator;
+
+protected:
 	xr_vector<_edge_type>							*m_edge_path;
 	const_iterator									m_iterator;
 

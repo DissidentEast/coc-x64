@@ -309,15 +309,15 @@ bool moving_objects::fill_collisions			(moving_object *object, const Fvector &ob
 		u32							collision_count = m_collisions.size();
 		COLLISION_TIME				*collisions = (COLLISION_TIME*)_alloca(collision_count*sizeof(COLLISION_TIME));
 		std::copy					(m_collisions.begin(), m_collisions.end(), collisions);
-		COLLISION_TIME				*I = collisions;
-		COLLISION_TIME				*E = collisions + collision_count;
-		for ( ; I != E; ++I) {
+		COLLISION_TIME				*_I = collisions;
+		COLLISION_TIME				*_E = collisions + collision_count;
+		for ( ; _I != _E; ++_I) {
 			moving_object			*test;
-			if ((*I).second.first == possible_action_1_can_wait_2)
-				test				= (*I).second.second.first;
+			if ((*_I).second.first == possible_action_1_can_wait_2)
+				test				= (*_I).second.second.first;
 			else {
-				VERIFY				((*I).second.first == possible_action_2_can_wait_1);
-				test				= (*I).second.second.second;
+				VERIFY				((*_I).second.first == possible_action_2_can_wait_1);
+				test				= (*_I).second.second.second;
 			}
 
 			bool					priority = ::priority::predicate(object,test);
@@ -345,20 +345,20 @@ bool moving_objects::fill_collisions			(moving_object *object, const Fvector &ob
 		}
 
 		VERIFY					(m_collisions.size() >= collision_count);
-		COLLISIONS::iterator	b = m_collisions.begin() + collision_count, i = b;
+		COLLISIONS::iterator	b = m_collisions.begin() + collision_count, _i = b;
 		COLLISIONS::iterator	e = m_collisions.end();
-		for ( ; i != e; ++i) {
-			if ((*i).second.second.first == object) {
-				if (exchange_all((*i).second.second.second, object, collision_count))
+		for ( ; _i != e; ++_i) {
+			if ((*_i).second.second.first == object) {
+				if (exchange_all((*_i).second.second.second, object, collision_count))
 					continue;
 
-				(*i).second.second.first	= 0;
+				(*_i).second.second.first	= 0;
 				continue;
 			}
 
-			VERIFY				((*i).second.second.second == object);
-			if (!exchange_all((*i).second.second.first, object, collision_count))
-				(*i).second.second.first	= 0;
+			VERIFY				((*_i).second.second.second == object);
+			if (!exchange_all((*_i).second.second.first, object, collision_count))
+				(*_i).second.second.first	= 0;
 		}
 
 		struct remove {

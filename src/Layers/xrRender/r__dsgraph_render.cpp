@@ -786,12 +786,12 @@ void	R_dsgraph_structure::r_dsgraph_render_R1_box	(IRender_Sector* _S, Fbox& BB,
 		default:
 			{
 				// Renderable visual
-				ShaderElement* E	= V->shader->E[sh]._get();
-				if (E && !(E->flags.bDistort))
+				ShaderElement* _E	= V->shader->E[sh]._get();
+				if (_E && !(_E->flags.bDistort))
 				{
-					for (u32 pass=0; pass<E->passes.size(); pass++)
+					for (u32 pass=0; pass<_E->passes.size(); pass++)
 					{
-						RCache.set_Element			(E,pass);
+						RCache.set_Element			(_E,pass);
 						V->Render					(-1.f);
 					}
 				}

@@ -375,23 +375,23 @@ void CStalkerCombatPlanner::add_actions			()
 	add_operator			(eWorldOperatorDetourEnemy,				action);
 
 	{
-		CStalkerSearchPlanner	*action = xr_new<CStalkerSearchPlanner>			(m_object,"search enemy planner");
-		add_condition			(action,eWorldPropertyCriticallyWounded,false);
-		add_condition			(action,eWorldPropertyDangerGrenade,	false);
-		add_condition			(action,eWorldPropertyUseSuddenness,	false);
-		add_condition			(action,eWorldPropertyReadyToKill,		true);
-		add_condition			(action,eWorldPropertySeeEnemy,			false);
-		add_condition			(action,eWorldPropertyInCover,			false);
-		add_condition			(action,eWorldPropertyLookedOut,		true);
-		add_condition			(action,eWorldPropertyPositionHolded,	true);
-		add_condition			(action,eWorldPropertyEnemyDetoured,	true);
-		add_condition			(action,eWorldPropertyPanic,			false);
-		add_condition			(action,eWorldPropertyEnemyWounded,		false);
-		add_condition			(action,eWorldPropertyPlayerOnThePath,	false);
-		add_condition			(action,eWorldPropertyShouldThrowGrenade,false);
-		add_condition			(action,eWorldPropertyTooFarToKillEnemy,false);
-		add_effect				(action,eWorldPropertyPureEnemy,		false);
-		add_operator			(eWorldOperatorSearchEnemy,				action);
+		CStalkerSearchPlanner	*_action = xr_new<CStalkerSearchPlanner>			(m_object,"search enemy planner");
+		add_condition			(_action,eWorldPropertyCriticallyWounded,false);
+		add_condition			(_action,eWorldPropertyDangerGrenade,	false);
+		add_condition			(_action,eWorldPropertyUseSuddenness,	false);
+		add_condition			(_action,eWorldPropertyReadyToKill,		true);
+		add_condition			(_action,eWorldPropertySeeEnemy,			false);
+		add_condition			(_action,eWorldPropertyInCover,			false);
+		add_condition			(_action,eWorldPropertyLookedOut,		true);
+		add_condition			(_action,eWorldPropertyPositionHolded,	true);
+		add_condition			(_action,eWorldPropertyEnemyDetoured,	true);
+		add_condition			(_action,eWorldPropertyPanic,			false);
+		add_condition			(_action,eWorldPropertyEnemyWounded,		false);
+		add_condition			(_action,eWorldPropertyPlayerOnThePath,	false);
+		add_condition			(_action,eWorldPropertyShouldThrowGrenade,false);
+		add_condition			(_action,eWorldPropertyTooFarToKillEnemy,false);
+		add_effect				(_action,eWorldPropertyPureEnemy,		false);
+		add_operator			(eWorldOperatorSearchEnemy,				_action);
 	}
 
 	action					= xr_new<CStalkerActionKillEnemy>(m_object,"kill_if_not_visible");

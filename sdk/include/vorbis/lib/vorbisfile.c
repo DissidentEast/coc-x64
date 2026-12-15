@@ -154,7 +154,7 @@ static ogg_int64_t _get_prev_page(OggVorbis_File *vf,ogg_page *og){
       begin=0;
 
     ret=_seek_helper(vf,begin);
-    if(ret)return(ret);
+    if(ret)return(int)(ret);
 
     while(vf->offset<end){
       memset(og,0,sizeof(*og));
@@ -173,7 +173,7 @@ static ogg_int64_t _get_prev_page(OggVorbis_File *vf,ogg_page *og){
      we will probably have to re-read the last page we saw */
   if(og->header_len==0){
     ret=_seek_helper(vf,offset);
-    if(ret)return(ret);
+    if(ret)return(int)(ret);
 
     ret=_get_next_page(vf,og,CHUNKSIZE);
     if(ret<0)
@@ -238,7 +238,7 @@ static ogg_int64_t _get_prev_page_serial(OggVorbis_File *vf,
       begin=0;
 
     ret=_seek_helper(vf,begin);
-    if(ret)return(ret);
+    if(ret)return(int)(ret);
 
     while(vf->offset<end){
       ret=_get_next_page(vf,&og,end-vf->offset);
@@ -255,7 +255,7 @@ static ogg_int64_t _get_prev_page_serial(OggVorbis_File *vf,
           *granpos=ret_gran;
         }
 
-        if(!_lookup_serialno(ret_serialno,serial_list,serial_n)){
+        if(!_lookup_serialno((long)ret_serialno,serial_list,serial_n)){
           /* we fell off the end of the link, which means we seeked
              back too far and shouldn't have been looking in that link
              to begin with.  If we found the preferred serial number,
@@ -269,7 +269,7 @@ static ogg_int64_t _get_prev_page_serial(OggVorbis_File *vf,
   /* we're not interested in the page... just the serialno and granpos. */
   if(prefoffset>=0)return(prefoffset);
 
-  *serialno = ret_serialno;
+  *serialno = (int)ret_serialno;
   *granpos = ret_gran;
   return(offset);
 
@@ -533,7 +533,7 @@ static int _bisect_forward_serialno(OggVorbis_File *vf,
       }
 
       ret=_seek_helper(vf,bisect);
-      if(ret)return(ret);
+      if(ret)return(int)(ret);
 
       last=_get_next_page(vf,&og,-1);
       if(last==OV_EREAD)return(OV_EREAD);
@@ -559,11 +559,11 @@ static int _bisect_forward_serialno(OggVorbis_File *vf,
 
     if(vf->offset!=next){
       ret=_seek_helper(vf,next);
-      if(ret)return(ret);
+      if(ret)return(int)(ret);
     }
 
     ret=_fetch_headers(vf,&vi,&vc,&next_serialno_list,&next_serialnos,NULL);
-    if(ret)return(ret);
+    if(ret)return(int)(ret);
     serialno = vf->os.serialno;
     dataoffset = vf->offset;
 
@@ -573,7 +573,7 @@ static int _bisect_forward_serialno(OggVorbis_File *vf,
 
     ret=_bisect_forward_serialno(vf,next,vf->offset,end,endgran,endserial,
                                  next_serialno_list,next_serialnos,m+1);
-    if(ret)return(ret);
+    if(ret)return(int)(ret);
 
     if(next_serialno_list)_ogg_free(next_serialno_list);
 
@@ -635,7 +635,7 @@ static int _open_seekable2(OggVorbis_File *vf){
      we're lucky the last vorbis page of this link as most OggVorbis
      files will contain a single logical bitstream */
   end=_get_prev_page_serial(vf,vf->serialnos+2,vf->serialnos[1],&endserial,&endgran);
-  if(end<0)return(end);
+  if(end<0)return(int)(end);
 
   /* now determine bitstream structure recursively */
   if(_bisect_forward_serialno(vf,0,dataoffset,vf->offset,endgran,endserial,
@@ -846,7 +846,7 @@ static int _fetch_and_process_packet(OggVorbis_File *vf,
           /* fetch the three header packets, build the info struct */
 
           int ret=_fetch_headers(vf,vf->vi,vf->vc,NULL,NULL,&og);
-          if(ret)return(ret);
+          if(ret)return(int)(ret);
           vf->current_serialno=vf->os.serialno;
           vf->current_link++;
           link=0;
@@ -865,7 +865,7 @@ static int _fetch_and_process_packet(OggVorbis_File *vf,
    fseek64 */
 static int _fseek64_wrap(FILE *f,ogg_int64_t off,int whence){
   if(f==NULL)return(-1);
-  return fseek(f,off,whence);
+  return(int)fseek(f,(long)off,whence);
 }
 
 static int _ov_open1(void *f,OggVorbis_File *vf,char *initial,
@@ -1101,12 +1101,12 @@ long ov_bitrate(OggVorbis_File *vf,int i){
      * gcc 3.x on x86 miscompiled this at optimisation level 2 and above,
      * so this is slightly transformed to make it work.
      */
-    br = bits/ov_time_total(vf,-1);
-    return(rint(br));
+    br = (float)(bits/ov_time_total(vf,-1));
+    return(long)(rint(br));
   }else{
     if(vf->seekable){
       /* return the actual bitrate */
-      return(rint((vf->offsets[i+1]-vf->dataoffsets[i])*8/ov_time_total(vf,i)));
+      return(long)(rint((vf->offsets[i+1]-vf->dataoffsets[i])*8/ov_time_total(vf,i)));
     }else{
       /* return nominal if set */
       if(vf->vi[i].bitrate_nominal>0){
@@ -1134,7 +1134,7 @@ long ov_bitrate_instant(OggVorbis_File *vf){
   long ret;
   if(vf->ready_state<OPENED)return(OV_EINVAL);
   if(vf->samptrack==0)return(OV_FALSE);
-  ret=vf->bittrack/vf->samptrack*vf->vi[link].rate+.5;
+  ret=(long)(vf->bittrack/vf->samptrack*vf->vi[link].rate+.5);
   vf->bittrack=0.f;
   vf->samptrack=0.f;
   return(ret);
@@ -1650,7 +1650,7 @@ int ov_pcm_seek(OggVorbis_File *vf,ogg_int64_t pos){
     ogg_int64_t target=pos-vf->pcm_offset;
     long samples=vorbis_synthesis_pcmout(&vf->vd,NULL);
 
-    if(samples>target)samples=target;
+    if(samples>target)samples=(long)target;
     vorbis_synthesis_read(&vf->vd,samples);
     vf->pcm_offset+=samples;
 
@@ -1686,7 +1686,7 @@ int ov_time_seek(OggVorbis_File *vf,double seconds){
 
   /* enough information to convert time offset to pcm offset */
   {
-    ogg_int64_t target=pcm_total+(seconds-time_total)*vf->vi[link].rate;
+    ogg_int64_t target=(ogg_int64_t)(pcm_total+(seconds-time_total)*vf->vi[link].rate);
     return(ov_pcm_seek(vf,target));
   }
 }
@@ -1716,7 +1716,7 @@ int ov_time_seek_page(OggVorbis_File *vf,double seconds){
 
   /* enough information to convert time offset to pcm offset */
   {
-    ogg_int64_t target=pcm_total+(seconds-time_total)*vf->vi[link].rate;
+    ogg_int64_t target=(ogg_int64_t)(pcm_total+(seconds-time_total)*vf->vi[link].rate);
     return(ov_pcm_seek_page(vf,target));
   }
 }
@@ -2048,8 +2048,8 @@ static void _ov_splice(float **pcm,float **lappcm,
     float *d=pcm[j];
 
     for(i=0;i<n;i++){
-      float wd=w[i]*w[i];
-      float ws=1.-wd;
+      float wd=(float)(w[i]*w[i]);
+      float ws=1.f-wd;
       d[i]=d[i]*wd + s[i]*ws;
     }
   }
@@ -2057,7 +2057,7 @@ static void _ov_splice(float **pcm,float **lappcm,
   for(;j<ch2;j++){
     float *d=pcm[j];
     for(i=0;i<n;i++){
-      float wd=w[i]*w[i];
+      float wd=(float)(w[i]*w[i]);
       d[i]=d[i]*wd;
     }
   }
@@ -2154,9 +2154,9 @@ int ov_crosslap(OggVorbis_File *vf1, OggVorbis_File *vf2){
      a bitstream boundary.  So, do it now */
 
   ret=_ov_initset(vf1);
-  if(ret)return(ret);
+  if(ret)return(int)(ret);
   ret=_ov_initprime(vf2);
-  if(ret)return(ret);
+  if(ret)return(int)(ret);
 
   vi1=ov_info(vf1,-1);
   vi2=ov_info(vf2,-1);
@@ -2202,7 +2202,7 @@ static int _ov_64_seek_lap(OggVorbis_File *vf,ogg_int64_t pos,
 
   if(vf->ready_state<OPENED)return(OV_EINVAL);
   ret=_ov_initset(vf);
-  if(ret)return(ret);
+  if(ret)return(int)(ret);
   vi=ov_info(vf,-1);
   hs=ov_halfrate_p(vf);
 
@@ -2222,7 +2222,7 @@ static int _ov_64_seek_lap(OggVorbis_File *vf,ogg_int64_t pos,
   ret=localseek(vf,pos);
   if(ret)return ret;
   ret=_ov_initprime(vf);
-  if(ret)return(ret);
+  if(ret)return(int)(ret);
 
  /* Guard against cross-link changes; they're perfectly legal */
   vi=ov_info(vf,-1);
@@ -2263,7 +2263,7 @@ static int _ov_d_seek_lap(OggVorbis_File *vf,double pos,
 
   if(vf->ready_state<OPENED)return(OV_EINVAL);
   ret=_ov_initset(vf);
-  if(ret)return(ret);
+  if(ret)return(int)(ret);
   vi=ov_info(vf,-1);
   hs=ov_halfrate_p(vf);
 
@@ -2283,7 +2283,7 @@ static int _ov_d_seek_lap(OggVorbis_File *vf,double pos,
   ret=localseek(vf,pos);
   if(ret)return ret;
   ret=_ov_initprime(vf);
-  if(ret)return(ret);
+  if(ret)return(int)(ret);
 
  /* Guard against cross-link changes; they're perfectly legal */
   vi=ov_info(vf,-1);

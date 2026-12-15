@@ -2230,8 +2230,8 @@ void CSE_ALifeInventoryBox::STATE_Read( NET_Packet &tNetPacket, u16 size )
 {
 	inherited::STATE_Read( tNetPacket, size );
 
-	u16 m_wVersion		= base()->m_wVersion;
-	if ( m_wVersion > 124 )
+	u16 _m_wVersion		= base()->m_wVersion;
+	if ( _m_wVersion > 124 )
 	{
 		u8 temp;
 		tNetPacket.r_u8	( temp );		m_can_take = (temp == 1);

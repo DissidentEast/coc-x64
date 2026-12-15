@@ -54,25 +54,32 @@ GameGraph::LEVEL_MAP const& get_levels	( CGameGraph const* graph )
 void CGameGraph::script_register		(lua_State *L)
 {
 	module(L)
-	[
-		class_< GameGraph::LEVEL_MAP::value_type >( "GameGraph__LEVEL_MAP__value_type" )
+[
+class_< GameGraph::LEVEL_MAP::value_type >( "GameGraph__LEVEL_MAP__value_type" )
 		.def_readonly("id", 	&GameGraph::LEVEL_MAP::value_type::first )
-		.def_readonly("level",	&GameGraph::LEVEL_MAP::value_type::second ),
-
-		def("game_graph",	&get_game_graph),
-
-		class_<CGameGraph>("CGameGraph")
+		.def_readonly("level",	&GameGraph::LEVEL_MAP::value_type::second )
+];
+module(L)
+[
+def("game_graph",	&get_game_graph)
+];
+module(L)
+[
+class_<CGameGraph>("CGameGraph")
 			.def("accessible",		&get_accessible1)
 			.def("accessible",		&get_accessible2)
 			.def("valid_vertex_id",	&CGameGraph::valid_vertex_id)
 			.def("vertex",			&CGameGraph::vertex)
 			.def("vertex_id",		&CGameGraph::vertex_id)
-			.def("levels",			&get_levels, return_stl_iterator),
-
-		class_<CVertex>("GameGraph__CVertex")
+			.def("levels",			&get_levels, return_stl_iterator)
+];
+module(L)
+[
+class_<CVertex>("GameGraph__CVertex")
 			.def("level_point",		&CVertex__level_point)
 			.def("game_point",		&CVertex__game_point)
 			.def("level_id",		&CVertex::level_id)
 			.def("level_vertex_id",	&CVertex::level_vertex_id)
-	];
+];
+
 }

@@ -211,10 +211,10 @@ void CStateGroupEatAbstract::setup_substates()
 
 		// Определить позицию ближайшей боны у трупа
 		Fvector nearest_bone_pos;
-		const CEntityAlive *corpse = object->EatedCorpse;
-		if ((corpse->m_pPhysicsShell == NULL) || (!corpse->m_pPhysicsShell->isActive())) {
-			nearest_bone_pos	= corpse->Position(); 
-		} else nearest_bone_pos = object->character_physics_support()->movement()->PHCaptureGetNearestElemPos(corpse);
+		const CEntityAlive *_corpse = object->EatedCorpse;
+		if ((_corpse->m_pPhysicsShell == NULL) || (!_corpse->m_pPhysicsShell->isActive())) {
+			nearest_bone_pos	= _corpse->Position(); 
+		} else nearest_bone_pos = object->character_physics_support()->movement()->PHCaptureGetNearestElemPos(_corpse);
 
 		SStateDataMoveToPoint data;
 		data.point			= nearest_bone_pos;
@@ -281,10 +281,10 @@ void CStateGroupEatAbstract::setup_substates()
 
 		// Определить позицию ближайшей боны у трупа
 		Fvector nearest_bone_pos;
-		const CEntityAlive *corpse = object->EatedCorpse;
+		const CEntityAlive *_corpse = object->EatedCorpse;
 
 		#ifdef DEBUG
-			if ( !corpse )
+			if ( !_corpse )
 			{
 				debug::text_tree tree;
 				object->add_debug_info(tree);
@@ -293,9 +293,9 @@ void CStateGroupEatAbstract::setup_substates()
 			}
 		#endif //#ifdef DEBUG
 
-		if ( (corpse->m_pPhysicsShell == NULL) || (!corpse->m_pPhysicsShell->isActive()) ) {
-			nearest_bone_pos	= corpse->Position();
-		} else nearest_bone_pos = object->character_physics_support()->movement()->PHCaptureGetNearestElemPos(corpse);
+		if ( (_corpse->m_pPhysicsShell == NULL) || (!_corpse->m_pPhysicsShell->isActive()) ) {
+			nearest_bone_pos	= _corpse->Position();
+		} else nearest_bone_pos = object->character_physics_support()->movement()->PHCaptureGetNearestElemPos(_corpse);
 
 		SStateDataMoveToPoint data;
 		data.point			= nearest_bone_pos;

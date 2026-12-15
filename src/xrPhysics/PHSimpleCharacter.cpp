@@ -868,13 +868,13 @@ bool CPHSimpleCharacter::ValidateWalkOnObject()
 }
 bool CPHSimpleCharacter::ValidateWalkOnMesh()
 {
-	Fvector AABB,AABB_forbid,center,center_forbid,accel_add,accel;
+	Fvector _AABB,AABB_forbid,center,center_forbid,accel_add,accel;
 	
-	AABB.x=m_radius;
-	AABB.y=m_radius;
-	AABB.z=m_radius;
+	_AABB.x=m_radius;
+	_AABB.y=m_radius;
+	_AABB.z=m_radius;
 
-	AABB_forbid.set(AABB);
+	AABB_forbid.set(_AABB);
 	//AABB_forbid.x*=0.7f;
 	//AABB_forbid.z*=0.7f;
 	AABB_forbid.y+=m_radius;
@@ -887,7 +887,7 @@ bool CPHSimpleCharacter::ValidateWalkOnMesh()
 	accel_add.mul(CHWON_ACCLEL_SHIFT/mag);
 	accel.set(accel_add);
 	accel.div(CHWON_ACCLEL_SHIFT);
-	AABB.mul(CHWON_AABB_FACTOR);
+	_AABB.mul(CHWON_AABB_FACTOR);
 	GetPosition(center);
 	center.add(accel_add);
 	center_forbid.set(center);
@@ -900,7 +900,7 @@ bool CPHSimpleCharacter::ValidateWalkOnMesh()
 	query.set		(center_forbid,center_forbid);
 	query.grow		(AABB_forbid				);
 	tmp.set			(center,center				);
-	tmp.grow		(AABB						);
+	tmp.grow		(_AABB						);
 	query.merge		(tmp);
 	query.get_CD	(q_c,q_d);
 

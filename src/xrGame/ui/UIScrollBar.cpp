@@ -230,13 +230,13 @@ bool CUIScrollBar::OnMouseDown( int mouse_btn )
 }
 bool CUIScrollBar::OnMouseDownEx()
 {
-	Fvector2 cursor_pos = GetUICursor().GetCursorPosition();
+	Fvector2 _cursor_pos = GetUICursor().GetCursorPosition();
 	Frect    box_rect, dec_rect, inc_rect;
 	m_ScrollBox->GetAbsoluteRect(box_rect);
 	m_DecButton->GetAbsoluteRect(dec_rect);
 	m_IncButton->GetAbsoluteRect(inc_rect);
 
-	if ( dec_rect.in(cursor_pos) && (m_mouse_state != 2) )
+	if ( dec_rect.in(_cursor_pos) && (m_mouse_state != 2) )
 	{
 		TryScrollDec();
 		m_mouse_state = 1;

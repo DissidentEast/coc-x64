@@ -50,8 +50,8 @@ void game_sv_GameState::script_register(lua_State *L)
 {
 
 	module(L,"game")
-	[
-	class_< xrTime >("CTime")
+[
+class_< xrTime >("CTime")
 		.enum_("date_format")
 		[
 			value("DateToDay",		int(InventoryUtilities::edpDateToDay)),
@@ -84,10 +84,19 @@ void game_sv_GameState::script_register(lua_State *L)
 		.def("set"					,&xrTime::set)
 		.def("get"					,&xrTime::get, out_value(_2) + out_value(_3) + out_value(_4) + out_value(_5) + out_value(_6) + out_value(_7) + out_value(_8))
 		.def("dateToString"			,&xrTime::dateToString)
-		.def("timeToString"			,&xrTime::timeToString),
-		// declarations
-		def("time",					get_time),
-		def("get_game_time",		get_time_struct),
+		.def("timeToString"			,&xrTime::timeToString)
+];
+module(L,"game")
+[
+// declarations
+		def("time",					get_time)
+];
+module(L,"game")
+[
+def("get_game_time",		get_time_struct)
+];
+module(L,"game")
+[
 //		def("get_surge_time",	Game::get_surge_time),
 //		def("get_object_by_name",Game::get_object_by_name),
 	
@@ -110,17 +119,25 @@ void game_sv_GameState::script_register(lua_State *L)
 
 	.def("GenerateGameMessage",	&game_sv_GameState::GenerateGameMessage)
 	.def("getRP",				&game_sv_GameState::getRP)
-	.def("getRPcount",			&game_sv_GameState::getRPcount),
+	.def("getRPcount",			&game_sv_GameState::getRPcount)
+];
+module(L,"game")
+[
+def("start_tutorial",		&start_tutorial)
+];
+module(L,"game")
+[
+def("has_active_tutorial",	&has_active_tutotial)
+];
+module(L,"game")
+[
+def("translate_string",		&translate_string)
+];
 
-	def("start_tutorial",		&start_tutorial),
-	def("has_active_tutorial",	&has_active_tutotial),
-	def("translate_string",		&translate_string)
-
-	];
 	
 	module(L)
-	[
-	class_<enum_exporter<EGamePlayerFlags> >("game_player_flags")
+[
+class_<enum_exporter<EGamePlayerFlags> >("game_player_flags")
 		.enum_("flags")
 		[
 			value("GAME_PLAYER_FLAG_LOCAL",						int(GAME_PLAYER_FLAG_LOCAL)),
@@ -128,9 +145,11 @@ void game_sv_GameState::script_register(lua_State *L)
 			value("GAME_PLAYER_FLAG_VERY_VERY_DEAD",			int(GAME_PLAYER_FLAG_VERY_VERY_DEAD)),
 			value("GAME_PLAYER_FLAG_SPECTATOR",					int(GAME_PLAYER_FLAG_SPECTATOR)),
 			value("GAME_PLAYER_FLAG_SCRIPT_BEGINS_FROM",		int(GAME_PLAYER_FLAG_SCRIPT_BEGINS_FROM))
-		],
-
-	class_<enum_exporter<EGamePhases> >("game_phases")
+		]
+];
+module(L)
+[
+class_<enum_exporter<EGamePhases> >("game_phases")
 		.enum_("phases")
 		[
 			value("GAME_PHASE_NONE",							int(GAME_PHASE_NONE)),
@@ -140,9 +159,11 @@ void game_sv_GameState::script_register(lua_State *L)
 			value("GAME_PHASE_TEAM2_SCORES",					int(GAME_PHASE_TEAM2_SCORES)),
 			value("GAME_PHASE_TEAMS_IN_A_DRAW",					int(GAME_PHASE_TEAMS_IN_A_DRAW)),
 			value("GAME_PHASE_SCRIPT_BEGINS_FROM",				int(GAME_PHASE_SCRIPT_BEGINS_FROM))
-		],
-
-	class_<enum_exporter<EGameMessages> >("game_messages")
+		]
+];
+module(L)
+[
+class_<enum_exporter<EGameMessages> >("game_messages")
 		.enum_("messages")
 		[
 			value("GAME_EVENT_PLAYER_READY",					int(GAME_EVENT_PLAYER_READY)),
@@ -168,7 +189,6 @@ void game_sv_GameState::script_register(lua_State *L)
 			value("GAME_EVENT_SKIN_MENU_CLOSED",				int(GAME_EVENT_SKIN_MENU_CLOSED)),
 			value("GAME_EVENT_SCRIPT_BEGINS_FROM",				int(GAME_EVENT_SCRIPT_BEGINS_FROM))
 		]
+];
 
-	
-	];
 }

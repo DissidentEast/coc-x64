@@ -16,14 +16,17 @@ using namespace luabind;
 void CActor::script_register(lua_State *L)
 {
 	module(L)
-	[
-		class_<CActor,CGameObject>("CActor")
+[
+class_<CActor,CGameObject>("CActor")
 			.def(constructor<>())
 			
 #ifndef	BENCHMARK_BUILD
-		,
-		class_<CLevelChanger,CGameObject>("CLevelChanger")
+];
+module(L)
+[
+class_<CLevelChanger,CGameObject>("CLevelChanger")
 			.def(constructor<>())
 #endif	//	BENCHMARK_BUILD
-	];
+];
+
 }

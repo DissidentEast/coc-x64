@@ -87,8 +87,8 @@ void CUISequenceSimpleItem::Load(CUIXml* xml, int idx)
 	for(int _idx=0; _idx<actions_count; ++_idx)
 	{
 		SActionItem& itm			= m_actions[_idx];
-		LPCSTR str					= xml->ReadAttrib("action", _idx, "id");
-		itm.m_action				= action_name_to_id(str);
+		LPCSTR _str					= xml->ReadAttrib("action", _idx, "id");
+		itm.m_action				= action_name_to_id(_str);
 		itm.m_bfinalize				= !!xml->ReadAttribInt("action", _idx, "finalize", FALSE);
 		itm.m_functor				= xml->Read(xml->GetLocalRoot(), "action", _idx, "");
 	}

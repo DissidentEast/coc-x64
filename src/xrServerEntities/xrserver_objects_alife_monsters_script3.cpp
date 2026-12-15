@@ -85,12 +85,15 @@ void CSE_ALifeCreatureAbstract::script_register(lua_State *L)
 
 void CSE_ALifeOnlineOfflineGroup::script_register(lua_State *L)
 {
-	module(L)[
-		class_< MEMBERS::value_type >( "MEMBERS__value_type" )
+	module(L)
+[
+class_< MEMBERS::value_type >( "MEMBERS__value_type" )
 			.def_readonly("id", 	&MEMBERS::value_type::first )
-			.def_readonly("object",	&MEMBERS::value_type::second ),
-
-		luabind_class_online_offline_group2(
+			.def_readonly("object",	&MEMBERS::value_type::second )
+];
+module(L)
+[
+luabind_class_online_offline_group2(
 			CSE_ALifeOnlineOfflineGroup,
 			"cse_alife_online_offline_group",
 			CSE_ALifeDynamicObject,
@@ -107,5 +110,6 @@ void CSE_ALifeOnlineOfflineGroup::script_register(lua_State *L)
 		.def("force_change_position",&CSE_ALifeOnlineOfflineGroup::force_change_position)
 		//.def("force_change_game_vertex_id", &CSE_ALifeOnlineOfflineGroup::force_change_game_vertex_id)
 #endif //#ifdef XRGAME_EXPORTS
-	];
+];
+
 }

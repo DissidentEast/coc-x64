@@ -100,13 +100,13 @@ void CUIActorMenu::InitDeadBodySearchMode()
 		known_info_registry.registry().init		(m_pPartnerInvOwner->object_id());
 		KNOWN_INFO_VECTOR& known_infos			= known_info_registry.registry().objects();
 
-		KNOWN_INFO_VECTOR_IT it					= known_infos.begin();
-		for(int i=0;it!=known_infos.end();++it,++i)
+		KNOWN_INFO_VECTOR_IT _it					= known_infos.begin();
+		for(int i=0;_it!=known_infos.end();++_it,++i)
 		{
 			NET_Packet					P;
 			CGameObject::u_EventGen		(P,GE_INFO_TRANSFER, m_pActorInvOwner->object_id());
 			P.w_u16						(0);
-			P.w_stringZ					(*it);
+			P.w_stringZ					(*_it);
 			P.w_u8						(1);
 			CGameObject::u_EventSend	(P);
 		}

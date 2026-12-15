@@ -574,7 +574,7 @@ static int oc_mcenc_ysad_halfpel_mbrefine(const oc_enc_ctx *_enc,int _mbi,
     mvoffset1=mvoffset_base+(dx&~xmask)+(offset_y[site]&~ymask);
     err=oc_sad16_halfpel(_enc,frag_buf_offs,fragis,
      mvoffset0,mvoffset1,src,ref,ystride,_best_err);
-    if(err<_best_err){
+    if((ogg_uint32_t)err<_best_err){
       _best_err=err;
       best_site=site;
     }
@@ -629,7 +629,7 @@ static unsigned oc_mcenc_ysatd_halfpel_mbrefine(const oc_enc_ctx *_enc,
     mvoffset1=mvoffset_base+(dx&~xmask)+(offset_y[site]&~ymask);
     err=oc_satd16_halfpel(_enc,frag_buf_offs,fragis,
      mvoffset0,mvoffset1,src,ref,ystride,_best_err);
-    if(err<_best_err){
+    if((ogg_uint32_t)err<_best_err){
       _best_err=err;
       best_site=site;
     }
@@ -683,7 +683,7 @@ static int oc_mcenc_ysad_halfpel_brefine(const oc_enc_ctx *_enc,
     mvoffset1=mvoffset_base+(dx&~xmask)+(_offset_y[site]&~ymask);
     err=oc_enc_frag_sad2_thresh(_enc,_src,
      _ref+mvoffset0,_ref+mvoffset1,ystride,_best_err);
-    if(err<_best_err){
+    if((ogg_uint32_t)err<_best_err){
       _best_err=err;
       best_site=site;
     }
@@ -725,7 +725,7 @@ static unsigned oc_mcenc_ysatd_halfpel_brefine(const oc_enc_ctx *_enc,
     mvoffset1=mvoffset_base+(dx&~xmask)+(_offset_y[site]&~ymask);
     err=oc_enc_frag_satd2_thresh(_enc,_src,
      _ref+mvoffset0,_ref+mvoffset1,_ystride,_best_err);
-    if(err<_best_err){
+    if((ogg_uint32_t)err<_best_err){
       _best_err=err;
       best_site=site;
     }

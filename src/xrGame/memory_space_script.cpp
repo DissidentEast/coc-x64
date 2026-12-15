@@ -57,11 +57,14 @@ Fvector CDangerObject__position	(const CDangerObject *_self)
 void CMemoryInfo::script_register(lua_State *L)
 {
 	module(L)
-	[
+[
 #if 1//def USE_ORIENTATION
 		class_<SRotation>("rotation")
 			.def_readwrite("yaw",			&SRotation::yaw)
-			.def_readwrite("pitch",			&SRotation::pitch),
+			.def_readwrite("pitch",			&SRotation::pitch)
+];
+module(L)
+[
 #endif
 			
 		class_<MemorySpace::SObjectParams>("object_params")
@@ -69,9 +72,11 @@ void CMemoryInfo::script_register(lua_State *L)
 			.def_readonly("orientation",	&MemorySpace::SObjectParams::m_orientation)
 #endif
 			.def_readonly("level_vertex",	&MemorySpace::SObjectParams::m_level_vertex_id)
-			.def_readonly("position",		&MemorySpace::SObjectParams::m_position),
-			
-		class_<MemorySpace::SMemoryObject>("memory_object")
+			.def_readonly("position",		&MemorySpace::SObjectParams::m_position)
+];
+module(L)
+[
+class_<MemorySpace::SMemoryObject>("memory_object")
 #ifdef USE_GAME_TIME
 			.def_readonly("game_time",		&MemorySpace::SMemoryObject::m_game_time)
 #endif
@@ -93,43 +98,57 @@ void CMemoryInfo::script_register(lua_State *L)
 #ifdef USE_UPDATE_COUNT
 			.def_readonly("update_count",	&MemorySpace::SMemoryObject::m_update_count)
 #endif
-			,
-
-		class_<MemorySpace::CMemoryObject<CEntityAlive>,MemorySpace::SMemoryObject>("entity_memory_object")
+];
+module(L)
+[
+class_<MemorySpace::CMemoryObject<CEntityAlive>,MemorySpace::SMemoryObject>("entity_memory_object")
 			.def_readonly("object_info",	&MemorySpace::CMemoryObject<CEntityAlive>::m_object_params)
 			.def_readonly("self_info",		&MemorySpace::CMemoryObject<CEntityAlive>::m_self_params)
-			.def("object",					&get_memory_object<CEntityAlive>),
-
-		class_<MemorySpace::CMemoryObject<CGameObject>,MemorySpace::SMemoryObject>("game_memory_object")
+			.def("object",					&get_memory_object<CEntityAlive>)
+];
+module(L)
+[
+class_<MemorySpace::CMemoryObject<CGameObject>,MemorySpace::SMemoryObject>("game_memory_object")
 			.def_readonly("object_info",	&MemorySpace::CMemoryObject<CGameObject>::m_object_params)
 			.def_readonly("self_info",		&MemorySpace::CMemoryObject<CGameObject>::m_self_params)
-			.def("object",					&get_memory_object<CGameObject>),
-
-		class_<MemorySpace::CHitObject,MemorySpace::CMemoryObject<CEntityAlive> >("hit_memory_object")
+			.def("object",					&get_memory_object<CGameObject>)
+];
+module(L)
+[
+class_<MemorySpace::CHitObject,MemorySpace::CMemoryObject<CEntityAlive> >("hit_memory_object")
 			.def_readonly("direction",		&MemorySpace::CHitObject::m_direction)
 			.def_readonly("bone_index",		&MemorySpace::CHitObject::m_bone_index)
-			.def_readonly("amount",			&MemorySpace::CHitObject::m_amount),
-		
-		class_<MemorySpace::CVisibleObject,MemorySpace::CMemoryObject<CGameObject> >("visible_memory_object")
+			.def_readonly("amount",			&MemorySpace::CHitObject::m_amount)
+];
+module(L)
+[
+class_<MemorySpace::CVisibleObject,MemorySpace::CMemoryObject<CGameObject> >("visible_memory_object")
 //			.def("visible",					&MemorySpace_CVisibleObject_visible)
-			,
-
-		class_<MemorySpace::CMemoryInfo,MemorySpace::CVisibleObject>("memory_info")
+];
+module(L)
+[
+class_<MemorySpace::CMemoryInfo,MemorySpace::CVisibleObject>("memory_info")
 			.def_readonly("visual_info",	&MemorySpace::CMemoryInfo::m_visual_info)
 			.def_readonly("sound_info",		&MemorySpace::CMemoryInfo::m_sound_info)
-			.def_readonly("hit_info",		&MemorySpace::CMemoryInfo::m_hit_info),
-
-		class_<MemorySpace::CSoundObject,MemorySpace::CMemoryObject<CGameObject> >("sound_memory_object")
+			.def_readonly("hit_info",		&MemorySpace::CMemoryInfo::m_hit_info)
+];
+module(L)
+[
+class_<MemorySpace::CSoundObject,MemorySpace::CMemoryObject<CGameObject> >("sound_memory_object")
 			.def("type",					&MemorySpace::CSoundObject::sound_type)
-			.def_readonly("power",			&MemorySpace::CSoundObject::m_power),
-
-		class_<MemorySpace::CNotYetVisibleObject>("not_yet_visible_object")
+			.def_readonly("power",			&MemorySpace::CSoundObject::m_power)
+];
+module(L)
+[
+class_<MemorySpace::CNotYetVisibleObject>("not_yet_visible_object")
 			.def_readonly("value",			&MemorySpace::CNotYetVisibleObject::m_value)
-			.def("object",					&not_yet_visible_object),
-
-		class_<CDangerObject>("danger_object")
+			.def("object",					&not_yet_visible_object)
+];
+module(L)
+[
+class_<CDangerObject>("danger_object")
 			.enum_("danger_type")
-			[
+			[{
 				value("bullet_ricochet",	CDangerObject::eDangerTypeBulletRicochet),
 				value("attack_sound",		CDangerObject::eDangerTypeAttackSound),
 				value("entity_attacked",	CDangerObject::eDangerTypeEntityAttacked),
@@ -138,13 +157,13 @@ void CMemoryInfo::script_register(lua_State *L)
 				value("attacked",			CDangerObject::eDangerTypeAttacked),
 				value("grenade",			CDangerObject::eDangerTypeGrenade),
 				value("enemy_sound",		CDangerObject::eDangerTypeEnemySound)
-			]
+			}]
 			.enum_("danger_perceive_type")
-			[
+			[{
 				value("visual",				CDangerObject::eDangerPerceiveTypeVisual),
 				value("sound",				CDangerObject::eDangerPerceiveTypeSound),
 				value("hit",				CDangerObject::eDangerPerceiveTypeHit)
-			]
+			}]
 			.def(							const_self == other<CDangerObject>())
 			.def("position",				&CDangerObject__position)
 			.def("time",					&CDangerObject::time)
@@ -152,5 +171,6 @@ void CMemoryInfo::script_register(lua_State *L)
 			.def("perceive_type",			&CDangerObject::perceive_type)
 			.def("object",					&CDangerObject_object)
 			.def("dependent_object",		&CDangerObject_dependent_object)
-	];
+];
+
 }

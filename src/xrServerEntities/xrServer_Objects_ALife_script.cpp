@@ -15,15 +15,20 @@ using namespace luabind;
 #pragma optimize("s",on)
 void CSE_ALifeSchedulable::script_register(lua_State *L)
 {
-	module(L)[
-		class_<IPureSchedulableObject>
-			("ipure_schedulable_object"),
+	module(L)
+[
+class_<IPureSchedulableObject>
+			("ipure_schedulable_object")
+];
+module(L)
+[
 //			.def(		constructor<>()),
 		
 		class_<CSE_ALifeSchedulable,IPureSchedulableObject>
 			("cse_alife_schedulable")
 //			.def(		constructor<LPCSTR>())
-	];
+];
+
 }
 
 void CSE_ALifeGraphPoint::script_register(lua_State *L)

@@ -46,24 +46,26 @@ void UIRegistrator::script_register(lua_State *L)
 	CUIActorMenu::script_register(L);
 
 	module(L)
-	[
-
-		class_<CGameFont>("CGameFont")
+[
+class_<CGameFont>("CGameFont")
 			.enum_("EAligment")
-			[
+			[{
 				value("alLeft",						int(CGameFont::alLeft)),
 				value("alRight",					int(CGameFont::alRight)),
 				value("alCenter",					int(CGameFont::alCenter))
-			],
-
-
-		class_<Patch_Dawnload_Progress>("Patch_Dawnload_Progress")
+			}]
+];
+module(L)
+[
+class_<Patch_Dawnload_Progress>("Patch_Dawnload_Progress")
 			.def("GetInProgress",	&Patch_Dawnload_Progress::GetInProgress)
 			.def("GetStatus",		&Patch_Dawnload_Progress::GetStatus)
 			.def("GetFlieName",		&Patch_Dawnload_Progress::GetFlieName)
-			.def("GetProgress",		&Patch_Dawnload_Progress::GetProgress),
-
-		class_<CMainMenu>("CMainMenu")
+			.def("GetProgress",		&Patch_Dawnload_Progress::GetProgress)
+];
+module(L)
+[
+class_<CMainMenu>("CMainMenu")
 			.def("GetPatchProgress",		&CMainMenu::GetPatchProgress)
 			.def("CancelDownload",			&CMainMenu::CancelDownload)
 			.def("ValidateCDKey",			&CMainMenu::ValidateCDKey)
@@ -74,7 +76,8 @@ void UIRegistrator::script_register(lua_State *L)
 			.def("GetLoginMngr",			&CMainMenu::GetLoginMngr)
 			.def("GetAccountMngr",			&CMainMenu::GetAccountMngr)
 			.def("GetProfileStore",			&CMainMenu::GetProfileStore)
-	];
+];
+
 
 	module(L,"main_menu")
 	[

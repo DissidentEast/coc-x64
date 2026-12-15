@@ -52,16 +52,20 @@ extern u16	script_server_object_version	();
 void CScriptNetPacket::script_register(lua_State *L)
 {
 	module(L)
-	[
-		def("script_server_object_version", &script_server_object_version),
-		
-		class_<ClientID>("ClientID")
+[
+def("script_server_object_version", &script_server_object_version)
+];
+module(L)
+[
+class_<ClientID>("ClientID")
 			.def(					constructor<>()				)
 			.def("value",			&ClientID::value			)
 			.def("set",				&ClientID::set				)
-			.def(self == other<ClientID>()),
-
-		class_<NET_Packet>("net_packet")
+			.def(self == other<ClientID>())
+];
+module(L)
+[
+class_<NET_Packet>("net_packet")
 			.def(					constructor<>()				)
 			.def("w_begin",			&NET_Packet::w_begin		)
 //			.def("w",				&NET_Packet::w				)
@@ -127,6 +131,6 @@ void CScriptNetPacket::script_register(lua_State *L)
 			.def("r_elapsed",		&NET_Packet::r_elapsed		)
 			.def("r_advance",		&NET_Packet::r_advance		)
 			.def("r_eof",			&r_eof						)
+];
 
-	];
 }

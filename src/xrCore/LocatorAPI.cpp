@@ -258,9 +258,9 @@ void CLocatorAPI::Register(LPCSTR name, u32 vfs, u32 crc, u32 ptr, u32 size_real
             desc.size_real = 0;
             desc.size_compressed = 0;
             desc.modif = u32(-1);
-            std::pair<files_it, bool> I = m_files.insert(desc);
+            std::pair<files_it, bool> _I = m_files.insert(desc);
 
-            R_ASSERT(I.second);
+            R_ASSERT(_I.second);
         }
         xr_strcpy(temp, sizeof(temp), folder);
         if (xr_strlen(temp)) temp[xr_strlen(temp) - 1] = 0;
@@ -1460,7 +1460,7 @@ BOOL CLocatorAPI::dir_delete(LPCSTR path, LPCSTR nm, BOOL remove_files)
             {
                 // const char* entry_begin = entry.name+base_len;
                 if (!remove_files) return FALSE;
-                unlink(entry.name);
+                _unlink(entry.name);
                 m_files.erase(cur_item);
             }
             else
@@ -1493,7 +1493,7 @@ void CLocatorAPI::file_delete(LPCSTR path, LPCSTR nm)
     if (I != m_files.end())
     {
         // remove file
-        unlink(I->name);
+        _unlink(I->name);
         char* str = LPSTR(I->name);
         xr_free(str);
         m_files.erase(I);
@@ -1527,7 +1527,7 @@ void CLocatorAPI::file_rename(LPCSTR src, LPCSTR dest, bool bOwerwrite)
         if (D != m_files.end())
         {
             if (!bOwerwrite) return;
-            unlink(D->name);
+            _unlink(D->name);
             char* str = LPSTR(D->name);
             xr_free(str);
             m_files.erase(D);
@@ -1699,7 +1699,7 @@ BOOL CLocatorAPI::can_write_to_folder(LPCSTR path)
         else
         {
             fclose(hf);
-            unlink(temp);
+            _unlink(temp);
             return TRUE;
         }
     }

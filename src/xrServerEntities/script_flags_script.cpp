@@ -57,7 +57,7 @@ void one(T *self)
 void CScriptFlags::script_register(lua_State *L)
 {
 	module(L)
-	[
+[
 //		class_<Flags8>		("flags8")
 //			.def(			constructor<>())
 //			.def("get",		&Flags8::get)
@@ -98,9 +98,11 @@ void CScriptFlags::script_register(lua_State *L)
 			.def("is_any",	&is_any<Flags16>)
 			.def("test",	&test<Flags16>)
 			.def("equal",	(bool (*)(Flags16*,const Flags16&))(&equal<Flags16>))
-			.def("equal",	(bool (*)(Flags16*,const Flags16&,const Flags16::TYPE))(&equal<Flags16>)),
-
-		class_<Flags32>		("flags32")
+			.def("equal",	(bool (*)(Flags16*,const Flags16&,const Flags16::TYPE))(&equal<Flags16>))
+];
+module(L)
+[
+class_<Flags32>		("flags32")
 			.def(			constructor<>())
 			.def("get",		&Flags32::get)
 			.def("zero",	&Flags32::zero)
@@ -120,5 +122,6 @@ void CScriptFlags::script_register(lua_State *L)
 			.def("test",	&test<Flags32>)
 			.def("equal",	(bool (*)(Flags32*,const Flags32&))(&equal<Flags32>))
 			.def("equal",	(bool (*)(Flags32*,const Flags32&,const Flags32::TYPE))(&equal<Flags32>))
-	];
+];
+
 }

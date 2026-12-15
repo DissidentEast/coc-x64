@@ -113,10 +113,12 @@ float evaluate(CEF_Storage *ef_storage, LPCSTR function, CSE_ALifeObject *_arg0)
 void CEF_Storage::script_register(lua_State *L)
 {
 	module(L)
-	[
-		def("ef_storage",&ef_storage),
-
-		class_<CEF_Storage>("cef_storage")
+[
+def("ef_storage",&ef_storage)
+];
+module(L)
+[
+class_<CEF_Storage>("cef_storage")
 			.def("evaluate",	(float (*)(CEF_Storage*,LPCSTR,CScriptGameObject*))(&evaluate))
 			.def("evaluate",	(float (*)(CEF_Storage*,LPCSTR,CScriptGameObject*,CScriptGameObject*))(&evaluate))
 			.def("evaluate",	(float (*)(CEF_Storage*,LPCSTR,CScriptGameObject*,CScriptGameObject*,CScriptGameObject*))(&evaluate))
@@ -125,5 +127,6 @@ void CEF_Storage::script_register(lua_State *L)
 			.def("evaluate",	(float (*)(CEF_Storage*,LPCSTR,CSE_ALifeObject*,CSE_ALifeObject*))(&evaluate))
 			.def("evaluate",	(float (*)(CEF_Storage*,LPCSTR,CSE_ALifeObject*,CSE_ALifeObject*,CSE_ALifeObject*))(&evaluate))
 			.def("evaluate",	(float (*)(CEF_Storage*,LPCSTR,CSE_ALifeObject*,CSE_ALifeObject*,CSE_ALifeObject*,CSE_ALifeObject*))(&evaluate))
-	];
+];
+
 }

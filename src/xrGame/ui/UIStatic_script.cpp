@@ -9,17 +9,18 @@ using namespace luabind;
 void CUIStatic::script_register(lua_State *L)
 {
 	module(L)
-	[
-		class_<CUILines>("CUILines")
+[
+class_<CUILines>("CUILines")
 		.def("SetFont",				&CUILines::SetFont)
 		.def("SetText",				&CUILines::SetText)
 		.def("SetTextST",			&CUILines::SetTextST)
 		.def("GetText",				&CUILines::GetText)
 		.def("SetElipsis",			&CUILines::SetEllipsis)
-		.def("SetTextColor",		&CUILines::SetTextColor),
-
-
-		class_<CUIStatic, CUIWindow>("CUIStatic")
+		.def("SetTextColor",		&CUILines::SetTextColor)
+];
+module(L)
+[
+class_<CUIStatic, CUIWindow>("CUIStatic")
 		.def(						constructor<>())
 		.def("SetTextureColor", &CUIStatic::SetTextureColor)
 		.def("GetTextureColor", &CUIStatic::GetTextureColor)
@@ -30,9 +31,11 @@ void CUIStatic::script_register(lua_State *L)
 		.def("InitTexture",			&CUIStatic::InitTexture )
 		.def("SetTextureRect",		&CUIStatic::SetTextureRect_script)
 		.def("SetStretchTexture",	&CUIStatic::SetStretchTexture)
-		.def("GetTextureRect",		&CUIStatic::GetTextureRect_script),
-
-		class_<CUITextWnd, CUIWindow>("CUITextWnd")
+		.def("GetTextureRect",		&CUIStatic::GetTextureRect_script)
+];
+module(L)
+[
+class_<CUITextWnd, CUIWindow>("CUITextWnd")
 		.def(						constructor<>())
 		.def("AdjustHeightToText",	&CUITextWnd::AdjustHeightToText)
 		.def("AdjustWidthToText",	&CUITextWnd::AdjustWidthToText)
@@ -47,10 +50,14 @@ void CUIStatic::script_register(lua_State *L)
 		.def("SetTextAlignment",	&CUITextWnd::SetTextAlignment)
 		.def("SetVTextAlignment",	&CUITextWnd::SetVTextAlignment)
 		.def("SetEllipsis",			&CUITextWnd::SetEllipsis)
-		.def("SetTextOffset",		&CUITextWnd::SetTextOffset),
+		.def("SetTextOffset",		&CUITextWnd::SetTextOffset)
+];
+module(L)
+[
 //		.def("",					&CUITextWnd::)
 
 		class_<CUISleepStatic, CUIStatic>("CUISleepStatic")
 		.def(						constructor<>())
-	];
+];
+
 }

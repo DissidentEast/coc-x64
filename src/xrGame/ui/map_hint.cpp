@@ -150,26 +150,26 @@ void CUIMapLocationHint::SetInfoTask(CGameTask* task)
 		m_info["t_icon"]->Show( true );
 		float w = m_info["t_time"]->GetWidth();
 
-		Fvector2 pos = m_info["t_icon"]->GetWndPos();
-		pos.x = m_posx_icon;
-		m_info["t_icon"]->SetWndPos( pos );
+		Fvector2 _pos = m_info["t_icon"]->GetWndPos();
+		_pos.x = m_posx_icon;
+		m_info["t_icon"]->SetWndPos( _pos );
 		
-		pos	  = m_info["t_caption"]->GetWndPos();
-		pos.x = m_posx_caption;
-		m_info["t_caption"]->SetWndPos( pos );
+		_pos	  = m_info["t_caption"]->GetWndPos();
+		_pos.x = m_posx_caption;
+		m_info["t_caption"]->SetWndPos( _pos );
 		m_info["t_caption"]->SetWidth( w );
 
-		pos   = m_info["t_time"]->GetWndPos();
-		pos.x = m_posx_caption;
-		m_info["t_time"]->SetWndPos( pos );
+		_pos   = m_info["t_time"]->GetWndPos();
+		_pos.x = m_posx_caption;
+		m_info["t_time"]->SetWndPos( _pos );
 		
-		pos   = m_info["t_time_rem"]->GetWndPos();
-		pos.x = m_posx_caption;
-		m_info["t_time_rem"]->SetWndPos( pos );
+		_pos   = m_info["t_time_rem"]->GetWndPos();
+		_pos.x = m_posx_caption;
+		m_info["t_time_rem"]->SetWndPos( _pos );
 
-		pos   = m_info["t_hint_text"]->GetWndPos();
-		pos.y = _max( pos.y, m_info["t_icon"]->GetWndPos().y + m_info["t_icon"]->GetWndSize().y + 7 );
-		m_info["t_hint_text"]->SetWndPos( pos );
+		_pos   = m_info["t_hint_text"]->GetWndPos();
+		_pos.y = _max( _pos.y, m_info["t_icon"]->GetWndPos().y + m_info["t_icon"]->GetWndSize().y + 7 );
+		m_info["t_hint_text"]->SetWndPos( _pos );
 	}
 
 	pos.x = m_info["t_hint_text"]->GetWndPos().x + m_info["t_hint_text"]->GetWndSize().x + 20.0f;

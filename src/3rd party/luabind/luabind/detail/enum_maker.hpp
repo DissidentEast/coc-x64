@@ -26,6 +26,7 @@
 
 #include <vector>
 #include <string>
+#include <initializer_list>
 
 #include <luabind/config.hpp>
 #include <luabind/detail/class_rep.hpp>
@@ -114,6 +115,19 @@ namespace luabind
 			From& operator[](const value_vector& values)
 			{
 				for (value_vector::const_iterator i = values.begin(); i != values.end(); ++i)
+				{
+					from_.add_static_constant(i->name_, i->val_);
+				}
+
+				return from_;
+			}
+
+			// C++11 initializer-list form of the subscript above. Call sites use
+			// enum_("name")[{ value(...), value(...), ... }] instead of the
+			// comma-operator value_vector form, which MSVC flags with C4709.
+			From& operator[](std::initializer_list<value> values)
+			{
+				for (typename std::initializer_list<value>::const_iterator i = values.begin(); i != values.end(); ++i)
 				{
 					from_.add_static_constant(i->name_, i->val_);
 				}

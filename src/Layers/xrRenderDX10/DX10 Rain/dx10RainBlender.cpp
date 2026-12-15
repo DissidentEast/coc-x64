@@ -139,10 +139,10 @@ void CBlender_rain::Compile(CBlender_Compile& C)
 	}
 }
 
-void CBlender_rain_msaa::SetDefine( LPCSTR Name, LPCSTR Definition )
+void CBlender_rain_msaa::SetDefine( LPCSTR name, LPCSTR definition )
 {
-   this->Name = Name;
-   this->Definition = Definition;
+   this->Name = name;
+   this->Definition = definition;
 }
 
 void CBlender_rain_msaa::Compile(CBlender_Compile& C)

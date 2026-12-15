@@ -51,9 +51,9 @@ public:
 	PHDynamicData();
 //	virtual ~PHDynamicData();
 	void GetWorldMX(Fmatrix& aTransform){
-			dMatrix3 R;
-			dQtoR(dBodyGetQuaternion(body),R);
-			DMXPStoFMX(R,dBodyGetPosition(body),aTransform);
+			dMatrix3 _R;
+			dQtoR(dBodyGetQuaternion(body),_R);
+			DMXPStoFMX(_R,dBodyGetPosition(body),aTransform);
 			}
 	void GetTGeomWorldMX(Fmatrix& aTransform){
 			if(!transform) return;

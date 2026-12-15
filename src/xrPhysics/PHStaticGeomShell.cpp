@@ -15,8 +15,8 @@
 
 void CPHStaticGeomShell::get_spatial_params()
 {
-	Fvector					AABB;
-	spatialParsFromDGeom	(dSpacedGeometry(),spatial.sphere.P,AABB,spatial.sphere.R);
+	Fvector					_AABB;
+	spatialParsFromDGeom	(dSpacedGeometry(),spatial.sphere.P,_AABB,spatial.sphere.R);
 }
 
 void	CPHStaticGeomShell::PhDataUpdate		(dReal step)
