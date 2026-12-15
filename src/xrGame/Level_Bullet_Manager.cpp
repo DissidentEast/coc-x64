@@ -116,9 +116,12 @@ CBulletManager::CBulletManager()
 #	endif // #ifdef DEBUG
 #else // #ifdef PROFILE_CRITICAL_SECTIONS
 #	ifdef DEBUG
-		: m_thread_id(GetCurrentThreadId())
+		: m_thread_id(GetCurrentThreadId()), pure_relcase(&CBulletManager::ReleaseObject)
 #	endif // #ifdef DEBUG
 #endif // #ifdef PROFILE_CRITICAL_SECTIONS
+#ifndef DEBUG
+	: pure_relcase(&CBulletManager::ReleaseObject)
+#endif
 {
 	m_Bullets.clear			();
 	m_Bullets.reserve		(100);
@@ -131,6 +134,23 @@ CBulletManager::~CBulletManager()
 	m_Events.clear			();
 }
 
+void CBulletManager::ReleaseObject(CObject* Object)
+{
+	const u16 ObjectId = Object->ID();
+	if (ObjectId == u16(-1))
+	{
+		return;
+	}
+
+	// A new object can reuse this ID before the next simulation step.
+	for (_event& Event : m_Events)
+	{
+		if (Event.TargetId == ObjectId)
+		{
+			Event.TargetId = u16(-1);
+		}
+	}
+}
 void CBulletManager::Load		()
 {
 	char const * bullet_manager_sect = "bullet_manager";
@@ -1089,28 +1109,28 @@ void CBulletManager::RegisterEvent			(EventType Type, BOOL _dynamic, SBullet* bu
 		{
 			E.dynamic		= _dynamic			;
 			E.point			= end_point			;
-			E.R				= R					;
+			E.HitRange			= R.range;
+			E.HitElement		= R.element;
 			E.tgt_material	= tgt_material		;
 			
 			ObjectHit( &E.hit_result, bullet, end_point, R, tgt_material, E.normal );
 			
 			if (_dynamic)	
 			{
-				//	E.Repeated = (R.O->ID() == E.bullet.targetID);
-				//	bullet->targetID = R.O->ID();
 
-				E.Repeated = (R.O->ID() == E.bullet.targetID);
+				E.TargetId = R.O->ID();
+				E.Repeated = E.TargetId == E.bullet.targetID;
 				if (GameID() == eGameIDSingle)
 				{
-					bullet->targetID = R.O->ID();
+					bullet->targetID = E.TargetId;
 				}
 				else
 				{
-					if (bullet->targetID != R.O->ID())
+					if (bullet->targetID != E.TargetId)
 					{
 						CGameObject* pGO = smart_cast<CGameObject*>(R.O);
 						if (!pGO || !pGO->BonePassBullet(R.element))
-							bullet->targetID = R.O->ID();						
+							bullet->targetID = E.TargetId;						
 					}
 				}
 			};

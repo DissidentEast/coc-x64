@@ -159,6 +159,12 @@ static void play_object( dxGeomUserData* data, SGameMtlPair* mtl_pair, const dCo
 						VERIFY( data );
 						VERIFY( mtl_pair );
 						VERIFY( c );
+					IPhysicsShellHolder* RefObject = data->ph_ref_object;
+					if (!RefObject || RefObject->ObjectGetDestroy())
+					{
+						return;
+					}
+
 						
 						CPHSoundPlayer* sp=NULL;
 #ifdef	DEBUG

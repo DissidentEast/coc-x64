@@ -458,11 +458,13 @@ CPhysicsShellHolder::PHLoadState(IReader &P)
 	VERIFY(!min.similar(max));
 
 	u16 bones_number=P.r_u16();
+	const bool SameElementCount = bones_number == PHGetSyncItemsNumber();
 	for(u16 i=0;i<bones_number;i++)
 	{
 		SPHNetState state;
 		state.net_Load(P,min,max);
-		PHGetSyncItem(i)->set_State(state);
+		if (SameElementCount)
+			PHGetSyncItem(i)->set_State(state);
 	}
 }
 

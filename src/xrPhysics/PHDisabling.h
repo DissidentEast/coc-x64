@@ -9,6 +9,7 @@ struct SDisableVector
 {
 	Fvector						sum																			;
 	Fvector						previous																	;
+	float						path																		;
 	float						UpdatePrevious				(const Fvector& new_vector)						;
 	float						Update						(const Fvector& new_vector)						;
 	void						Reset						()												;

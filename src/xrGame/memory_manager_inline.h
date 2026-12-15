@@ -27,6 +27,11 @@ IC	void CMemoryManager::fill_enemies	(const xr_vector<T> &objects, const _predic
 template <typename _predicate>
 IC	void CMemoryManager::fill_enemies	(const _predicate &predicate) const
 {
+	if (!visual().objectsPtr())
+	{
+		return;
+	}
+
 	fill_enemies			(visual().objects(),predicate);
 //	fill_enemies			(sound().objects(),predicate);
 //	fill_enemies			(hit().objects(),predicate);

@@ -737,6 +737,9 @@ bool CUIActorMenu::ToBeltScript(CScriptGameObject* GO, bool b_use_cursor_pos)
 
 bool CUIActorMenu::ToBelt(CUICellItem* itm, bool b_use_cursor_pos)
 {
+	if (b_use_cursor_pos && !CUIDragDropListEx::m_drag_item)
+		return false;
+
 	PIItem	iitem						= (PIItem)itm->m_pData;
 	bool b_own_item						= (iitem->parent_id()==m_pActorInvOwner->object_id());
 
@@ -751,11 +754,17 @@ bool CUIActorMenu::ToBelt(CUICellItem* itm, bool b_use_cursor_pos)
 				new_owner					= m_pInventoryBeltList;
 
 		bool _result							= (!b_own_item) || m_pActorInvOwner->inventory().Belt(iitem);
-		(void)_result;
-		VERIFY								(_result);
+		if (!_result)
+			return false;
 		CUICellItem* i						= old_owner->RemoveItem(itm, (old_owner==new_owner) );
 
-		if(b_use_cursor_pos)
+		if (!new_owner)
+		{
+			xr_delete(i);
+			return false;
+		}
+
+				if(b_use_cursor_pos)
 			new_owner->SetItem				(i,old_owner->GetDragItemPosition());
 		else
 			new_owner->SetItem				(i);

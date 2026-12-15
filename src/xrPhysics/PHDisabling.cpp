@@ -8,6 +8,11 @@
 #endif
 
 extern CPHWorld* ph_world;
+static const float disabling_reference_step = 0.01f;
+IC float disabling_step_scale()
+{
+	return disabling_reference_step / fixed_step;
+}
 SDisableVector::SDisableVector()
 {
 	Init();
@@ -18,6 +23,7 @@ SDisableVector::SDisableVector()
 void	SDisableVector::Reset()
 {
 	sum.set(0.f,0.f,0.f);
+	path=0.f;
 }
 
 void	SDisableVector::Init()
@@ -32,7 +38,9 @@ float	SDisableVector::Update(const Fvector& new_vector)
 	dif.sub(new_vector,previous);
 	previous.set(new_vector);
 	sum.add(dif);
-	return dif.magnitude();
+	float mag=dif.magnitude();
+	path+=mag;
+	return mag;
 }
 
 float	SDisableVector::UpdatePrevious(const Fvector& new_vector)
@@ -45,7 +53,7 @@ float	SDisableVector::UpdatePrevious(const Fvector& new_vector)
 
 float	SDisableVector::SumMagnitude()
 {
-	return sum.magnitude();
+	return path;
 }
 
 SDisableUpdateState::SDisableUpdateState()
@@ -101,6 +109,7 @@ void	CBaseDisableData::Disabling()
 	UpdateL1();
 
 	CheckState(m_stateL1);
+	m_stateL1.disable=false;
 
 	if(m_count==0)//ph_world->disable_count==dis_frames//m_count==m_frames
 	{
@@ -140,22 +149,22 @@ void	CPHDisablingBase::UpdateValues(const Fvector &new_pos,const Fvector &new_ve
 
 	if(m_count<m_frames)
 	{
-		float			velocity_param		=	m_mean_velocity		.Update(new_pos)		;
-		float			acceleration_param	=	m_mean_acceleration	.Update(new_vel)		;
+		float			velocity_param		=	m_mean_velocity		.Update(new_pos)		* disabling_step_scale();
+		float			acceleration_param	=	m_mean_acceleration	.Update(new_vel)		* disabling_step_scale();
 		CheckState						(m_stateL1,velocity_param*m_frames,acceleration_param*m_frames)	;
 	}
 	else
 	{
-		float			velocity_param		=	m_mean_velocity		.UpdatePrevious(new_pos)		;
-		float			acceleration_param	=	m_mean_acceleration	.UpdatePrevious(new_vel)		;
+		float			velocity_param		=	m_mean_velocity		.UpdatePrevious(new_pos)		* disabling_step_scale();
+		float			acceleration_param	=	m_mean_acceleration	.UpdatePrevious(new_vel)		* disabling_step_scale();
 		CheckState						(m_stateL1,velocity_param*m_frames,acceleration_param*m_frames)	;
 	}
 }
 void	CPHDisablingBase::UpdateL2()
 {
 					m_stateL2			.	Reset						()							;
-	float			velocity_param		=	m_mean_velocity		.SumMagnitude()/m_frames			;
-	float			acceleration_param	=	m_mean_acceleration	.SumMagnitude()/m_frames			;
+	float			velocity_param		=	m_mean_velocity		.SumMagnitude()/m_frames			* disabling_step_scale();
+	float			acceleration_param	=	m_mean_acceleration	.SumMagnitude()/m_frames			* disabling_step_scale();
 
 	CheckState						(m_stateL2,velocity_param,acceleration_param)					;
 

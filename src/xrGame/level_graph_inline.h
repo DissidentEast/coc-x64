@@ -198,7 +198,8 @@ IC bool CLevelGraph::inside				(const u32 vertex_id, const Fvector &position, co
 IC bool	CLevelGraph::inside				(const u32 vertex_id,	const Fvector2 &position) const
 {
 	int					pxz	= iFloor((position.x - header().box().min.x)/header().cell_size() + .5f)*m_row_length + iFloor((position.y - header().box().min.z)/header().cell_size() + .5f);
-	VERIFY				(pxz < (1 << MAX_NODE_BIT_COUNT) - 1);
+	if (pxz < 0 || pxz >= (1 << MAX_NODE_BIT_COUNT) - 1)
+		return				(false);
 	bool				b = vertex(vertex_id)->position().xz() == u32(pxz);
 	return				(b);
 }

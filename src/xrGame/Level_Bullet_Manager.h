@@ -97,11 +97,14 @@ public:
 										int iShotNum = 0);
 };
 
+#include "../xrEngine/pure_relcase.h"
+
 class CLevel;
 
-class CBulletManager
+class CBulletManager : private pure_relcase
 {
 private:
+	void					ReleaseObject					(CObject* Object);
 	static float const parent_ignore_distance;
 
 private:
@@ -127,7 +130,9 @@ private:
 		SBullet				bullet		;
 		Fvector				normal		;
 		Fvector				point		;
-		collide::rq_result	R			;
+		float					HitRange;
+		int					HitElement;
+		u16					TargetId = u16(-1);
 		u16					tgt_material;
 	};
 	static void CalculateNewVelocity(Fvector & dest_new_vel, Fvector const & old_velocity, float ar, float life_time);

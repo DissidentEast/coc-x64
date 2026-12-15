@@ -313,10 +313,12 @@ void CPhysicObject::CreateSkeleton(CSE_ALifeObjectPhysic* po)
 {
 	if(m_pPhysicsShell) return;
 	if(!Visual()) return;
-	LPCSTR	fixed_bones=*po->fixed_bones;
+	const shared_str fixedBones = po->fixed_bones;
+	const char* fixed_bones = fixedBones.c_str();
+	const bool hasFixedBones = fixed_bones && fixed_bones[0] != '\0';
 	m_pPhysicsShell=P_build_Shell(this,!po->_flags.test(CSE_PHSkeleton::flActive),fixed_bones);
-	ApplySpawnIniToPhysicShell(&po->spawn_ini(),m_pPhysicsShell,fixed_bones[0]!='\0');
-	ApplySpawnIniToPhysicShell(smart_cast<IKinematics*>(Visual())->LL_UserData(),m_pPhysicsShell,fixed_bones[0]!='\0');
+	ApplySpawnIniToPhysicShell(&po->spawn_ini(),m_pPhysicsShell,hasFixedBones);
+	ApplySpawnIniToPhysicShell(smart_cast<IKinematics*>(Visual())->LL_UserData(),m_pPhysicsShell,hasFixedBones);
 }
 
 void CPhysicObject::Load(LPCSTR section)

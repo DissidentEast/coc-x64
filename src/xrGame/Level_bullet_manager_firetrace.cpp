@@ -240,7 +240,8 @@ void CBulletManager::FireShotmark (SBullet* bullet, const Fvector& vDir, const F
 void CBulletManager::StaticObjectHit	(CBulletManager::_event& E)
 {
 //	Fvector hit_normal;
-	FireShotmark(&E.bullet, E.bullet.dir,	E.point, E.R, E.tgt_material, E.normal);
+	collide::rq_result Result{nullptr, E.HitRange, E.HitElement};
+	FireShotmark(&E.bullet, E.bullet.dir,	E.point, Result, E.tgt_material, E.normal);
 //	ObjectHit	(&E.bullet,					E.point, E.R, E.tgt_material, hit_normal);
 }
 
@@ -248,9 +249,14 @@ static bool g_clear = false;
 void CBulletManager::DynamicObjectHit	(CBulletManager::_event& E)
 {
 	//только для динамических объектов
-	VERIFY(E.R.O);
+	CObject* ERO = Level().Objects.net_Find(E.TargetId);
+	if (!ERO || ERO->getDestroy())
+	{
+		return;
+	}
 
-	if ( CEntity* entity = smart_cast<CEntity*>(E.R.O) )
+
+	if ( CEntity* entity = smart_cast<CEntity*>(ERO) )
 	{
 		if ( !entity->in_solid_state() )
 		{
@@ -262,22 +268,23 @@ void CBulletManager::DynamicObjectHit	(CBulletManager::_event& E)
 	if (GameID() == eGameIDSingle) E.Repeated = false;
 	bool NeedShootmark = true;//!E.Repeated;
 	
-	if (smart_cast<CActor*>(E.R.O))
+	if (smart_cast<CActor*>(ERO))
 	{
-		game_PlayerState* ps = Game().GetPlayerByGameID(E.R.O->ID());
+		game_PlayerState* ps = Game().GetPlayerByGameID(ERO->ID());
 		if (ps && ps->testFlag(GAME_PLAYER_FLAG_INVINCIBLE))
 		{
 			NeedShootmark = false;
 		};
 	}
-	else if ( CBaseMonster * monster = smart_cast<CBaseMonster *>(E.R.O) )
+	else if ( CBaseMonster * monster = smart_cast<CBaseMonster *>(ERO) )
 	{
 		NeedShootmark	=	monster->need_shotmark();
 	}
 	
 	//визуальное обозначение попадание на объекте
 //	Fvector			hit_normal;
-	FireShotmark	(&E.bullet, E.bullet.dir, E.point, E.R, E.tgt_material, E.normal, NeedShootmark);
+	collide::rq_result Result{ERO, E.HitRange, E.HitElement};
+	FireShotmark	(&E.bullet, E.bullet.dir, E.point, Result, E.tgt_material, E.normal, NeedShootmark);
 	
 	Fvector original_dir = E.bullet.dir;
 	//ObjectHit(&E.bullet, E.end_point, E.R, E.tgt_material, hit_normal);
@@ -288,16 +295,16 @@ void CBulletManager::DynamicObjectHit	(CBulletManager::_event& E)
 	//вычислить координаты попадания
 	Fvector				p_in_object_space,position_in_bone_space;
 	Fmatrix				m_inv;
-	m_inv.invert		(E.R.O->XFORM());
+	m_inv.invert		(ERO->XFORM());
 	m_inv.transform_tiny(p_in_object_space, E.point);
 
 	// bone-space
-	IKinematics* V = smart_cast<IKinematics*>(E.R.O->Visual());
+	IKinematics* V = smart_cast<IKinematics*>(ERO->Visual());
 
 	if(V)
 	{
-		VERIFY3(V->LL_GetBoneVisible(u16(E.R.element)),*E.R.O->cNameVisual(),V->LL_BoneName_dbg(u16(E.R.element)));
-		Fmatrix& m_bone = (V->LL_GetBoneInstance(u16(E.R.element))).mTransform;
+		VERIFY3(V->LL_GetBoneVisible(u16(E.HitElement)),*ERO->cNameVisual(),V->LL_BoneName_dbg(u16(E.HitElement)));
+		Fmatrix& m_bone = (V->LL_GetBoneInstance(u16(E.HitElement))).mTransform;
 		Fmatrix  m_inv_bone;
 		m_inv_bone.invert(m_bone);
 		m_inv_bone.transform_tiny(position_in_bone_space, p_in_object_space);
@@ -312,13 +319,13 @@ void CBulletManager::DynamicObjectHit	(CBulletManager::_event& E)
 	{
 		//-------------------------------------------------
 		bool AddStatistic = false;
-		if (GameID() != eGameIDSingle && E.bullet.flags.allow_sendhit && smart_cast<CActor*>(E.R.O)
+		if (GameID() != eGameIDSingle && E.bullet.flags.allow_sendhit && smart_cast<CActor*>(ERO)
 			&& Game().m_WeaponUsageStatistic->CollectData())
 		{
-			CActor* pActor = smart_cast<CActor*>(E.R.O);
+			CActor* pActor = smart_cast<CActor*>(ERO);
 			if (pActor)// && pActor->g_Alive())
 			{
-				Game().m_WeaponUsageStatistic->OnBullet_Hit(&E.bullet, E.R.O->ID(), (s16)E.R.element, E.point);
+				Game().m_WeaponUsageStatistic->OnBullet_Hit(&E.bullet, ERO->ID(), (s16)E.HitElement, E.point);
 				AddStatistic = true;
 			};
 		};
@@ -326,14 +333,14 @@ void CBulletManager::DynamicObjectHit	(CBulletManager::_event& E)
 		SHit	Hit = SHit(	hit_param.power,
 							original_dir,
 							NULL,
-							u16(E.R.element),
+							u16(E.HitElement),
 							position_in_bone_space,
 							hit_param.impulse,
 							E.bullet.hit_type,
 							E.bullet.armor_piercing,
 							E.bullet.flags.aim_bullet);
 
-		Hit.GenHeader(u16((AddStatistic)? GE_HIT_STATISTIC : GE_HIT)&0xffff, E.R.O->ID());
+		Hit.GenHeader(u16((AddStatistic)? GE_HIT_STATISTIC : GE_HIT)&0xffff, ERO->ID());
 		Hit.whoID			= E.bullet.parent_id;
 		Hit.weaponID		= E.bullet.weapon_id;
 		Hit.BulletID		= E.bullet.m_dwID;
