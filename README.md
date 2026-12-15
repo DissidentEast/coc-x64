@@ -80,13 +80,57 @@ Built binaries are written to `_build\_game\bin_dbg\`:
 One output lives outside `_build`: LuaJIT builds `lua51.dll` into
 `src\3rd party\luajit-2\src\`. Copy it together with the other binaries.
 
-### Deploying to a game installation
+### Installing / updating a game installation
 
-Copy all `*.exe`/`*.dll` files from `_build\_game\bin_dbg\` **plus**
-`src\3rd party\luajit-2\src\lua51.dll` into the game's `bin\` folder, then
-launch `xrEngine.exe` from the game root directory. Deploy the full set
-every time — mixing binaries from different builds can produce subtle
-crashes.
+Deploy the **full binary set** every time — mixing files from different
+builds can produce subtle crashes. The safe update procedure is: back up
+the current `bin\`, remove the files this build provides, then copy the
+fresh set in.
+
+The build provides these 24 files:
+
+`xrEngine.exe`, `xrGame.dll`, `xrCore.dll`, `xrAPI.dll`, `xrCDB.dll`,
+`xrCPU_Pipe.dll`, `xrD3D9-Null.dll`, `xrGameSpy.dll`, `xrNetServer.dll`,
+`xrParticles.dll`, `xrPhysics.dll`, `xrRender_R1.dll`, `xrRender_R2.dll`,
+`xrRender_R3.dll`, `xrRender_R4.dll`, `xrSound.dll`, `xrXMLParser.dll`,
+`crypto.dll`, `DXT.dll`, `lua_extensions.dll`,
+`luabind.beta7-devel.rc4.dll`, `ode.dll`, `OpenAL32.dll`, and `lua51.dll`
+(from `src\3rd party\luajit-2\src\`).
+
+Anything else in `bin\` is **not** produced by this build — leave it alone.
+In particular, `eax.dll`, `soft_oal.dll` and `wrap_oal.dll` (OpenAL
+provider libraries from the original installation) must stay where they
+are; deleting them can break sound output.
+
+From the repository root in PowerShell:
+
+```powershell
+# 1. Point $bin at your game's bin folder and back it up
+$bin = "C:\Games\S.T.A.L.K.E.R. - Call of Chernobyl\bin"
+Copy-Item $bin "F:\Games\CoC_bin_backup_$(Get-Date -Format yyyyMMdd_HHmm)" -Recurse
+
+# 2. Remove the files this build provides (stale copies, wrong-arch lua51.dll, etc.)
+$ours = @(
+  'xrEngine.exe','xrGame.dll','xrCore.dll','xrAPI.dll','xrCDB.dll','xrCPU_Pipe.dll',
+  'xrD3D9-Null.dll','xrGameSpy.dll','xrNetServer.dll','xrParticles.dll','xrPhysics.dll',
+  'xrRender_R1.dll','xrRender_R2.dll','xrRender_R3.dll','xrRender_R4.dll',
+  'xrSound.dll','xrXMLParser.dll','crypto.dll','DXT.dll',
+  'lua_extensions.dll','luabind.beta7-devel.rc4.dll','ode.dll','OpenAL32.dll','lua51.dll'
+)
+$ours | ForEach-Object { Remove-Item "$bin\$_" -Force -ErrorAction SilentlyContinue }
+
+# 3. Copy the fresh build in
+Copy-Item _build\_game\bin_dbg\*.exe, _build\_game\bin_dbg\*.dll $bin
+Copy-Item "src\3rd party\luajit-2\src\lua51.dll" $bin
+
+# 4. Launch from the game root
+Start-Process "$bin\xrEngine.exe" -WorkingDirectory (Split-Path $bin)
+```
+
+If the engine still crashes on launch after a clean deploy, check that
+`bin\lua51.dll` really is the x64 build from this repository (a leftover
+32-bit `lua51.dll` from another installation is the classic cause) and
+that no files from the list above remain from an older build.
 
 ## Repository layout
 
