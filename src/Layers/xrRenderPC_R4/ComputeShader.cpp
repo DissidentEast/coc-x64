@@ -42,8 +42,8 @@ u32 GetCB(ref_constant C)
 
 ComputeShader& ComputeShader::set_c(shared_str name, const Fvector4& value)
 {
-	ref_constant c = m_ctable->get(name);
-	m_ctable->m_CBTable[GetCB(c)].second->set(&*c, c->ps, value);
+	R_constant* c = m_ctable->get(name);
+	m_ctable->m_CBTable[GetCB(c)].second->set(c, c->ps, value);
 	return *this;
 }
 

@@ -751,10 +751,10 @@ ICF void CBackend::ApplyRTandZB()
 
 IC	void CBackend::get_ConstantDirect(shared_str& n, u32 DataSize, void** pVData, void** pGData, void** pPData)
 {
-	ref_constant _C = get_c(n);
+	R_constant* _C = get_c(n);
 
 	if (_C)
-		constants.access_direct(&*_C, DataSize, pVData, pGData, pPData);
+		constants.access_direct(_C, DataSize, pVData, pGData, pPData);
 	else
 	{
 		if (pVData)	*pVData = 0;
