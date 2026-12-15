@@ -797,7 +797,7 @@ void CAI_Stalker::net_Import		(NET_Packet& P)
 
 void CAI_Stalker::update_object_handler	()
 {
-	if (!g_Alive())
+	if (!g_Alive() || !memory().visual().objectsPtr())
 		return;
 
 	try {
@@ -964,13 +964,26 @@ void CAI_Stalker::shedule_Update		( u32 DT )
 	// *** general stuff
 	float dt			= float(DT)/1000.f;
 
+	const auto CanUpdateAI = [this]()
+	{
+		return g_Alive() && memory().visual().objectsPtr() != nullptr;
+	};
+
 	if (g_Alive()) {
 		animation().play_delayed_callbacks	();
+	}
 
+	// Script callbacks can change squad membership before the AI update.
+	if (CanUpdateAI())
+	{
 #ifndef USE_SCHEDULER_IN_AGENT_MANAGER
 		agent_manager().update			();
 #endif // USE_SCHEDULER_IN_AGENT_MANAGER
 
+	}
+
+	if (CanUpdateAI())
+	{
 //		bool			check = !!memory().enemy().selected();
 #if 0//def DEBUG
 		memory().visual().check_visibles();
@@ -1000,7 +1013,7 @@ void CAI_Stalker::shedule_Update		( u32 DT )
 	inherited::inherited::shedule_Update(DT);
 	STOP_PROFILE
 	
-	if (Remote())		{
+	if (Remote() || (g_Alive() && !CanUpdateAI()))		{
 	} else {
 		// here is monster AI call
 		VERIFY							(_valid(Position()));
@@ -1177,7 +1190,10 @@ void CAI_Stalker::net_Relcase				(CObject*	 O)
 	if (!g_Alive())
 		return;
 
-	agent_manager().remove_links		(O);
+	if (memory().visual().objectsPtr())
+	{
+		agent_manager().remove_links		(O);
+	}
 	m_pPhysics_support->in_NetRelcase	(O);
 }
 
