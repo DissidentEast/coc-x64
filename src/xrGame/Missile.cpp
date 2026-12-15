@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "missile.h"
+#include "Grenade.h"
 //.#include "WeaponHUD.h"
 #include "../xrphysics/PhysicsShell.h"
 #include "actor.h"
@@ -522,8 +523,11 @@ void CMissile::OnEvent(NET_Packet& P, u16 type)
 			{
 				break;
 			}
-			missile->H_SetParent(0,!P.r_eof() && P.r_u8());
-			if (IsFakeMissile && OnClient()) 
+			const bool JustBeforeDestroy = !P.r_eof() && P.r_u8();
+			missile->H_SetParent(0,JustBeforeDestroy);
+			missile->m_flags.set(FCanTake, FALSE);
+			const bool ArmedGrenade = smart_cast<CGrenade*>(missile) && missile->destroy_time() != u32(-1);
+			if (IsFakeMissile && (OnClient() || (!JustBeforeDestroy && ArmedGrenade)))
 				missile->set_destroy_time(m_dwDestroyTimeMax);
 			break;
 		}
@@ -674,7 +678,8 @@ void	CMissile::net_Relcase(CObject* O)
 	inherited::net_Relcase(O);
 	if(PPhysicsShell()&&PPhysicsShell()->isActive())
 	{
-		if(O==smart_cast<CObject*>((CPhysicsShellHolder*)PPhysicsShell()->get_CallbackData()))
+		const CPhysicsShellHolder* ReleasedHolder = smart_cast<CPhysicsShellHolder*>(O);
+		if (ReleasedHolder != nullptr && PPhysicsShell()->get_CallbackData() == ReleasedHolder)
 		{
 			PPhysicsShell()->remove_ObjectContactCallback(ExitContactCallback);
 			PPhysicsShell()->set_CallbackData(NULL);

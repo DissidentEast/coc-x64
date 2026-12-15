@@ -183,9 +183,7 @@ CActor::CActor() : CEntityAlive(), current_ik_cam_shift(0)
     //разрешить использование пояса в inventory
     inventory().SetBeltUseful(true);
 
-    m_pPersonWeLookingAt = NULL;
-    m_pVehicleWeLookingAt = NULL;
-    m_pObjectWeLookingAt = NULL;
+    ClearInteractionTarget();
     m_bPickupMode = false;
 
     pStatGraph = NULL;
@@ -259,6 +257,16 @@ CActor::~CActor()
 	//-Alundaio
 }
 
+void CActor::ClearInteractionTarget()
+{
+    m_pObjectWeLookingAt = NULL;
+    m_pUsableObject = NULL;
+    m_pPersonWeLookingAt = NULL;
+    m_pVehicleWeLookingAt = NULL;
+    m_pInvBoxWeLookingAt = NULL;
+    m_sDefaultObjAction = NULL;
+}
+
 void CActor::reinit()
 {
     character_physics_support()->movement()->CreateCharacter();
@@ -269,7 +277,7 @@ void CActor::reinit()
     character_physics_support()->in_Init();
     material().reinit();
 
-    m_pUsableObject = NULL;
+    ClearInteractionTarget();
     if (!g_dedicated_server)
         memory().reinit();
 
@@ -1489,12 +1497,7 @@ void CActor::shedule_Update(u32 DT)
     }
     else
     {
-        m_pPersonWeLookingAt = NULL;
-        m_sDefaultObjAction = NULL;
-        m_pUsableObject = NULL;
-        m_pObjectWeLookingAt = NULL;
-        m_pVehicleWeLookingAt = NULL;
-        m_pInvBoxWeLookingAt = NULL;
+        ClearInteractionTarget();
     }
 
     //	UpdateSleep									();

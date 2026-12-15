@@ -129,10 +129,11 @@ public:
         };
         u16 type;
         u16 elem_id;
+        bool            ValidTransform = false;
     public:
         SElement() :elem_id(u16(-1)), type(0) {}
         SElement(u16 id, u16 t) :elem_id(id), type(t) {}
-        BOOL valid() const { return (elem_id != (u16(-1))) && (type != 0); }
+        BOOL valid() const { return ValidTransform && (elem_id != (u16(-1))) && (type != 0); }
         void center(Fvector& center) const;
     };
     DEFINE_VECTOR(SElement, ElementVec, ElementVecIt);

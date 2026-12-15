@@ -17,6 +17,26 @@
 #pragma warning(disable:4995)
 #include <malloc.h>
 #pragma warning(pop)
+namespace
+{
+	IReader* OpenSpawnFile(const char* SpawnName)
+	{
+		string_path FileName;
+		if (FS.exist(FileName, "$game_spawn$", SpawnName, ".spawn"))
+		{
+			if (IReader* File = FS.r_open(FileName))
+			{
+				return File;
+			}
+		}
+
+		string512 Message;
+		xr_sprintf(Message, "Cannot open spawn file: %s.spawn", SpawnName);
+		Msg("! [error] %s", Message);
+		Debug.do_exit(Message);
+		std::exit(EXIT_FAILURE);
+	}
+}
 
 CALifeSpawnRegistry::CALifeSpawnRegistry	(LPCSTR section)
 {
@@ -67,12 +87,8 @@ void CALifeSpawnRegistry::load				(IReader &file_stream, LPCSTR game_name)
 	chunk->r					(&guid,sizeof(guid));
 	chunk->close				();
 
-	string_path					file_name;
-	bool						file_exists = !!FS.exist(file_name, "$game_spawn$", *m_spawn_name, ".spawn");
-	R_ASSERT3					(file_exists,"Can't find spawn file:",*m_spawn_name);
-	
 	VERIFY						(!m_file);
-	m_file						= FS.r_open(file_name);
+	m_file						= OpenSpawnFile(*m_spawn_name);
 	load						(*m_file,&guid);
 
 	chunk0->close				();
@@ -82,11 +98,8 @@ void CALifeSpawnRegistry::load				(LPCSTR spawn_name)
 {
 	Msg							("* Loading spawn registry...");
 	m_spawn_name				= spawn_name;
-	string_path					file_name;
-	R_ASSERT3					(FS.exist(file_name, "$game_spawn$", *m_spawn_name, ".spawn"),"Can't find spawn file:",*m_spawn_name);
-	
 	VERIFY						(!m_file);
-	m_file						= FS.r_open(file_name);
+	m_file						= OpenSpawnFile(*m_spawn_name);
 	load						(*m_file);
 }
 

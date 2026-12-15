@@ -11,7 +11,6 @@
 //#include "skeletoncustom.h"
 #include "../Include/xrRender/Kinematics.h"
 #include "bone.h"
-#ifdef DEBUG
 IC float DET(const Fmatrix& a)
 {
     return
@@ -19,6 +18,7 @@ IC float DET(const Fmatrix& a)
           a._12 * (a._21 * a._33 - a._23 * a._31) +
           a._13 * (a._21 * a._32 - a._22 * a._31)));
 }
+#ifdef DEBUG
 #include "objectdump.h"
 #endif
 using namespace collide;
@@ -64,7 +64,7 @@ bool pred_find_elem(const CCF_Skeleton::SElement& E, u16 elem)
 bool CCF_Skeleton::_ElementCenter(u16 elem_id, Fvector& e_center)
 {
     ElementVecIt it = std::lower_bound(elements.begin(), elements.end(), elem_id, pred_find_elem);
-    if (it->elem_id == elem_id)
+    if (it != elements.end() && it->elem_id == elem_id && it->valid())
     {
         it->center(e_center);
         return true;
@@ -147,12 +147,16 @@ void CCF_Skeleton::BuildState()
 
     for (ElementVecIt I = elements.begin(); I != elements.end(); I++)
     {
-        if (!I->valid()) continue;
+        I->ValidTransform = false;
+        if (I->elem_id == u16(-1) || I->type == 0) continue;
         SBoneShape& shape = K->LL_GetData(I->elem_id).shape;
         Fmatrix ME, T, TW;
         const Fmatrix& Mbone = K->LL_GetTransform(I->elem_id);
 
-        VERIFY2(DET(Mbone)>EPS, (make_string("0 scale bone matrix, %d \n", I->elem_id) + dbg_object_full_dump_string(owner)).c_str());
+
+        // A collapsed bone has no collision shape until its transform recovers.
+        if (!(std::abs(DET(Mbone)) > EPS))
+            continue;
 
         switch (I->type)
         {
@@ -178,7 +182,7 @@ void CCF_Skeleton::BuildState()
 #ifdef DEBUG
                 Msg(dbg_object_full_dump_string(owner).c_str());
 #endif //#ifdef DEBUG
-                I->elem_id = u16(-1); //. hack - disable invalid bone
+                    continue;
             }
         }
         break;
@@ -201,7 +205,10 @@ void CCF_Skeleton::BuildState()
             I->c_cylinder.m_radius = C.m_radius;
         }
         break;
+        default:
+            continue;
         }
+        I->ValidTransform = true;
     }
 }
 

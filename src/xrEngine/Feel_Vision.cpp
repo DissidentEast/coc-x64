@@ -53,7 +53,6 @@ void Vision::o_new(CObject* O)
     I.Cache.verts[2].set(0, 0, 0);
     I.fuzzy = -EPS_S;
     I.cp_LP = O->get_new_local_point_on_mesh(I.bone_id);
-    I.cp_LAST = O->get_last_local_point_on_mesh(I.cp_LP, I.bone_id);
 }
 void Vision::o_delete(CObject* O)
 {

@@ -166,6 +166,8 @@ void		CModelPool::Instance_Register(LPCSTR N, dxRender_Visual* V)
 
 void CModelPool::Destroy()
 {
+	DeleteQueue();
+
 	// Pool
 	Pool.clear			();
 
@@ -388,6 +390,9 @@ void CModelPool::Prefetch()
 
 void CModelPool::ClearPool( BOOL b_complete)
 {
+	// Queued instances can still share skeleton data with a base in the pool.
+	DeleteQueue();
+
 	POOL_IT	_I			=	Pool.begin();
 	POOL_IT	_E			=	Pool.end();
 	for (;_I!=_E;_I++)	{
