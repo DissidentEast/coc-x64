@@ -297,6 +297,90 @@ IC u32 it_height_rev_base(u32 d, u32 s)	{	return	color_rgba	(
 	(color_get_R(s)+color_get_G(s)+color_get_B(s))/3	);	// height
 }
 */
+// SEH-guarded wrappers: the legacy D3DX11/D3DX10 codec (d3dx11_43/d3dx10_43) can
+// access-violate inside its codec (e.g. CCodecYUV::Decode) on certain textures
+// (observed on x64 with Global War mod textures during DeferredUpload on worker
+// threads). Unhandled, that becomes xrDebug::fatal's modal dialog on the worker
+// thread, which wedges the joining main thread (hang). Catch it instead and let
+// the caller substitute a fallback texture.
+#ifdef USE_DX11
+static HRESULT CreateTextureFromMemorySEH(const void* pSrcData, SIZE_T SrcDataSize, D3DX11_IMAGE_LOAD_INFO* pLoadInfo, ID3DBaseTexture** ppTexture)
+{
+	__try
+	{
+		return D3DX11CreateTextureFromMemory(HW.pDevice, pSrcData, SrcDataSize, pLoadInfo, 0, ppTexture, 0);
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER)
+	{
+		return E_FAIL;
+	}
+}
+
+static ID3DBaseTexture* CreateFallbackTextureSEH(bool bCube)
+{
+	D3D11_TEXTURE2D_DESC desc = {};
+	desc.Width = 1;
+	desc.Height = 1;
+	desc.MipLevels = 1;
+	desc.ArraySize = bCube ? 6 : 1;
+	desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+	desc.SampleDesc.Count = 1;
+	desc.Usage = D3D11_USAGE_DEFAULT;
+	desc.BindFlags = D3D11_BIND_SHADER_RESOURCE;
+	desc.MiscFlags = bCube ? D3D11_RESOURCE_MISC_TEXTURECUBE : 0;
+	const u32 magenta = 0xFFFF00FF;
+	ID3D11Texture2D* tex = NULL;
+	if (SUCCEEDED(HW.pDevice->CreateTexture2D(&desc, NULL, &tex)))
+	{
+		ID3D11DeviceContext* ctx = NULL;
+		HW.pDevice->GetImmediateContext(&ctx);
+		if (ctx)
+		{
+			for (u32 i = 0; i < desc.ArraySize; ++i)
+				ctx->UpdateSubresource(tex, i, NULL, &magenta, sizeof(u32), sizeof(u32));
+			ctx->Release();
+		}
+		return tex;
+	}
+	return NULL;
+}
+#else
+static HRESULT CreateTextureFromMemorySEH(const void* pSrcData, SIZE_T SrcDataSize, D3DX10_IMAGE_LOAD_INFO* pLoadInfo, ID3DBaseTexture** ppTexture)
+{
+	__try
+	{
+		return D3DX10CreateTextureFromMemory(HW.pDevice, pSrcData, SrcDataSize, pLoadInfo, 0, ppTexture, 0);
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER)
+	{
+		return E_FAIL;
+	}
+}
+
+static ID3DBaseTexture* CreateFallbackTextureSEH(bool bCube)
+{
+	D3D10_TEXTURE2D_DESC desc = {};
+	desc.Width = 1;
+	desc.Height = 1;
+	desc.MipLevels = 1;
+	desc.ArraySize = bCube ? 6 : 1;
+	desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+	desc.SampleDesc.Count = 1;
+	desc.Usage = D3D10_USAGE_DEFAULT;
+	desc.BindFlags = D3D10_BIND_SHADER_RESOURCE;
+	desc.MiscFlags = bCube ? D3D10_RESOURCE_MISC_TEXTURECUBE : 0;
+	const u32 magenta = 0xFFFF00FF;
+	ID3D10Texture2D* tex = NULL;
+	if (SUCCEEDED(HW.pDevice->CreateTexture2D(&desc, NULL, &tex)))
+	{
+		for (u32 i = 0; i < desc.ArraySize; ++i)
+			HW.pDevice->UpdateSubresource(tex, i, NULL, &magenta, sizeof(u32), sizeof(u32));
+		return tex;
+	}
+	return NULL;
+}
+#endif
+
 ID3DBaseTexture*	CRender::texture_load(LPCSTR fRName, u32& ret_msize, bool bStaging)
 {
 	//	Moved here just to avoid warning
@@ -435,25 +519,16 @@ _DDS_CUBE:
 			
 			LoadInfo.pSrcInfo = &IMG;
 
-#ifdef USE_DX11
-			R_CHK(D3DX11CreateTextureFromMemory(
-				HW.pDevice,
-				S->pointer(),S->length(),
-				&LoadInfo,
-				0,
-				&pTexture2D,
-				0
-				));
-#else
-			R_CHK(D3DX10CreateTextureFromMemory(
-				HW.pDevice,
-				S->pointer(),S->length(),
-				&LoadInfo,
-				0,
-				&pTexture2D,
-				0
-				));
-#endif
+			HRESULT hr = CreateTextureFromMemorySEH(S->pointer(), S->length(), &LoadInfo, &pTexture2D);
+			if (FAILED(hr))
+			{
+				Msg("! Failed to create cube texture '%s' (exception in legacy D3DX codec), using fallback", fn);
+				pTexture2D = CreateFallbackTextureSEH(true);
+				FS.r_close(S);
+				mip_cnt = 1;
+				ret_msize = 4;
+				return pTexture2D;
+			}
 
 			FS.r_close				(S);
 
@@ -514,25 +589,16 @@ _DDS_2D:
 			}
 			LoadInfo.pSrcInfo = &IMG;
 
-#ifdef USE_DX11
-			R_CHK2(D3DX11CreateTextureFromMemory
-				(
-				HW.pDevice,S->pointer(),S->length(),
-				&LoadInfo,
-				0,
-				&pTexture2D,
-				0
-				), fn);
-#else
-			R_CHK2(D3DX10CreateTextureFromMemory
-				(
-				HW.pDevice,S->pointer(),S->length(),
-				&LoadInfo,
-				0,
-				&pTexture2D,
-				0
-				), fn);
-#endif
+			HRESULT hr = CreateTextureFromMemorySEH(S->pointer(), S->length(), &LoadInfo, &pTexture2D);
+			if (FAILED(hr))
+			{
+				Msg("! Failed to create texture '%s' (exception in legacy D3DX codec), using fallback", fn);
+				pTexture2D = CreateFallbackTextureSEH(false);
+				FS.r_close(S);
+				mip_cnt = 1;
+				ret_msize = 4;
+				return pTexture2D;
+			}
 			FS.r_close				(S);
 			mip_cnt					= IMG.MipLevels;
 			// OK
