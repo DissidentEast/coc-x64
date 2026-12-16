@@ -25,11 +25,6 @@ struct XRCORE_API str_value_cmp
     IC bool operator () (const str_value* A, const str_value* B) const { return A->dwCRC < B->dwCRC; };
 };
 
-struct XRCORE_API str_hash_function
-{
-    IC u32 operator () (str_value const* const value) const { return value->dwCRC; };
-};
-
 #pragma warning(pop)
 
 struct str_container_impl;
