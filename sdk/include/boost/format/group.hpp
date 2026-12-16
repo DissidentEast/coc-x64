@@ -10,7 +10,7 @@
 //  in all copies. This software is provided "as is" without express or implied
 //  warranty, and with no claim as to its suitability for any purpose.
 
-// ideas taken from Rüdiger Loos's format class
+// ideas taken from RÃ¼diger Loos's format class
 // and Karl Nelson's ofstream
 
 // ----------------------------------------------------------------------------

@@ -17,6 +17,6 @@ public:
 	
 	void*					m_data;
 protected:
-	//информация о персонаже
+	//РёРЅС„РѕСЂРјР°С†РёСЏ Рѕ РїРµСЂСЃРѕРЅР°Р¶Рµ
 	CUICharacterInfo*		UIInfo;
 };
