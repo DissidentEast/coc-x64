@@ -77,13 +77,25 @@ public:
     shared_str() { p_ = 0; }
     shared_str(str_c rhs) { p_ = 0; _set(rhs); }
     shared_str(shared_str const& rhs) { p_ = 0; _set(rhs); }
+    shared_str(shared_str&& rhs) noexcept { p_ = rhs.p_; rhs.p_ = 0; }
     ~shared_str() { _dec(); }
 
     // assignment & accessors
     shared_str& operator= (str_c rhs) { _set(rhs); return (shared_str&)*this; }
     shared_str& operator= (shared_str const& rhs) { _set(rhs); return (shared_str&)*this; }
+    shared_str& operator= (shared_str&& rhs) noexcept
+    {
+        if (this != &rhs)
+        {
+            _dec();
+            p_ = rhs.p_;
+            rhs.p_ = 0;
+        }
+        return (shared_str&)*this;
+    }
     str_c operator* () const { return p_ ? p_->value : 0; }
     bool operator! () const { return p_ == 0; }
+    explicit operator bool () const { return p_ != 0; }
     char operator[] (size_t id) { return p_->value[id]; }
     str_c c_str() const { return p_ ? p_->value : 0; }
 
